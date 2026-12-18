@@ -1,0 +1,9 @@
+.DS_Store
+build/
+firmware/build/
+*.uf2
+*.elf
+*.bin
+*.hex
+*.map
+.vscode/
