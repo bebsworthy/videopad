@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "kelvin": {
+      "type": "stdio",
+      "command": "/Users/boyd/kelvin-build/target/debug/kelvin",
+      "args": [
+        "mcp",
+        "--attach"
+      ],
+      "env": {}
+    }
+  }
+}
