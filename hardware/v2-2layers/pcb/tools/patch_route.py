@@ -72,6 +72,7 @@ for fm in re.finditer(r'\n\t\(footprint .*?\n\t\)(?=\n)', s, re.S):
             if typ == "np_thru_hole":
                 for g in trk: disc(g, x, y, d / 2 + W / 2 + 0.25 + EXTRA)
                 disc(vblk, x, y, d / 2 + VR + 0.25 + EXTRA); continue
+        if typ == "smd": rect(vblk, x, y, w, h, VR + 0.2)       # no via in or against a solder pad, own net included
         if pn == net: continue
         for li, name in ((0, "F.Cu"), (1, "B.Cu")):
             if "*.Cu" in lay or name in lay: rect(trk[li], x, y, w, h, RT); rect(vblk, x, y, w, h, RV)

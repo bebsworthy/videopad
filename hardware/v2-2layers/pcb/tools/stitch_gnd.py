@@ -49,13 +49,26 @@ for fm in re.finditer(r'\n\t\(footprint .*?\n\t\)(?=\n)', s, re.S):
     for pm in re.finditer(r'\(pad "[^"]*" \w+ \w+\s*\(at ([-\d.]+) ([-\d.]+)[^)]*\)\s*\(size [^)]*\)\s*\(drill (?:oval )?([-\d.]+)(?: ([-\d.]+))?', ft):
         px, py = float(pm.group(1)), float(pm.group(2)); d = max(float(pm.group(3)), float(pm.group(4) or 0))
         holes.append((fx + px * math.cos(rot) + py * math.sin(rot), fy - px * math.sin(rot) + py * math.cos(rot), d / 2))
+smd_pads = []                                       # (x, y, w, h): a via in a solder pad drains the solder at reflow
+for fm in re.finditer(r'\n\t\(footprint .*?\n\t\)(?=\n)', s, re.S):
+    ft = fm.group(0); at = re.search(r'\n\t\t\(at ([-\d.]+) ([-\d.]+)(?: ([-\d.]+))?\)', ft)
+    fx, fy, rot = float(at.group(1)), float(at.group(2)), math.radians(float(at.group(3) or 0))
+    for pm in re.finditer(r'\(pad "[^"]*" smd \w+\s*\(at ([-\d.]+) ([-\d.]+)(?: ([-\d.]+))?\)\s*\(size ([-\d.]+) ([-\d.]+)\)', ft):
+        px, py = float(pm.group(1)), float(pm.group(2)); w, h = float(pm.group(4)), float(pm.group(5))
+        if round(float(pm.group(3) or 0)) % 180 == 90: w, h = h, w
+        smd_pads.append((fx + px * math.cos(rot) + py * math.sin(rot), fy - px * math.sin(rot) + py * math.cos(rot), w, h))
 for vm in re.finditer(r'\n\t\(via\s*\(at ([-\d.]+) ([-\d.]+)\)\s*\(size [-\d.]+\)\s*\(drill ([-\d.]+)\)', s):
     holes.append((float(vm.group(1)), float(vm.group(2)), float(vm.group(3)) / 2))
 print("holes:", len(holes))
 hgrid = {}
 for h in holes: hgrid.setdefault((int(h[0] // 5), int(h[1] // 5)), []).append(h)
+pgrid = {}
+for pd in smd_pads:
+    for i in range(int((pd[0] - pd[2] / 2 - 0.5) // 5), int((pd[0] + pd[2] / 2 + 0.5) // 5) + 1):
+        for j in range(int((pd[1] - pd[3] / 2 - 0.5) // 5), int((pd[1] + pd[3] / 2 + 0.5) // 5) + 1): pgrid.setdefault((i, j), []).append(pd)
 def clear_of_holes(x, y):
     gx, gy = int(x // 5), int(y // 5)
+    if any(abs(x - px) < w / 2 + 0.45 and abs(y - py) < h / 2 + 0.45 for px, py, w, h in pgrid.get((gx, gy), ())): return False
     return all(math.hypot(x - hx, y - hy) >= hr + 0.15 + 0.3 for i in (-1, 0, 1) for j in (-1, 0, 1) for hx, hy, hr in hgrid.get((gx + i, gy + j), ()))
 
 def frange(a, b):

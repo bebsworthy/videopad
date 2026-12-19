@@ -9,12 +9,12 @@ The case is not copied: it fits both (see `hardware/v1-4layers/case/`).
 | Check | v2 result |
 |---|---|
 | Real KiCad 10.0.9 DRC, project rules | 0 errors, 0 open connections, schematic parity clean, 1 known warning (U1 library copy) |
-| `tools/verify.sh` (ERC, strict DRC, Gerber compare, drill, BOM/CPL, netlist logic) | exit 0, 34 pass, netlist checks 18/18 |
+| `tools/verify.sh` (ERC, strict DRC, Gerber compare, drill, BOM/CPL, netlist logic) | exit 0, 35 pass, netlist checks 18/18 |
 | `kelvin pcb fab --preset jlcpcb` | no failed row |
 | `kelvin pcb fab --preset pcbway` | fails on via ring (0.1 mm under their 0.1016 mm), same as v1 |
 | 5 V drop, fuse to LED, at the 0.4 A firmware cap | worst 69 mV (LED22), median 51 mV |
 | 5 V drop at the fuse's 0.75 A hold current | worst 130 mV |
-| Ground | one connected net: two pours tied by 328 vias and 4 short tracks |
+| Ground | one connected net: two pours tied by 321 vias and 6 short tracks |
 
 JLCPCB price seen in the JLCONE app for 5 bare boards: 2 layers $20.50, 4 layers $46.20.
 
@@ -24,17 +24,17 @@ JLCPCB price seen in the JLCONE app for 5 bare boards: 2 layers $20.50, 4 layers
   (0.4 mm for the feed from the fuse to LED1, 57 mm long, because 0.5 mm does not fit past the LED1 window).
 - Signals that used an inner layer in v1 (K1, K4, parts of ROW3 and ROW5) now run on the outer layers.
   K1 and K4 cross the row/column bundle on the left edge; ROW0 and COL0 were re-laid around them.
-- 704 vias (v1: 529), all 0.5/0.3 mm. Smallest hole-to-hole distance 0.35 mm.
+- 697 vias (v1: 529), all 0.5/0.3 mm. Smallest hole-to-hole distance 0.35 mm.
 - Parts, BOM and placement file are the same as v1.
 
 ## Weaker than v1
 
 - Ground is not a solid plane. The pour under the left key block reaches the rest through two 0.3 mm tracks
-  and the Pico-side patch through one. That is enough for the LED current, but gives less shielding and a
+  and the Pico-side patch through one. The estimated ground rise is about 2 mV at 0.4 A, so current is not the issue, but it gives less shielding and a
   worse return path than v1. The LED data line is slow enough (800 kHz) that it should work; it is not measured.
 - The tracks laid by `patch_route.py` are made of many short steps. It is cosmetic.
-- v1 went through the full verification in `docs/pcb-verification.md` (SPICE of the LED data line, 3D check,
-  assembly preview). v2 only has the checks in the table above.
+- The full verification was repeated for v2: `docs/v2-verification.md`. It found and fixed 13 ground vias placed in
+  solder pads.
 
 ## How it was built
 
@@ -50,7 +50,8 @@ Run from `hardware/v2-2layers/pcb`, on a copy of the v1 board:
 6. `sh tools/patch_k4.sh` lays K4 and re-lays COL0 and ROW0.
 7. Refill and check: `kicad-cli pcb drc videopad.kicad_pcb --schematic-parity --severity-all --refill-zones --save-board`.
 8. `kelvin pcb fab videopad.kicad_pcb --preset jlcpcb`, `python3 tools/fix_fab.py fab/jlcpcb fab/pcbway`,
-   `bash tools/verify.sh`, `python3 tools/vdrop.py videopad.kicad_pcb`, `sh tools/export_images.sh`.
+   `bash tools/verify.sh`, `python3 tools/vdrop.py videopad.kicad_pcb`, `python3 tools/gnd_drop.py videopad.kicad_pcb`,
+   `sh tools/export_images.sh`.
 
 The sequence was run once by hand. The scripts record each step, but a rerun from step 1 is not tested end to end:
 the coordinates in `patch.sh`, `bridge.sh` and `patch_k4.sh` depend on what the router did in step 2.

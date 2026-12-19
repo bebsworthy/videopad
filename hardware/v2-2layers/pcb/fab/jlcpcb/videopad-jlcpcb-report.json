@@ -90,7 +90,7 @@
       "title": "Fabrication ZIP"
     },
     {
-      "detail": "992 holes in the files, 992 on the board",
+      "detail": "985 holes in the files, 985 on the board",
       "level": "pass",
       "title": "Drill holes"
     },
@@ -130,7 +130,7 @@
       "title": "Design rules"
     },
     {
-      "detail": "6 vias are inside pads: LED2 pad 1, C16 pad 2, C17 pad 2, C24 pad 2, C23 pad 2, U1 pad 18. The solder can run down a via in a pad unless the fab fills and caps it",
+      "detail": "1 via is inside a pad: U1 pad 18. The solder can run down a via in a pad unless the fab fills and caps it",
       "level": "info",
       "title": "Vias in pads"
     },
@@ -169,18 +169,18 @@
   },
   "drc_run": true,
   "files_blake3": {
-    "videopad-B_Cu.gbl": "3b0e4998f39e98f1b2107d72d13a3e27e70d4faffdc372a0c18181a75ea34817",
-    "videopad-B_Mask.gbs": "ff883514e24441c706b641d63600b9b635e7b339c5086327c45fec6e3564620f",
-    "videopad-B_Paste.gbp": "48f9223747b15b23e5c6ca3f03a33673ac33a294d3591edb29806d6c91c83cc6",
-    "videopad-B_Silkscreen.gbo": "a0a138c417da3171d5521b4b272fda747c740419d7803ab585ff1886ebc9f36c",
-    "videopad-Edge_Cuts.gm1": "5e1d7ae3838a38dfd9d0ff60d4bbe6cbace7b6195186b9673e9e6c915548f4ba",
-    "videopad-F_Cu.gtl": "ffdfcd972d37cd55416dab5ab7999b425723a1e4cda6059036abaeaf78697588",
-    "videopad-F_Mask.gts": "7cd57eabfd54bb57ac97f7f383f14e6e10c04659fb2112147719e4f3ed9eb091",
-    "videopad-F_Paste.gtp": "1398edba65cb90c1a825f8f19c3cc8a9dad4477e1ad6e34207757cbd6cf455b0",
-    "videopad-F_Silkscreen.gto": "ee9d0fe6b0cbba0984e714b8dcaa3aa051361f04859e09fc060333395d0f0ea1",
-    "videopad-NPTH.drl": "57ae727d85ad88a8c8f56914162623c7a728888f3fddba35ff5cf11c4a929ab9",
-    "videopad-PTH.drl": "9d57953e8a9591128a165af8fd4162649a1d1b122408141e2064b499d11325b6",
-    "videopad-job.gbrjob": "0af1e6ef4a9175691c16d23830ff302a7972f49c1215d267605ce9d01d78c5ba"
+    "videopad-B_Cu.gbl": "7d3f1cec6996bb621852657edb9c761a8177260348e261be03d67713dde1f049",
+    "videopad-B_Mask.gbs": "7d66e31c0d6ca4c2566be0daada1502b0eefb6e45ed433c2f2955282ec7c1dfa",
+    "videopad-B_Paste.gbp": "58a5082e90b03c0590a03a01f880d3918f2d48528000087646b1a149910c5e8b",
+    "videopad-B_Silkscreen.gbo": "430fed6b2b158d5a4a3b007abb2f77b2366ceeeed3087ec314d8f4dd76949eb9",
+    "videopad-Edge_Cuts.gm1": "333b19f7a120f5fd66aa4d009eea975b78636c88a7c251ff1ccc0e6f0f2ccec6",
+    "videopad-F_Cu.gtl": "8049bc11ffaa3a20e44896e7f03f36a56219b8293973d49ce58f57369632626f",
+    "videopad-F_Mask.gts": "d0e19bd60bb36e777eb757da8dac1efd424e90e254c2a701fc274ac53e280b6c",
+    "videopad-F_Paste.gtp": "abe988c62a4c93a55f7935fed53debf4be200255a6a3dcfe35650d650575afd8",
+    "videopad-F_Silkscreen.gto": "da3c1acd699246e0c5a437fad48a1bdd62d415bf94eb6125a4f8be654365b0fc",
+    "videopad-NPTH.drl": "b878c461d50d5ff74101c2e6b77bcf2cd3cf720812d1a495a020b3a9be02a765",
+    "videopad-PTH.drl": "976b428f76024ab8f278f4d0b47ee24e4ec76edc43475bddba3911f390567e38",
+    "videopad-job.gbrjob": "096dd500a4fd1175c8d88140c7fba32b9d391afb2043061cbad58d9ce482cfd9"
   },
   "house": "jlcpcb",
   "kicad_cli_equivalent": [
@@ -229,7 +229,7 @@
     "https://github.com/bennymeg/Fabrication-Toolkit/blob/master/plugins/transformations.csv"
   ],
   "revision_blake3": {
-    "kicad_pcb": "529b590c5b7469b070cdca23a8c5d4bbc12cebf1618caf8ecb18261b0ec58ce9",
+    "kicad_pcb": "e7990b5b1a4370587fb67362280d7b68b5e1ea4800808d7a842ff8874ca5e7ff",
     "kicad_pro": "709512741693e8f27b0a3fd78ff46b23d81fd8e7990a7592dee25c766a57e5ca"
   },
   "size_mm": [
@@ -238,7 +238,7 @@
   ],
   "thickness_mm": 1.60048,
   "zip": "videopad-jlcpcb-gerbers.zip",
-  "zip_blake3": "69276797d3ff6969ab741d76d443c96f4ea60e92e5ce8eaf396a727bc0aa23f4",
+  "zip_blake3": "721d3ba4cbc1c2a939b8a582ced341b025ddee6d0be7749c781334f1804c46c5",
   "zip_contents": [
     "videopad-B_Cu.gbl",
     "videopad-B_Mask.gbs",

@@ -80,7 +80,7 @@
       "title": "Fabrication ZIP"
     },
     {
-      "detail": "992 holes in the files, 992 on the board",
+      "detail": "985 holes in the files, 985 on the board",
       "level": "pass",
       "title": "Drill holes"
     },
@@ -115,7 +115,7 @@
       "title": "Design rules"
     },
     {
-      "detail": "6 vias are inside pads: LED2 pad 1, C16 pad 2, C17 pad 2, C24 pad 2, C23 pad 2, U1 pad 18. The solder can run down a via in a pad unless the fab fills and caps it",
+      "detail": "1 via is inside a pad: U1 pad 18. The solder can run down a via in a pad unless the fab fills and caps it",
       "level": "info",
       "title": "Vias in pads"
     },
@@ -149,17 +149,17 @@
   },
   "drc_run": true,
   "files_blake3": {
-    "videopad-B_Cu.gbr": "2b3fd3898c76020564145f7f64e2747475c8783959e3a58fdf1d6e4ea6d60aa4",
-    "videopad-B_Mask.gbr": "0103978a4dff1a3ff2de3bd68d6d004adfcd3faafd23fd2c64d4a2d5d765fab1",
-    "videopad-B_Paste.gbr": "dde3f5612afcc419a004eed3dc4797786415d3a71a5a10cd7ffc9cff0f083870",
-    "videopad-B_Silkscreen.gbr": "9f27ac9c32991af7ae1908a0b891f99433ad55a5427fac94638803ad7977afc2",
-    "videopad-Edge_Cuts.gbr": "f34d393e25527c0895d6bd642bd13fc4459b9c4c91b7812c16801d2b8f2728a1",
-    "videopad-F_Cu.gbr": "b779018857902c2d56345433c7bcdc039fb64f62832d57f297d7a34ff5fed0ec",
-    "videopad-F_Mask.gbr": "3bee792f2d175b0842dad06b0ce1c3d897045b5f39c9f812b441d4485719f30b",
-    "videopad-F_Paste.gbr": "daf5402bf16349b6ddc3264e88daac80ca115f27166dd9bcfea985948390ae1f",
-    "videopad-F_Silkscreen.gbr": "c6925be117d0a92a96d57d075687bb5bc34d458fcce4faf9b6776db8c1aff4ec",
-    "videopad-job.gbrjob": "bd9d0b071734df93ac362410cf881dac4de321b37e91535c42634918da1867d6",
-    "videopad.drl": "68eae240cccf8e4663ee459eddacd49807dc21e0af27010f8c4ee29f13675df2"
+    "videopad-B_Cu.gbr": "05872eca83c281fa614e1da066c4f102ff24be9fdee408d8afba204f57ccf14c",
+    "videopad-B_Mask.gbr": "6b8081e19fcd3447da962cbca3379160b956dc55eacd54e7bde3baf9a8b43a6c",
+    "videopad-B_Paste.gbr": "8e4e8cd421adcc590131e96a79ca053d3eaf57fd67f0cbded7ea983b83f5c622",
+    "videopad-B_Silkscreen.gbr": "89de5b0111361ec43227d81494c4bc83af939889e730fb459dff874a79b9d844",
+    "videopad-Edge_Cuts.gbr": "5e4f15861d2869204075df2adac27069fd554ae1757d68f9cf54cb6901d965cf",
+    "videopad-F_Cu.gbr": "bd9f5b080f358954dde128f4a306b41e41cc07d77b0871aa0feaff7622cc427d",
+    "videopad-F_Mask.gbr": "b38d4333f64ddde0dcf8b3fe28332556b1fd30d5479a1038533e79c5adbf83a4",
+    "videopad-F_Paste.gbr": "fed728e699a59386cc7373d62f2cd8d114f883080b1d12e3cd1106dc94a4c8ed",
+    "videopad-F_Silkscreen.gbr": "d683868a62d3e8b3bd91f440e364717881c816f831d540292bbd1f1df642eddd",
+    "videopad-job.gbrjob": "75589759a5de584b595b22a3e9e25b12909f368d5e8c3af207c9383247592dfc",
+    "videopad.drl": "c161fdba1229a2fd8abd43b90abf06b1af72b085263e7c68ef13c5c505a6644d"
   },
   "house": "pcbway",
   "kicad_cli_equivalent": [
@@ -209,7 +209,7 @@
     "https://www.pcbway.com/multi-layer-laminated-structure.html"
   ],
   "revision_blake3": {
-    "kicad_pcb": "529b590c5b7469b070cdca23a8c5d4bbc12cebf1618caf8ecb18261b0ec58ce9",
+    "kicad_pcb": "e7990b5b1a4370587fb67362280d7b68b5e1ea4800808d7a842ff8874ca5e7ff",
     "kicad_pro": "709512741693e8f27b0a3fd78ff46b23d81fd8e7990a7592dee25c766a57e5ca"
   },
   "size_mm": [
@@ -218,7 +218,7 @@
   ],
   "thickness_mm": 1.60048,
   "zip": "videopad-pcbway-gerbers.zip",
-  "zip_blake3": "f09c28d5d4914d77136f2e70134250c65494932100c67add1e3f3f2cd6b9008b",
+  "zip_blake3": "80837cde09c5d585ab73e93ac68121586b4e4bc6f846a00042cb19f151e242c9",
   "zip_contents": [
     "videopad-B_Cu.gbr",
     "videopad-B_Mask.gbr",
