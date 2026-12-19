@@ -21,6 +21,20 @@ Plan: `pcb-verification-plan.md`. Earlier review: `pcb-review.md`. Everything be
 
 One thing to know about the evidence: **Kelvin is a fork of KiCad** (its Gerbers are signed `KiCad Pcbnew 10.0.8-kelvin`). So "KiCad agrees with Kelvin" in steps 1 to 3 proves the files are not corrupt and that Kelvin did not drift from KiCad, but it is not a fully independent opinion. The independent evidence in this report is: my own parser and scripts (step 4, drill and placement checks), gerbonara reading the Gerbers, the manufacturers' datasheets, and JLCPCB's own library footprints.
 
+## Change after this verification (2026-12-19): via holes 0.25 → 0.3 mm
+
+JLCPCB's order form charges about $42 extra for 0.25 mm via holes (surcharge, forced 4-wire Kelvin test, forced TG155 material).
+All 516 small vias now have a 0.3 mm hole; the pad stays 0.5 mm, so the copper ring is 0.1 mm (JLCPCB standard tier: 0.3 mm hole,
+0.4/0.45 mm pad). Where this report says 0.25 mm vias or a 0.125 mm ring (N1, steps 2, 3 and 6), read 0.3 mm and 0.1 mm.
+
+- One +5V via moved 0.1 mm (223.075 → 223.175, 149.6) with its two track ends: after enlarging, its hole was 0.2 mm from the
+  neighbouring +5V via's hole. Zones refilled in KiCad.
+- KiCad DRC after the change: 0 errors, 0 unconnected, schematic parity clean, 1 known warning (U1 library footprint).
+- Smallest hole to hole 0.30 mm, smallest copper to hole 0.25 mm (JLCPCB limits 0.2 mm). N2's via-to-switch-hole gaps are 0.025 mm smaller.
+- Drill file: 529 × 0.30 (all vias), 49 × 1.00 plated; non-plated holes unchanged. `verify.sh`: all checks passed.
+- Fab files regenerated. `fab/jlcpcb` passes `kelvin fab check`. **`fab/pcbway` now fails PCBWay's preset**: ring 0.1 mm is under
+  its 0.1016 mm (4 mil) minimum. A 0.51 mm pad was tried and breaks 22 clearances, so the PCBWay files are not for ordering as they are.
+
 ## Notes found (none blocking)
 
 | # | Severity | Note | Proposed action |

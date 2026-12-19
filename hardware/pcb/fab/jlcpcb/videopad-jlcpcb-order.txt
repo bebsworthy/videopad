@@ -5,7 +5,7 @@ Copper weight: 1 oz outer, 0.5 oz inner
 Surface finish: ENIG
 Impedance control: no
 Minimum track / space: 0.2 / 0.15 mm
-Smallest drill: 0.25 mm
-Minimum via: 0.5 / 0.25 mm
+Smallest drill: 0.3 mm
+Minimum via: 0.5 / 0.3 mm
 Panel: single
 Assembly: yes
