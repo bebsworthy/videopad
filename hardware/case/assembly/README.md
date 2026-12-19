@@ -10,11 +10,14 @@ Frame: X = layout x, Y = -layout y, Z = 0 at the PCB top (same as `../case.ts`).
 | `DSA_1u.step`, `DSA_1.25u.step`, `DSA_1.5u.step`, `DSA_2.75u.step` | https://github.com/anhthang/dsa-keycap |
 | `mx_switch.step` | https://github.com/ConstantinoSchillebeeckx/cherry-mx-switch |
 
-The PCB model comes from `kelvin pcb export step videopad.kicad_pcb --no-dnp --subst-models`.
+The PCB is the bare board from `kelvin pcb export step videopad.kicad_pcb --board-only`. Its parts are plain boxes built in
+SolidCraft at nominal package sizes (188 boxes: sockets, LEDs, diodes, capacitors, resistors, fuse, U2, U3, Pico 2 and its USB
+socket); `pcb_parts.py` lists them from the board file into `pcb_parts.json`. KiCad's own part models are not used: SolidCraft
+flags them as needing repair (open shells).
 
 ## Placement
 
-- PCB: translated by (-114.525, 135.525, -1.6).
+- PCB: translated by (-114.525, 135.525, -1.558); the exported body is the 1.516 mm core, without copper and solder mask.
 - Switch: stood up (Y up to Z up), turned 180 degrees, housing bottom on the PCB, centre pin on the key centre.
 - Keycap: base 11.6 mm above the PCB when not pressed (assumed seat height; the cap and switch models do not define it).
 
@@ -64,3 +67,18 @@ shield by only 0.10 mm.
 Notes: the magnet pocket is 2.75 mm deep for a 2.5 mm magnet, so a magnet pushed fully home sits 1.0 mm from the sensor instead
 of 0.75 mm (the AS5600 accepts 0.5 to 3 mm). The Ø12.0 and Ø5.95 holes are nominal; printed holes usually come out smaller, so
 expect to ream them or print a test piece first.
+
+## PCB parts check
+
+| Check | Result |
+|---|---|
+| 188 part boxes against TopShell, Tray, MagnetCap, Knob, Magnet | no overlap |
+| Board against TopShell, Tray, MagnetCap | no overlap |
+| U3 (AS5600) top to magnet | 0.75 mm |
+| U3 top to MagnetCap | 0.75 mm |
+| C45 to MagnetCap | 1.88 mm |
+| Pico 2 board to Tray | 1.78 mm |
+| Pico 2 USB socket to Tray | 3.0 mm |
+
+Remaining import warnings: the downloaded DSA 1u, 1.5u and 2.75u keycap models have small surface gaps ("needs repair").
+The fit checks still run on them.

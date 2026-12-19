@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.8-kelvin"
     },
-    "CreationDate": "2026-12-19T10:49:31+00:00"
+    "CreationDate": "2026-12-19T16:00:59+00:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -19,7 +19,7 @@
     },
     "LayerNumber": 4,
     "BoardThickness": 1.6167,
-    "Finish": "None"
+    "Finish": "ENIG"
   },
   "DesignRules": [
     {

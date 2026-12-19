@@ -6,6 +6,8 @@ usage: fix_fab.py fab/jlcpcb [fab/pcbway ...]
    is the midpoint of the two contact holes. Footprint holes are at (2.54,-5.08) and (-3.81,-2.54); the keys are
    placed at 180 deg, so on the board the socket centre is switch centre + (0.635, +3.81) mm (y down).
 2. Hand-soldered parts (Pico 2, optional headers) are removed from the BOM and the placement file.
+3. Order notes: the inner copper is 15.2 um finished, which is JLCPCB's standard "0.5 oz" inner layer (stackup
+   JLC04161H-7628). The exporter converts the thickness and prints "0.4 oz", an option no order form offers.
 """
 import csv, glob, io, os, sys
 
@@ -48,8 +50,17 @@ def fix_bom(path):
     return len(rows) - len(out)
 
 
+def fix_order(path):
+    text = io.open(path, encoding="utf-8").read()
+    new = text.replace("0.4 oz inner", "0.5 oz inner").replace("0.4 oz (15.2 um) inner", "0.5 oz (15.2 um finished) inner")
+    io.open(path, "w", encoding="utf-8").write(new)
+    return int(new != text)
+
+
 for folder in sys.argv[1:]:
     for f in glob.glob(os.path.join(folder, "*cpl*.csv")) + glob.glob(os.path.join(folder, "*pos*.csv")) + glob.glob(os.path.join(folder, "*place*.csv")):
         print(f, "sockets moved to bottom: %d, hand-soldered rows removed: %d" % fix_cpl(f))
     for f in glob.glob(os.path.join(folder, "*bom*.csv")):
         print(f, "hand-soldered lines removed: %d" % fix_bom(f))
+    for f in glob.glob(os.path.join(folder, "*order*.txt")) + glob.glob(os.path.join(folder, "*report*.json")):
+        print(f, "inner copper label corrected: %d" % fix_order(f))

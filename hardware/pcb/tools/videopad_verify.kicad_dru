@@ -1,0 +1,43 @@
+(version 1)
+# Second-opinion rules for KiCad's DRC. Used only by tools/verify.sh, which copies this file next to a
+# scratch copy of the board as videopad.kicad_dru. Limits are JLCPCB's published multilayer capabilities
+# (jlcpcb.com/capabilities/pcb-capabilities, read 2026-12-19).
+#
+# KiCad applies only the LAST rule that matches for each kind of constraint, so for copper-to-edge,
+# copper-to-hole and hole-to-hole there is one "margin" rule each, set as a warning at a comfortable value.
+# verify_checks.py then fails if the smallest measured value is under JLCPCB's hard limit (0.2 mm for all three).
+# The board's own hard limits (0.2 mm edge, 0.25 mm hole clearance, 0.25 mm hole to hole) stay errors.
+
+(rule "JLC track width"
+	(constraint track_width (min 0.09mm)))
+(rule "JLC copper clearance"
+	(constraint clearance (min 0.09mm)))
+(rule "JLC via size, no surcharge"
+	(condition "A.Type == 'Via'")
+	(constraint via_diameter (min 0.45mm))
+	(constraint hole_size (min 0.2mm))
+	(constraint annular_width (min 0.075mm)))
+(rule "JLC plated pad hole"
+	(condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+	(constraint hole_size (min 0.3mm))
+	(constraint annular_width (min 0.15mm)))
+(rule "margin hole to hole 0.5"
+	(severity warning)
+	(constraint hole_to_hole (min 0.5mm)))
+(rule "margin copper to hole 0.3"
+	(severity warning)
+	(constraint hole_clearance (min 0.3mm)))
+(rule "margin copper to board edge and LED window 0.3"
+	(severity warning)
+	(constraint edge_clearance (min 0.3mm)))
+(rule "silkscreen clear of pads"
+	(layer outer)
+	(condition "A.Type == 'Pad'")
+	(constraint silk_clearance (min 0.15mm)))
+(rule "silkscreen text size"
+	(condition "A.Type == 'Text' || A.Type == 'Field'")
+	(layer "?.Silkscreen")
+	(constraint text_height (min 1.0mm))
+	(constraint text_thickness (min 0.15mm)))
+(rule "courtyards must not overlap"
+	(constraint courtyard_clearance (min 0mm)))

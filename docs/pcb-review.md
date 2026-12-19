@@ -35,7 +35,7 @@ Original verdict, kept for the record: do not order rev A as it stood. The autom
 | # | Item | Detail |
 |---|---|---|
 | 5 | Assembly cost is higher than `ordering.md` says | The SK6812MINI-E (and the Pico 2) are "Standard PCBA only" at JLCPCB. Economic assembly is not available, and the "bottom-side only, cheapest" option still pays the Standard setup fee. |
-| 6 | Surface finish is not set | `videopad-jlcpcb-order.txt` says "Surface finish: None". Choose lead-free HASL or ENIG on the order form. |
+| 6 | Surface finish was not set | Fixed: the board and `videopad-jlcpcb-order.txt` now say ENIG. |
 | 7 | Diode and LED rotation at JLC is unverified | SOD-123 and the LED are not in the rotation table. Check D1 (cathode towards the column side, the pad nearer the right board edge seen from the top, so the left-hand pad in a bottom-side preview) and one LED in JLC's placement preview. A wrong diode rotation kills the whole key matrix. |
 | 8 | 24.6 µF sits directly on VBUS | C47 + C48 (2 × 10 µF) plus 46 × 100 nF. USB allows 10 µF at plug-in. Most hosts tolerate it; to be safe, drop C48 or fit 2.2 µF parts. |
 | 9 | No fuse on the LED supply | A firmware bug could ask for 1.6 A (44 × 36 mA) from the USB port. The host port's own limit is the only protection. A 750 mA resettable fuse between pin 40 and the +5V plane would be cheap insurance while the board is being re-routed anyway. |

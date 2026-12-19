@@ -10,7 +10,7 @@
       "title": "Copper layers"
     },
     {
-      "detail": "1 oz (35 um) outer, 0.4 oz (15.2 um) inner",
+      "detail": "1 oz (35 um) outer, 0.5 oz (15.2 um finished) inner",
       "level": "pass",
       "title": "Copper weight"
     },
@@ -164,20 +164,20 @@
   },
   "drc_run": true,
   "files_blake3": {
-    "videopad-B_Cu.gbl": "1d3b14f6fb6993feb07e4d98618bd39191cc17895427526ea16c7f3596400156",
-    "videopad-B_Mask.gbs": "ae634292ae3185f3f543d6fa4d1639d73934e8f328d940f484cd9ee22c447d1e",
-    "videopad-B_Paste.gbp": "3c2e541484f03ea7b09957814e7c2abc66898516cdda5d47dad59147f277098a",
-    "videopad-B_Silkscreen.gbo": "35cdae91479cc1a1268c301244a558a8d0258bbbb40b722471a7f8f15028de3b",
-    "videopad-Edge_Cuts.gm1": "c0464aa1cc8818b3d3ca959ead76daea93fc03b65c768d8b0d145769dca28a52",
-    "videopad-F_Cu.gtl": "d9e096dfef1c5e5f03f71772262e6d53319754b563b16cf914f22606876e53de",
-    "videopad-F_Mask.gts": "b2c6edb5598150d5f3f94602154b3a91b92f604e3d83aeee1f9b0ca2beed4ed3",
-    "videopad-F_Paste.gtp": "6db0344cbced497eaa7849de38a0a76140c816bdc8bde67b2a4f7eee536089ef",
-    "videopad-F_Silkscreen.gto": "1b6d6215804894f58c6a25722746b895a1d06719e43bd8090108e8f85b0c77c0",
-    "videopad-In1_Cu.g1": "be6104f5b5db35048d39606249093fc2cace18ed188b3356b526d74202c326d6",
-    "videopad-In2_Cu.g2": "0a3beb21f5cf2dcbafb6684f600c96310346b8e78255a437cbb7a607a42fde3d",
-    "videopad-NPTH.drl": "04231de9c8405c5bbbe74748822afe0ca1c6a04f1babed33c67c6623b3d9324c",
-    "videopad-PTH.drl": "98f6da542a3eff91b3d41dd2dedc9030241f5fb1e915b15e5b4db8a0870a523d",
-    "videopad-job.gbrjob": "f024e7b07cda15aaf984f6f9479440f6d084401eb369e110220d0f274d09f431"
+    "videopad-B_Cu.gbl": "a3c3bd612bf97a6770500a854c99d74a92668d141355844547198de5c083e31d",
+    "videopad-B_Mask.gbs": "e54fceb2fc4a371b39a85a56099db4555ac8b3dc91ebd786cd38f4d5ad97a6ad",
+    "videopad-B_Paste.gbp": "9230fbf9a9b7d0cfb711f8cc6ebce7c8effec04110ad7d843897fabb241e4c20",
+    "videopad-B_Silkscreen.gbo": "0bc4965ff5e35c924db427e17a4294c20d3b4be8272e673009f1c0f3b20e27cc",
+    "videopad-Edge_Cuts.gm1": "97014550dccfac2f47ecdef15c95345d844d4b86aa0f41de38be5db1224b6a8a",
+    "videopad-F_Cu.gtl": "ec866da6c1c4c49c3b0d45176f1e704f6ba50c4db334cd13b6e62adefa984d24",
+    "videopad-F_Mask.gts": "00bde6b8353891ce5388f37e9555695f8a674ae15b202e5bca47810952d34c87",
+    "videopad-F_Paste.gtp": "3d4ddfe9578c502d200afb8ce1dc49f7a8dc9d172ebb53057788d79bb60e2731",
+    "videopad-F_Silkscreen.gto": "3c2486b75d2add321df6d46971b5100d764227dec168bc9fc9f25f2cd3fcceb3",
+    "videopad-In1_Cu.g1": "ba803168567b7f99bae7e854b9cc74c19fedf9e8439a223de38e151eb64be516",
+    "videopad-In2_Cu.g2": "7c9d743a9f1c04a37ec87606bbc95e371234d18ce71043b8bca4dacffe751188",
+    "videopad-NPTH.drl": "5d3dc256e196a1e073b94188d55f34ccf37278a0ba00cf12642202aee719f40a",
+    "videopad-PTH.drl": "d131ff1154cec586c4f7715ce28a0046ee2cb84b77175bb9f1b9cb496e556929",
+    "videopad-job.gbrjob": "c43d94a7b4f6889afed0210d38baf7dbad674749ff130c05edbb8c0b026286a7"
   },
   "house": "jlcpcb",
   "kicad_cli_equivalent": [
@@ -226,7 +226,7 @@
     "https://github.com/bennymeg/Fabrication-Toolkit/blob/master/plugins/transformations.csv"
   ],
   "revision_blake3": {
-    "kicad_pcb": "185f4833d5830cf1f101a9977f0a26f381fde92db4d500d1f3bba4492ab4c7d6",
+    "kicad_pcb": "fd5c3681df3954b7e293fd90bc1a358d88930d157be773071173ffc3c0d44940",
     "kicad_pro": "8ef3b42a06fe75f51e9e08dbb5563911ab4b299559bf7ae9f4b8196d454363ec"
   },
   "size_mm": [
@@ -235,7 +235,7 @@
   ],
   "thickness_mm": 1.61668,
   "zip": "videopad-jlcpcb-gerbers.zip",
-  "zip_blake3": "67707a2814ba972d91ea359735e9efb7af16b68b3a432860821075b2a8b9469f",
+  "zip_blake3": "5752493b6b64d13e9601dced2dc5ea77206c40996de9c9f383e2e9203f08e43c",
   "zip_contents": [
     "videopad-B_Cu.gbl",
     "videopad-B_Mask.gbs",

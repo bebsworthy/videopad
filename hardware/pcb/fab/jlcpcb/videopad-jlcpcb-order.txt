@@ -1,8 +1,8 @@
 Layers: 4
 Board size: 220.5 x 155.3 mm
 Board thickness: 1.6167 mm
-Copper weight: 1 oz outer, 0.4 oz inner
-Surface finish: None
+Copper weight: 1 oz outer, 0.5 oz inner
+Surface finish: ENIG
 Impedance control: no
 Minimum track / space: 0.2 / 0.15 mm
 Smallest drill: 0.25 mm

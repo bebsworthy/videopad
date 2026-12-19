@@ -7,7 +7,7 @@ After every `kelvin pcb fab` export, run `python3 hardware/pcb/tools/fix_fab.py 
 1. Upload `hardware/pcb/fab/jlcpcb/videopad-jlcpcb-gerbers.zip`.
    - **4 layers** (stackup JLC04161H-7628: In1 = GND plane, In2 = +5 V plane), 1.6 mm, 220.5 × 155.3 mm.
    - Min track/space 0.2/0.15 mm, smallest via 0.5/0.25 mm: standard JLC capability, no extra fee.
-   - **Surface finish must be chosen on the form** (the exported notes say "None"): ENIG, or lead-free HASL to save money. Any mask colour; black or white looks best with RGB.
+   - Surface finish: **ENIG**, as the order notes now say (lead-free HASL also works and costs less). Any mask colour; black or white looks best with RGB.
 2. Turn on **PCB Assembly**, type **Standard** (the SK6812MINI-E LEDs are not available on Economic):
    - Assembly side: Bottom, or Both if JLC should also fit U3/C45/C46 (see `bom.md` §1).
    - Upload `videopad-jlcpcb-bom.csv` and `videopad-jlcpcb-cpl.csv` from the same folder (LCSC numbers included).

@@ -10,7 +10,7 @@
       "title": "Copper layers"
     },
     {
-      "detail": "1 oz (35 um) outer, 0.4 oz (15.2 um) inner",
+      "detail": "1 oz (35 um) outer, 0.5 oz (15.2 um finished) inner",
       "level": "pass",
       "title": "Copper weight"
     },
@@ -144,19 +144,19 @@
   },
   "drc_run": true,
   "files_blake3": {
-    "videopad-B_Cu.gbr": "c9a81961877ea4d637ae1b2e821f695ea308ed448ad55524579e6e11d02a0978",
-    "videopad-B_Mask.gbr": "8920a1ce9f28374e56927c19e092596d29b6111a7b01b8ea7b3a209c17221268",
-    "videopad-B_Paste.gbr": "3ad9924c6a4afdbfa6cc6ae79f9e431eb696327f41a4f2efc648e3c4bf408613",
-    "videopad-B_Silkscreen.gbr": "7585b41f6704e19cfa4d68d112500950e8303e8f911016e0e03f70f5ba7e6daa",
-    "videopad-Edge_Cuts.gbr": "ab86c7cdf3ed05de0f88af6e050f989b51f8af69bf683709075d2f8edb7536a3",
-    "videopad-F_Cu.gbr": "a9977da9eab4a85fa7a7ffd2ad1fcdeb9497951b77a9350a93dd2b377b4506fa",
-    "videopad-F_Mask.gbr": "e9c4d08c9dfb46fcfa02ec73b67454ddb435ba4e2f97bb4722039344e41f6164",
-    "videopad-F_Paste.gbr": "23cd351abb9513f604ce3d8d737d6f72a3e0719551a6417d5f03cc166e92c346",
-    "videopad-F_Silkscreen.gbr": "b2105f8f2ac10f59ca0c260a51738194aff1c2e53beecb80ad996412947be0e1",
-    "videopad-In1_Cu.gbr": "60a0d7784784449be286b6417fdbc0c04a338d6bdfbd7d15b7451aedfa289da4",
-    "videopad-In2_Cu.gbr": "152752eb120c5b447a7a8289deaf44553f965b997baa4565f79b91829fce2e73",
-    "videopad-job.gbrjob": "c645bee417b61663da66318cd2d34af7ec63a0bd82afd7e4650491cd660109d6",
-    "videopad.drl": "40cab248e1e241827edb3ab6094c697448b677926897160703a1ce6aa247e7bd"
+    "videopad-B_Cu.gbr": "62e4cda01eba3c098db9d5c7ddd983aa625358eae95326402e7dd84f25fd2e08",
+    "videopad-B_Mask.gbr": "60d01157f446b9419d58825ca461a2d917d59a1c3d2f501345905d8bddedeb42",
+    "videopad-B_Paste.gbr": "71cb96cd2f42a5844b8014832f9d62e6b523683f566c400e78519e5b1eb7879a",
+    "videopad-B_Silkscreen.gbr": "3389066c8b66d580ad7eecd0ff023e198f9ee83b4ec3d8ddbc7e2d0ecd4473f5",
+    "videopad-Edge_Cuts.gbr": "33896cc32ae17753f8e11f24f64a4f98453fd426c18199a174ed0fa0e31a3a55",
+    "videopad-F_Cu.gbr": "d2c32516e2b9ae793d8de5a93f22661568bf2e21c5635cca2e5dae4032fb147c",
+    "videopad-F_Mask.gbr": "acb900fa8c7b99fa8430ee820916bb409856b01a32c0b6c1347a85b15219c765",
+    "videopad-F_Paste.gbr": "7bff2bd9bb33095c4fbdd2e04c0f2c2c89472059cad79545693fb6e8470694df",
+    "videopad-F_Silkscreen.gbr": "bbd26bea0695f7571cade689ac9dd30cc47957c9e5e2359737f8b99c50d8fdeb",
+    "videopad-In1_Cu.gbr": "af1e2583ca92e03a2d604b1461ef0a7f31eb70ee6b7a22615f7bcb0814d18799",
+    "videopad-In2_Cu.gbr": "0e0565c9b3c1d2ce4bf1899313f3d4dc397b151b59539825a1bf5bd24876f54d",
+    "videopad-job.gbrjob": "a73a16130dfa98fa3c841df0dc36e06a22a2c55b7b7d27e89b890cc8af1415e3",
+    "videopad.drl": "3055ae3826e22b29122668e037dc13ef5c0eaee2058cdf657355a462e2323c35"
   },
   "house": "pcbway",
   "kicad_cli_equivalent": [
@@ -206,7 +206,7 @@
     "https://www.pcbway.com/multi-layer-laminated-structure.html"
   ],
   "revision_blake3": {
-    "kicad_pcb": "185f4833d5830cf1f101a9977f0a26f381fde92db4d500d1f3bba4492ab4c7d6",
+    "kicad_pcb": "fd5c3681df3954b7e293fd90bc1a358d88930d157be773071173ffc3c0d44940",
     "kicad_pro": "8ef3b42a06fe75f51e9e08dbb5563911ab4b299559bf7ae9f4b8196d454363ec"
   },
   "size_mm": [
@@ -215,7 +215,7 @@
   ],
   "thickness_mm": 1.61668,
   "zip": "videopad-pcbway-gerbers.zip",
-  "zip_blake3": "2acaa8dca188310330b4fa7083b48c5a9c7f3eb89d7eec23ee4302ae9d319800",
+  "zip_blake3": "83d12da8eda364acf04f25b4cc8d1f378fd030b5be7d73af037b1424cd433e80",
   "zip_contents": [
     "videopad-B_Cu.gbr",
     "videopad-B_Mask.gbr",
