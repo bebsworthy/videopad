@@ -85,7 +85,7 @@ Key sizes are approximate (eyeballed from product photos, in keyboard units, 1u 
 | 43 | Transport | SCRL | 0x1E | jog-LED bit 2 | 1u |
 | 44 | Multicam | FN | — (not sent in Resolve mode) | — | 1.25u |
 
-PCB rev A uses DiSE-measured sizes: IN, OUT, SOURCE and TIMELINE are 1.5u, STOP/PLAY is 2.75u (stabilized) and FN is 1.25u. Exact positions are in `hardware/pcb/tools/layout.py`.
+PCB rev A uses DiSE-measured sizes: IN, OUT, SOURCE and TIMELINE are 1.5u, STOP/PLAY is 2.75u (stabilized) and FN is 1.25u. Exact positions are in `hardware/v1-4layers/pcb/tools/layout.py`.
 
 **LEDs: 21 in total**, 18 key LEDs (output report 2) and 3 jog-mode LEDs (output report 4).
 
@@ -153,7 +153,7 @@ The Pico 2 exposes GP0–GP22 and GP26–GP28. GP23–25 and GP29 are used on th
 Power: USB VBUS (5 V, Pico pin 40) passes through F1, a 0.75 A resettable fuse, and then feeds the SK6812 chain and U2 as +5V. Capacitance on the USB supply totals about 9.2 µF (USB allows 10 µF). Everything else runs on the Pico's 3.3 V regulator. **The firmware must cap the LED brightness.** 44 SK6812MINI-E at full white draw up to ≈ 1.6 A (12 mA per colour). Keep the total below 400 mA: for example, a global brightness limit of about 15% of full white, or only a few LEDs lit at full.
 
 ### 3.4 LED chain
-Every key has an SK6812MINI-E reverse-mount RGB LED shining through the switch (44 in total, one 100 nF cap each). They form one serpentine chain through the keys; the order is `led_order()` in `hardware/pcb/tools/layout.py`, and the firmware takes a `led_index[key]` table generated from it.
+Every key has an SK6812MINI-E reverse-mount RGB LED shining through the switch (44 in total, one 100 nF cap each). They form one serpentine chain through the keys; the order is `led_order()` in `hardware/v1-4layers/pcb/tools/layout.py`, and the firmware takes a `led_index[key]` table generated from it.
 
 In Resolve mode the 21 Resolve LEDs (report 2 bits 0–17, report 4 bits 0–2) map to their keys' LEDs in a fixed colour (warm white by default). Keys without a Resolve LED stay off or show a dim per-profile colour.
 
@@ -391,7 +391,7 @@ Configurable for each profile:
 | M3 | PCB rev A in the printed case | Every key and LED checked in both modes |
 | M4 | Keyboard-mode profiles and tap/hold | 4 default profiles, profile switching through SYNC BIN + CAM n |
 | M5 | WebHID configurator | Remap a key and see it work without reflashing |
-| M6 | PCB (Kelvin/KiCad) | Rev A Gerbers, BOM and CPL in `hardware/pcb/fab/` |
+| M6 | PCB (Kelvin/KiCad) | Rev A Gerbers, BOM and CPL in `hardware/v1-4layers/pcb/fab/` |
 
 ---
 

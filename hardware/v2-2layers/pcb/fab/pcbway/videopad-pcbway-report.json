@@ -1,0 +1,235 @@
+{
+  "board": "videopad.kicad_pcb",
+  "board_preflight": "failed",
+  "bom": "videopad-pcbway-bom.csv",
+  "bom_lines": 54,
+  "checks": [
+    {
+      "detail": "2",
+      "level": "pass",
+      "title": "Copper layers"
+    },
+    {
+      "detail": "1 oz (35 um)",
+      "level": "pass",
+      "title": "Copper weight"
+    },
+    {
+      "detail": "1.60 mm",
+      "level": "pass",
+      "title": "Board thickness"
+    },
+    {
+      "detail": "closed, 220.5 x 155.3 mm",
+      "level": "pass",
+      "title": "Board outline"
+    },
+    {
+      "detail": "smallest 0.2 mm, minimum 0.1 mm",
+      "level": "pass",
+      "title": "Track width"
+    },
+    {
+      "detail": "smallest 0.3 mm, minimum 0.15 mm",
+      "level": "pass",
+      "title": "Via drill"
+    },
+    {
+      "detail": "smallest 0.1 mm is under the minimum 0.1016 mm",
+      "level": "fail",
+      "title": "Via annular ring"
+    },
+    {
+      "detail": "smallest 0.3 mm, minimum 0.15 mm",
+      "level": "pass",
+      "title": "Pad annular ring"
+    },
+    {
+      "detail": "smallest 1 mm, minimum 0.15 mm",
+      "level": "pass",
+      "title": "Plated hole"
+    },
+    {
+      "detail": "smallest 0.2 mm (zone GND at (320.5, 255.3)), minimum 0.127 mm",
+      "level": "pass",
+      "title": "Zone minimum width"
+    },
+    {
+      "detail": "smallest 0.15 mm (Reference SW44 at (305.975, 162.775)), minimum 0.15 mm",
+      "level": "pass",
+      "title": "Silkscreen line width"
+    },
+    {
+      "detail": "smallest text 1 mm high, minimum 0.8 mm",
+      "level": "pass",
+      "title": "Silkscreen text size"
+    },
+    {
+      "detail": "the board's minimum mask web is 0.1 mm, under PCBWay's 0.1016 mm: the plotted mask can keep slivers that the fab cannot make. Set it in Board Setup > Solder Mask/Paste",
+      "level": "warn",
+      "title": "Mask web"
+    },
+    {
+      "detail": "Exported files match",
+      "level": "pass",
+      "title": "Gerber folder"
+    },
+    {
+      "detail": "All archived files match the export",
+      "level": "pass",
+      "title": "Fabrication ZIP"
+    },
+    {
+      "detail": "992 holes in the files, 992 on the board",
+      "level": "pass",
+      "title": "Drill holes"
+    },
+    {
+      "detail": "no copper of different nets closer than 0.1 mm",
+      "level": "pass",
+      "title": "Copper spacing"
+    },
+    {
+      "detail": "402 places under the advised 0.25 mm (least 0.2 mm), smallest 0.2 mm, at (132.2578, 128.8278) (134.8922, 128.8278) (237.0701, 179.9039)",
+      "level": "warn",
+      "title": "Copper to board edge"
+    },
+    {
+      "detail": "holes beside a via or a thermal via pad at least 0.2794 mm",
+      "level": "pass",
+      "title": "Via hole spacing"
+    },
+    {
+      "detail": "holes of two pads at least 0.4064 mm",
+      "level": "pass",
+      "title": "Pad hole spacing"
+    },
+    {
+      "detail": "none",
+      "level": "pass",
+      "title": "Unrouted connections"
+    },
+    {
+      "detail": "0 errors, 1 warning under the project's own rules",
+      "level": "warn",
+      "title": "Design rules"
+    },
+    {
+      "detail": "6 vias are inside pads: LED2 pad 1, C16 pad 2, C17 pad 2, C24 pad 2, C23 pad 2, U1 pad 18. The solder can run down a via in a pad unless the fab fills and caps it",
+      "level": "info",
+      "title": "Vias in pads"
+    },
+    {
+      "detail": "F.Cu 92 %, B.Cu 89 %",
+      "level": "info",
+      "title": "Copper balance"
+    },
+    {
+      "detail": "54 BOM lines, 186 placements",
+      "level": "info",
+      "title": "Assembly files"
+    },
+    {
+      "detail": "185 without a manufacturer part number: C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12 and 173 more",
+      "level": "warn",
+      "title": "Part numbers"
+    },
+    {
+      "detail": "J2, J3, U1",
+      "level": "info",
+      "title": "Not populated"
+    }
+  ],
+  "copper_layers": 2,
+  "counts": {
+    "fail": 1,
+    "info": 4,
+    "pass": 18,
+    "warn": 4
+  },
+  "drc_run": true,
+  "files_blake3": {
+    "videopad-B_Cu.gbr": "2b3fd3898c76020564145f7f64e2747475c8783959e3a58fdf1d6e4ea6d60aa4",
+    "videopad-B_Mask.gbr": "0103978a4dff1a3ff2de3bd68d6d004adfcd3faafd23fd2c64d4a2d5d765fab1",
+    "videopad-B_Paste.gbr": "dde3f5612afcc419a004eed3dc4797786415d3a71a5a10cd7ffc9cff0f083870",
+    "videopad-B_Silkscreen.gbr": "9f27ac9c32991af7ae1908a0b891f99433ad55a5427fac94638803ad7977afc2",
+    "videopad-Edge_Cuts.gbr": "f34d393e25527c0895d6bd642bd13fc4459b9c4c91b7812c16801d2b8f2728a1",
+    "videopad-F_Cu.gbr": "b779018857902c2d56345433c7bcdc039fb64f62832d57f297d7a34ff5fed0ec",
+    "videopad-F_Mask.gbr": "3bee792f2d175b0842dad06b0ce1c3d897045b5f39c9f812b441d4485719f30b",
+    "videopad-F_Paste.gbr": "daf5402bf16349b6ddc3264e88daac80ca115f27166dd9bcfea985948390ae1f",
+    "videopad-F_Silkscreen.gbr": "c6925be117d0a92a96d57d075687bb5bc34d458fcce4faf9b6776db8c1aff4ec",
+    "videopad-job.gbrjob": "bd9d0b071734df93ac362410cf881dac4de321b37e91535c42634918da1867d6",
+    "videopad.drl": "68eae240cccf8e4663ee459eddacd49807dc21e0af27010f8c4ee29f13675df2"
+  },
+  "house": "pcbway",
+  "kicad_cli_equivalent": [
+    [
+      "pcb",
+      "export",
+      "gerbers",
+      "--layers",
+      "F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts",
+      "--precision",
+      "6",
+      "--check-zones",
+      "--no-x2",
+      "--no-protel-ext",
+      "--output",
+      "/Users/boyd/wip/videopad/hardware/v2-2layers/pcb/fab/pcbway/gerbers/",
+      "/Users/boyd/wip/videopad/hardware/v2-2layers/pcb/videopad.kicad_pcb"
+    ],
+    [
+      "pcb",
+      "export",
+      "drill",
+      "--format",
+      "excellon",
+      "--excellon-units",
+      "mm",
+      "--excellon-zeros-format",
+      "decimal",
+      "--drill-origin",
+      "absolute",
+      "--excellon-oval-format",
+      "route",
+      "--output",
+      "/Users/boyd/wip/videopad/hardware/v2-2layers/pcb/fab/pcbway/gerbers/",
+      "/Users/boyd/wip/videopad/hardware/v2-2layers/pcb/videopad.kicad_pcb"
+    ]
+  ],
+  "order": "videopad-pcbway-order.txt",
+  "placement_count": 186,
+  "placements": "videopad-pcbway-cpl.csv",
+  "preflight": "videopad-pcbway-preflight.png",
+  "requirements": [
+    "https://www.pcbway.com/helpcenter/generate_gerber/How_to_Export_Gerber__BOM__and_Pick_and_Place_Files_in_KiCad_9_0.html",
+    "https://www.pcbway.com/assembly-file-requirements.html",
+    "https://www.pcbway.com/img/images/pcbway/Sample_BOM_PCBWay.xlsx",
+    "https://www.pcbway.com/capabilities.html",
+    "https://www.pcbway.com/multi-layer-laminated-structure.html"
+  ],
+  "revision_blake3": {
+    "kicad_pcb": "529b590c5b7469b070cdca23a8c5d4bbc12cebf1618caf8ecb18261b0ec58ce9",
+    "kicad_pro": "709512741693e8f27b0a3fd78ff46b23d81fd8e7990a7592dee25c766a57e5ca"
+  },
+  "size_mm": [
+    220.5,
+    155.3
+  ],
+  "thickness_mm": 1.60048,
+  "zip": "videopad-pcbway-gerbers.zip",
+  "zip_blake3": "f09c28d5d4914d77136f2e70134250c65494932100c67add1e3f3f2cd6b9008b",
+  "zip_contents": [
+    "videopad-B_Cu.gbr",
+    "videopad-B_Mask.gbr",
+    "videopad-B_Paste.gbr",
+    "videopad-B_Silkscreen.gbr",
+    "videopad-Edge_Cuts.gbr",
+    "videopad-F_Cu.gbr",
+    "videopad-F_Mask.gbr",
+    "videopad-F_Paste.gbr",
+    "videopad-F_Silkscreen.gbr",
+    "videopad-job.gbrjob",
+    "videopad.drl"
+  ]
+}

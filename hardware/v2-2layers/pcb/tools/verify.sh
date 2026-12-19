@@ -1,8 +1,8 @@
 #!/bin/sh
 # VideoPad PCB: independent re-check before every order. Reruns steps 1-4 and 7 of docs/pcb-verification.md.
-#   sh hardware/pcb/tools/verify.sh        (from anywhere; takes about a minute)
+#   sh hardware/v2-2layers/pcb/tools/verify.sh        (from anywhere; takes about a minute)
 # Exit code 0 = nothing found. Non-zero = at least one FAIL line above.
-# Works on a temporary copy: real KiCad never opens or saves the files in hardware/pcb.
+# Works on a temporary copy: real KiCad never opens or saves the files in hardware/v2-2layers/pcb.
 # Needs: KiCad 10 (kicad-cli), python3. Optional: Kelvin (netlist cross-check), gerbonara (pad cross-check;
 # point GERBONARA_PYTHON at a Python that has it).
 KICAD=${KICAD_CLI:-/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli}
@@ -52,7 +52,7 @@ EOF
 run "$PY" "$TOOLS/verify_checks.py" reports "$W/out/erc.json" "$W/out/drc.json"
 
 echo "== 3 and 7. Manufacturing and assembly files"
-"$KICAD" pcb export gerbers -o "$W/out/kicad/" -l F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts "$W/plain/videopad.kicad_pcb" > /dev/null 2>&1 || { echo "FAIL  KiCad Gerber export"; fail=1; }
+"$KICAD" pcb export gerbers -o "$W/out/kicad/" -l F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts "$W/plain/videopad.kicad_pcb" > /dev/null 2>&1 || { echo "FAIL  KiCad Gerber export"; fail=1; }
 "$KICAD" pcb export drill -o "$W/out/kicad/" --excellon-separate-th "$W/plain/videopad.kicad_pcb" > /dev/null 2>&1 || { echo "FAIL  KiCad drill export"; fail=1; }
 "$KICAD" pcb export pos -o "$W/out/kicad/pos.csv" --format csv --units mm --exclude-dnp "$W/plain/videopad.kicad_pcb" > /dev/null 2>&1 || { echo "FAIL  KiCad placement export"; fail=1; }
 run "$PY" "$TOOLS/verify_checks.py" fab "$PCB/videopad.kicad_pcb" "$W/out/kicad" "$PCB/fab"

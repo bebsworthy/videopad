@@ -17,7 +17,7 @@ Plan: `pcb-verification-plan.md`. Earlier review: `pcb-review.md`. Everything be
 | 7 | Assembly data | pass offline; rotations still need JLCPCB's preview |
 | 8 | Mechanical against the case | pass: every position matches; 1:1 print made |
 | 9 | JLCPCB's own checks | **not checked** (needs your login): list below |
-| 10 | Report and guard script | done: `hardware/pcb/tools/verify.sh` exits 0 |
+| 10 | Report and guard script | done: `hardware/v1-4layers/pcb/tools/verify.sh` exits 0 |
 
 One thing to know about the evidence: **Kelvin is a fork of KiCad** (its Gerbers are signed `KiCad Pcbnew 10.0.8-kelvin`). So "KiCad agrees with Kelvin" in steps 1 to 3 proves the files are not corrupt and that Kelvin did not drift from KiCad, but it is not a fully independent opinion. The independent evidence in this report is: my own parser and scripts (step 4, drill and placement checks), gerbonara reading the Gerbers, the manufacturers' datasheets, and JLCPCB's own library footprints.
 
@@ -82,7 +82,7 @@ No silkscreen-over-pad, text-size, courtyard-overlap, track-width or clearance w
 
 ## Step 4 — Circuit logic by script **Pass (18 of 18)**
 
-Script: `hardware/pcb/tools/check_netlist.py` (own parser, no KiCad or Kelvin code).
+Script: `hardware/v1-4layers/pcb/tools/check_netlist.py` (own parser, no KiCad or Kelvin code).
 
 - Board pad nets equal schematic nets: 518 pad/net pairs.
 - Key matrix: 44 switches, 44 diodes, each key is row → switch → diode anode, cathode → column; 44 unique positions; every legend sits at the row and column the spec gives; rows on GP2–7, columns on GP8–15.
@@ -142,7 +142,7 @@ Not needed, as planned: USB impedance (no USB tracks on this board), field solve
 | R, C, fuse | Not polarised | — | Correct |
 | AS5600 (C55240803) | JLCPCB footprint could not be read | 270 (top) | Per the table only; **check in preview** |
 
-- Visual aids, in `hardware/pcb/review/verification/`: `videopad-ibom.html` (InteractiveHtmlBom, open in a browser), `kicad-3d-top.png`, `kicad-3d-bottom.png`.
+- Visual aids, in `hardware/v1-4layers/pcb/review/verification/`: `videopad-ibom.html` (InteractiveHtmlBom, open in a browser), `kicad-3d-top.png`, `kicad-3d-bottom.png`.
 - Stock and price at JLCPCB, read 2026-12-19:
 
 | Part | LCSC | JLCPCB stock | Price (USD, qty 1) | Class |
@@ -162,7 +162,7 @@ Not needed, as planned: USB impedance (no USB tracks on this board), field solve
 
 ## Step 8 — Mechanical **Pass**
 
-Compared with `hardware/case/case.ts`, using SW1 as the common origin:
+Compared with `hardware/v1-4layers/case/case.ts`, using SW1 as the common origin:
 
 - Board outline 220.5 × 155.3 mm; case cavity 221.5 × 156.3 mm, centred on the board (0.5 mm gap all round).
 - 44 switch positions: largest difference 0.00005 mm.
@@ -170,7 +170,7 @@ Compared with `hardware/case/case.ts`, using SW1 as the common origin:
 - Wheel centre: exactly on U3 (286.925, 212.2).
 - USB opening: on the Pico's centre line. BOOTSEL access hole: 11.8 mm from the Pico's USB end; the datasheet puts the button about 12 mm from that end (not dimensioned there).
 - Every LED window is 5.08 mm from its switch centre, on the side away from the pins, where MX switches have their LED slot.
-- 1:1 print: `hardware/pcb/review/verification/videopad-1to1.pdf` (page 1 top, page 2 bottom as seen from the bottom). Print on A4 landscape at 100 % and check the 100 mm bar with a ruler before laying parts on it.
+- 1:1 print: `hardware/v1-4layers/pcb/review/verification/videopad-1to1.pdf` (page 1 top, page 2 bottom as seen from the bottom). Print on A4 landscape at 100 % and check the 100 mm bar with a ruler before laying parts on it.
 
 ## Step 9 — JLCPCB's own checks **Not checked: needs your login**
 
@@ -189,14 +189,14 @@ Compared with `hardware/case/case.ts`, using SW1 as the common origin:
 
 ## Step 10 — Guard script **Done**
 
-`sh hardware/pcb/tools/verify.sh` reruns steps 1 to 4 and 7 on a temporary copy in about a minute and exits non-zero on any finding. Last run: 35 checks passed, exit code 0; output saved in `review/verification/verify-output.txt`. It was also shown to fail on a planted fault (a diode rotation changed in a copy of the placement file).
+`sh hardware/v1-4layers/pcb/tools/verify.sh` reruns steps 1 to 4 and 7 on a temporary copy in about a minute and exits non-zero on any finding. Last run: 35 checks passed, exit code 0; output saved in `review/verification/verify-output.txt`. It was also shown to fail on a planted fault (a diode rotation changed in a copy of the placement file).
 
 Files added:
 
-- `hardware/pcb/tools/verify.sh`: the one command.
-- `hardware/pcb/tools/check_netlist.py`: step 4.
-- `hardware/pcb/tools/verify_checks.py`: netlist, zone, report, fab and placement comparisons.
-- `hardware/pcb/tools/videopad_verify.kicad_dru`: the stricter DRC rules (copied next to the scratch board only, so Kelvin never sees it).
+- `hardware/v1-4layers/pcb/tools/verify.sh`: the one command.
+- `hardware/v1-4layers/pcb/tools/check_netlist.py`: step 4.
+- `hardware/v1-4layers/pcb/tools/verify_checks.py`: netlist, zone, report, fab and placement comparisons.
+- `hardware/v1-4layers/pcb/tools/videopad_verify.kicad_dru`: the stricter DRC rules (copied next to the scratch board only, so Kelvin never sees it).
 
 The pad-by-pad Gerber reading needs the `gerbonara` Python package; without it that one check is skipped and says so.
 

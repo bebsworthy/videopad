@@ -1,10 +1,10 @@
 # VideoPad — Ordering guide (rev A)
 
-After every `kelvin pcb fab` export, run `python3 hardware/pcb/tools/fix_fab.py hardware/pcb/fab/jlcpcb hardware/pcb/fab/pcbway`. It moves the hot-swap sockets to the bottom side in the placement files. The files in the repo already have it applied.
+After every `kelvin pcb fab` export, run `python3 hardware/v1-4layers/pcb/tools/fix_fab.py hardware/v1-4layers/pcb/fab/jlcpcb hardware/v1-4layers/pcb/fab/pcbway`. It moves the hot-swap sockets to the bottom side in the placement files. The files in the repo already have it applied.
 
 ## PCB and assembly: JLCPCB (ships to France with DHL/FedEx; import VAT is charged at checkout)
 
-1. Upload `hardware/pcb/fab/jlcpcb/videopad-jlcpcb-gerbers.zip`.
+1. Upload `hardware/v1-4layers/pcb/fab/jlcpcb/videopad-jlcpcb-gerbers.zip`.
    - **4 layers** (stackup JLC04161H-7628: In1 = GND plane, In2 = +5 V plane), 1.6 mm, 220.5 × 155.3 mm.
    - Min track/space 0.2/0.15 mm, smallest via 0.5/0.3 mm. On the form choose "Min via hole size/diameter: 0.3mm/(0.4/0.45mm)"; the 0.25 mm option adds about $42 (surcharge, forced Kelvin test and TG155 material).
    - Surface finish: **ENIG**, as the order notes now say (lead-free HASL also works and costs less). Any mask colour; black or white looks best with RGB.
@@ -20,11 +20,11 @@ After every `kelvin pcb fab` export, run `python3 hardware/pcb/tools/fix_fab.py 
 3. Order 5 boards; assembly can be 2 boards, the minimum.
 4. **Not orderable from JLC:** switches, keycaps, stabilizer, bearings, pin, magnet, screws (see `bom.md` §2).
 
-**PCBWay alternative:** the files are in `hardware/pcb/fab/pcbway/`. PCBWay sources parts itself, and its quote takes about 1–2 days. Its preflight passes; vias have a 0.125 mm annular ring (PCBWay minimum 0.1016 mm).
+**PCBWay alternative:** the files are in `hardware/v1-4layers/pcb/fab/pcbway/`. PCBWay sources parts itself, and its quote takes about 1–2 days. Its preflight passes; vias have a 0.125 mm annular ring (PCBWay minimum 0.1016 mm).
 
 ## Case: MJF PA12
 
-- **Sculpteo** (Villejuif, FR): upload `hardware/case/videopad_case.3mf` (4 parts). Material "PA12 (MJF)", finish "Black dyed" or "Vapor smoothed black". Expect about 5–7 working days plus shipping inside France.
+- **Sculpteo** (Villejuif, FR): upload `hardware/v1-4layers/case/videopad_case.3mf` (4 parts). Material "PA12 (MJF)", finish "Black dyed" or "Vapor smoothed black". Expect about 5–7 working days plus shipping inside France.
 - **JLC3DP**: same file, "MJF PA12-HP Nylon", black dyeing. It can ship in the same box as the PCBs.
 
 ## Timeline from today (2026-12-18)

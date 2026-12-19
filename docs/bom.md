@@ -1,7 +1,7 @@
 # VideoPad — Bill of Materials
 
-Board rev A: 220.5 × 155.3 mm, 4 layers (GND and +5 V inner planes), 1.6 mm, ENIG recommended. Fab files: `hardware/pcb/fab/jlcpcb/` and `hardware/pcb/fab/pcbway/`. Source: `hardware/pcb/`.
-Case: `hardware/case/` (STEP / 3MF / SolidCraft `.scd`, generated from `case.ts`).
+Board rev A: 220.5 × 155.3 mm, 4 layers (GND and +5 V inner planes), 1.6 mm, ENIG recommended. Fab files: `hardware/v1-4layers/pcb/fab/jlcpcb/` and `hardware/v1-4layers/pcb/fab/pcbway/`. Source: `hardware/v1-4layers/pcb/`.
+Case: `hardware/v1-4layers/case/` (STEP / 3MF / SolidCraft `.scd`, generated from `case.ts`).
 
 LCSC stock below was checked on 2026-12-18. Re-check it on the day you order.
 
@@ -51,7 +51,7 @@ The genuine Kailh socket (C2803348) is out of stock; the clone has the same foot
 | Rubber feet | 4 | Ø10 mm self-adhesive | |
 | USB cable | 1 | micro-USB to USB-C/A, **slim overmold ≤ 11 × 8 mm** | the Pico 2 uses micro-USB |
 
-## 3. Printed parts (`hardware/case/videopad_case.3mf`)
+## 3. Printed parts (`hardware/v1-4layers/case/videopad_case.3mf`)
 
 | Part | Size | Notes |
 |---|---|---|

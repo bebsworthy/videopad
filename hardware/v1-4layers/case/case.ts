@@ -1,5 +1,5 @@
 // VideoPad case — SolidCraft run_script source. Frame: X = PCB layout x, Y = -layout y (back = +Y), Z = 0 at PCB top.
-// Geometry comes from hardware/pcb/tools/layout.py (keys, holes, wheel). Bodies: TopShell, Tray, MagnetCap, Knob.
+// Geometry comes from hardware/v1-4layers/pcb/tools/layout.py (keys, holes, wheel). Bodies: TopShell, Tray, MagnetCap, Knob.
 const bx=(n,l,w,h,c,op,t)=>solid.box(Object.assign({length:l,width:w,height:h,center:c,operation:op,name:n},t?{targets:[t]}:{}));
 const cy=(n,d,h,b,op,t)=>solid.cylinder(Object.assign({diameter:d,height:h,base:b,operation:op,name:n},t?{targets:[t]}:{}));
 const P={wall:3,gap:0.5,frame_top:9,plate_top:5,plate_t:1.5,sw_cut:14,split:-4,corner_r:6,front_bottom:-10.1,open_margin:0.5,dish_d:64,dish_floor:4,dish_under:2.2,boss_od:16,brg_od:12,brg_seat:9.6,brg_top:17.6,ledge_d:10.4,insert_d:4,insert_depth:6,screw_cb_top:-7};

@@ -21,15 +21,15 @@ No KiCad MCP server is needed: `kicad-cli` runs every check below from the comma
 
 ## Context for the session that runs this
 
-- Project: `hardware/pcb/videopad.kicad_pro`, `.kicad_sch`, `.kicad_pcb` (KiCad 10 format, written by Kelvin, a KiCad clone).
+- Project: `hardware/v1-4layers/pcb/videopad.kicad_pro`, `.kicad_sch`, `.kicad_pcb` (KiCad 10 format, written by Kelvin, a KiCad clone).
   4 layers, 220.5 x 155.3 mm, 200 parts, 134 nets. Design intent: `docs/spec.md`; parts: `docs/bom.md`; earlier review:
   `docs/pcb-review.md`; ordering notes: `docs/ordering.md`.
-- Fab output: `hardware/pcb/fab/jlcpcb` and `fab/pcbway`, made by Kelvin then patched by `tools/fix_fab.py`.
+- Fab output: `hardware/v1-4layers/pcb/fab/jlcpcb` and `fab/pcbway`, made by Kelvin then patched by `tools/fix_fab.py`.
 - KiCad CLI: `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli` (10.0.9).
   Kelvin CLI: `/Users/boyd/kelvin-build/target/debug/kelvin` (`pcb fab BOARD --preset jlcpcb|pcbway`, `fab check PROJECT FOLDER`,
   `pcb export svg|step`, `sch export svg`). Headless Kelvin scripting: `python3 tools/kmcp.py videopad.kicad_pro CALLS.json`
-  from `hardware/pcb` (delete `.history` first). The Kelvin MCP server may fail to connect; the CLI is enough.
-- Stale lock files `~videopad.*.lck` sit in `hardware/pcb`; no KiCad or Kelvin process was running when this was written.
+  from `hardware/v1-4layers/pcb` (delete `.history` first). The Kelvin MCP server may fail to connect; the CLI is enough.
+- Stale lock files `~videopad.*.lck` sit in `hardware/v1-4layers/pcb`; no KiCad or Kelvin process was running when this was written.
 - After any board change: `tools/silk.js`, then `python3 tools/upright_labels.py videopad.kicad_pcb`, regenerate fab for both
   presets, `python3 tools/fix_fab.py fab/jlcpcb fab/pcbway`, `kelvin fab check` on both, `tools/export_images.sh`.
 - Fitted parts: 44 MX hot-swap sockets, 44 1N4148W, 44 SK6812MINI-E (reverse mount, chained GP18 -> 74AHCT1G125 -> 33 ohm ->

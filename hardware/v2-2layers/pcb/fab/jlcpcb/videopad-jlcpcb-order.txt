@@ -1,0 +1,11 @@
+Layers: 2
+Board size: 220.5 x 155.3 mm
+Board thickness: 1.6005 mm
+Copper weight: 1 oz
+Surface finish: ENIG
+Impedance control: no
+Minimum track / space: 0.2 / 0.15 mm
+Smallest drill: 0.3 mm
+Minimum via: 0.5 / 0.3 mm
+Panel: single
+Assembly: yes

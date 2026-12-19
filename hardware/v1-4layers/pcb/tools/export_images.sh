@@ -1,6 +1,6 @@
 #!/bin/sh
 # Export flat pictures of the board traces/layout (both sides) and the schematic into images/.
-# Run from hardware/pcb:  sh tools/export_images.sh      (takes a few seconds)
+# Run from hardware/v1-4layers/pcb:  sh tools/export_images.sh      (takes a few seconds)
 K=${KELVIN:-/Users/boyd/kelvin-build/target/debug/kelvin}
 mkdir -p images
 OPTS="--mode-single --fit-page-to-board --exclude-drawing-sheet --check-zones"
