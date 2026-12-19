@@ -12147,7 +12147,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED31"
-			(at 0 -3.53325 180)
+			(at 0 -3.53325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "3294c83a-1839-4658-9e01-82ab083075b3")
@@ -12783,7 +12783,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED29"
-			(at 0 -3.03325 180)
+			(at 0 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "8aaa0716-c8e8-4da5-98aa-6838b67c4577")
@@ -13241,7 +13241,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED26"
-			(at 0 -3.03325 180)
+			(at 0 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "a08bb496-a8f2-4d42-a667-48df6f13a22e")
@@ -13699,7 +13699,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED6"
-			(at 0.000001 -3.03325 180)
+			(at 0.000001 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "42364173-dd00-4afe-abdc-e145ee117767")
@@ -15365,7 +15365,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED14"
-			(at 0 -3.03325 180)
+			(at 0 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "0a3baa8a-cf76-4a13-87cf-95523bec1152")
@@ -16357,7 +16357,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED39"
-			(at 0 -3.03325 180)
+			(at 0 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "37e00f39-c26f-4254-9830-c0b70b661fdf")
@@ -17845,7 +17845,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED5"
-			(at 0.000001 -3.03325 180)
+			(at 0.000001 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "e8e36f4a-2131-4eee-b0db-74ddc14330b8")
@@ -18303,7 +18303,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED41"
-			(at 0 -3.03325 180)
+			(at 0 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "b888a50c-f108-4bdb-8700-7fb51f8340e4")
@@ -18761,7 +18761,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED33"
-			(at 0 -3.03325 180)
+			(at 0 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "1be2b854-a75c-4657-be8c-7c693c1beb8a")
@@ -21082,7 +21082,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED18"
-			(at 0 -3.53325 180)
+			(at 0 -3.53325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "b7a06ff8-9457-46a0-8949-24e5773d9a4a")
@@ -21896,7 +21896,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED35"
-			(at 0 -3.03325 180)
+			(at 0 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "259fc7a1-bb3f-402a-aff3-a0f86fea84dc")
@@ -23206,7 +23206,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED32"
-			(at 0 -3.03325 180)
+			(at 0 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "d06085f2-717a-4b1e-9724-f420fc3d8a2d")
@@ -23842,7 +23842,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED1"
-			(at 0.000001 -3.03325 180)
+			(at 0.000001 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "a25c441a-5a70-4064-b648-c0c044b9b82d")
@@ -24300,7 +24300,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED16"
-			(at 0 -3.03325 180)
+			(at 0 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "62b1aa0c-53c7-4f5a-bef9-b1b46a8d1e8d")
@@ -24758,7 +24758,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED13"
-			(at 0 -3.03325 180)
+			(at 0 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "5d1b0f26-e96c-4a74-808e-b2936ec9e9ba")
@@ -25553,7 +25553,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED7"
-			(at 0.000001 -3.03325 180)
+			(at 0.000001 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "bb9c45e7-7979-4dee-9712-608e7a181122")
@@ -26348,7 +26348,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED37"
-			(at 0 -3.03325 180)
+			(at 0 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "83dbb4e3-13da-44fe-a183-2bd7c66ef51a")
@@ -27836,7 +27836,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED40"
-			(at -6.394524 -3.03325 180)
+			(at -6.394524 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "8e46ab01-3610-4390-9b0d-5ad50b3f0451")
@@ -28631,7 +28631,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED27"
-			(at 0 -3.53325 180)
+			(at 0 -3.53325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "542cc1b5-0a9a-4d74-a015-20a35491b3f1")
@@ -29089,7 +29089,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED36"
-			(at 0 -3.53325 180)
+			(at 0 -3.53325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "ccd12183-6ae8-41d5-b83f-740ded96b3af")
@@ -29725,7 +29725,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED22"
-			(at 0 -3.03325 180)
+			(at 0 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "5edcbcf8-f703-4fd4-aa41-1418cbc18cbe")
@@ -30857,7 +30857,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED38"
-			(at -6.394524 -3.03325 180)
+			(at -6.394524 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "7af530b6-035b-48bf-b7c9-72ab3b8e46c8")
@@ -32663,7 +32663,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED42"
-			(at 0 -3.53325 180)
+			(at 0 -3.53325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "84f5ea14-887e-4fa2-bc9c-b262d44dad7f")
@@ -33458,7 +33458,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED4"
-			(at 0.000001 -3.03325 180)
+			(at 0.000001 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "a980def1-3b35-432c-af33-cc78be878160")
@@ -34094,7 +34094,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED12"
-			(at 0 -3.03325 180)
+			(at 0 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "acb757e5-cbd0-4db3-a55d-84805a8f9b7a")
@@ -34552,7 +34552,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED23"
-			(at 0 -3.53325 180)
+			(at 0 -3.53325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "257d4f39-6d53-48df-b506-1d19d76c2ee5")
@@ -35525,7 +35525,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED2"
-			(at 0.000001 -3.03325 180)
+			(at 0.000001 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "e1f7f2a7-962d-4c26-8823-2164daab4bb7")
@@ -38399,7 +38399,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED43"
-			(at 0 -3.03325 180)
+			(at 0 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "92b7f945-bda6-4a53-89c0-515f0a7063d0")
@@ -39213,7 +39213,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED8"
-			(at 0.000001 -3.03325 180)
+			(at 0.000001 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "82a5a47d-c102-4866-9d3d-35465087cc05")
@@ -39671,7 +39671,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED15"
-			(at 0 -3.03325 180)
+			(at 0 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "a5ce5616-7fc5-48b6-a35c-72ec1fd9737a")
@@ -40644,7 +40644,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED20"
-			(at 0 -3.53325 180)
+			(at 0 -3.53325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "e66a929b-46e7-4680-82d7-f9a698fcaaee")
@@ -42132,7 +42132,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED17"
-			(at 0 -3.53325 180)
+			(at 0 -3.53325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "d18f229d-2564-4ef9-997a-b5b1dcfe9267")
@@ -42590,7 +42590,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED34"
-			(at -6.394524 -3.03325 180)
+			(at -6.394524 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "4b9b4226-87fa-4201-bfe7-2157deaafb93")
@@ -43467,7 +43467,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED30"
-			(at 0 -3.03325 180)
+			(at 0 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "3132c848-722f-4319-993d-26878bf1da96")
@@ -44262,7 +44262,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED44"
-			(at 0 -3.03325 180)
+			(at 0 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "b92b7675-e55c-44f7-b1ed-ef3b340c3d7d")
@@ -44720,7 +44720,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED24"
-			(at 0 -3.03325 180)
+			(at 0 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "80ff4379-dfb3-41dc-869b-65e1fa683ed0")
@@ -45356,7 +45356,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED19"
-			(at 0 -3.03325 180)
+			(at 0 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "f2bdbbf2-7e06-49e9-99f9-5a96b8fdcb20")
@@ -50571,7 +50571,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED3"
-			(at 5.918334 -3.03325 180)
+			(at 5.918334 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "36b6444f-325f-4bc8-804d-e064ede5aed5")
@@ -51207,7 +51207,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED21"
-			(at 0 -3.03325 180)
+			(at 0 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "b8a4784b-76f6-4770-8d8d-458630fb2018")
@@ -54062,7 +54062,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED9"
-			(at 0.000001 -3.03325 180)
+			(at 0.000001 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "5bb26330-2e40-4d86-a6e7-048d413d7b12")
@@ -54876,7 +54876,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED28"
-			(at 0 -3.03325 180)
+			(at 0 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "a6e11418-4880-497c-a813-3a0738a1bf65")
@@ -57235,7 +57235,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED25"
-			(at 0 -3.03325 180)
+			(at 0 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "ac344307-a91f-4c30-bae4-1c0f8a552df9")
@@ -57871,7 +57871,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED11"
-			(at 0 -3.53325 180)
+			(at 0 -3.53325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "2a22fbe8-3492-4450-bf47-70675ce51f68")
@@ -58844,7 +58844,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED10"
-			(at 0 -3.03325 180)
+			(at 0 -3.03325)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "a5362d0b-dbb5-4318-a32b-a75d4e5b93c2")

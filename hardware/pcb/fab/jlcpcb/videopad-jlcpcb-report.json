@@ -164,20 +164,20 @@
   },
   "drc_run": true,
   "files_blake3": {
-    "videopad-B_Cu.gbl": "aa87535f5a72ce2fc113575ab0be643e09f93395834a0cfc1e38c025d57fb485",
-    "videopad-B_Mask.gbs": "3b8f4cdd4a9543d272b463e3e0b04477a069ac4c302375cd4b7133c39b48cfea",
-    "videopad-B_Paste.gbp": "da717d8d07f755d8ece4eca9b385453fd0979ed7d9110e22f3da77175ee84d7c",
-    "videopad-B_Silkscreen.gbo": "ca5050e9d42c8ad81606dfc17292e68c5f0e02214d6ed9f98dd101064c0eacd8",
-    "videopad-Edge_Cuts.gm1": "a72c05b7efca9b7cfda19e724f59082961e740b29ba50afd8a68ffce5327e680",
-    "videopad-F_Cu.gtl": "71d8fbb99bd56bbe01944cd9cd307382d33f6de9fad996193714d8cad4c04fae",
-    "videopad-F_Mask.gts": "21d478406d4b5b2e5d05c1ef74dc0cb26e77ce3ae9ee72f52de02d50ced72abf",
-    "videopad-F_Paste.gtp": "7962b999a1bd8ec3e4195b1247d03933e27b3be08ab3cd6f42a3a315fd2322c9",
-    "videopad-F_Silkscreen.gto": "7dc0944f3c8b3c23cca21db198159fbc1eb8d8266f259fe916d4096b2108272f",
-    "videopad-In1_Cu.g1": "ef3644faabf01a21be108e349365b5f5c44be50a10910d4c12ff111538d3bccd",
-    "videopad-In2_Cu.g2": "1bf6881547c0f122eb401386f16f4d03a679e3fffaa0d329e43a56cc8d018c79",
-    "videopad-NPTH.drl": "13a6c2f830ac3de67fad516b6b1f73fd80a36dcadcf98b221dd6d5b84d6e8e28",
-    "videopad-PTH.drl": "83e30689de66dd0445cdb948658024d9c078e9df2da85a08fe4996038ecd3f3c",
-    "videopad-job.gbrjob": "1d105b033bd6e5d65053a0958e03a024e40fa28f22d4add3954709d0d4e5fefe"
+    "videopad-B_Cu.gbl": "014765c1b1397c30819e30f599e1fcc35eec0e97f1208a944bcc551a19bd6820",
+    "videopad-B_Mask.gbs": "839d909061f746050a1001292b4ebbfc88e10da15433e4215e6fbbaed751cb50",
+    "videopad-B_Paste.gbp": "85e519011512343b5eed1ce55a030107244f85967810fcc978dcd0905bf1b0af",
+    "videopad-B_Silkscreen.gbo": "bcf424d4bfa06b860d5c78edd22136431e4ca9beb04f652354cc0492d1056a64",
+    "videopad-Edge_Cuts.gm1": "36ea8302b6f24f6f2cbfe2773c531a434867e512e0664c7bb6e16d08fd9f8ef5",
+    "videopad-F_Cu.gtl": "12a768e121cde1c21c46ef198f67d5b9d9c48d96ba39e43b049279c4e93fc5e4",
+    "videopad-F_Mask.gts": "5c9fa1536d61ea2b759490943dbf75f2ad5de6e7363c0fc36352bbdba2f71f72",
+    "videopad-F_Paste.gtp": "030d12aae6863d89af414732d91584e801e2a247b24c79ed44eb78cfae0a5410",
+    "videopad-F_Silkscreen.gto": "80a033be8c221b89a4a3de490851b9101b29fe8d8a25e2d6db1e63e7408a17b2",
+    "videopad-In1_Cu.g1": "85df0d86bd69ae108b5bc1e396ec2b34ebab91bbab01f2b65fb4e63941640b2d",
+    "videopad-In2_Cu.g2": "53558adb72af0b27e2ebe2d96c0191b177bb855293196625e4bd6d891373f238",
+    "videopad-NPTH.drl": "cb74d7e849997d0b9106ac5ef5d3d852c71a458f37ea120733abdcfbc8d1024d",
+    "videopad-PTH.drl": "a3bd5c43c5c524a175d35a5598d585fb15e08b61d4f3a33439c5275796a12b03",
+    "videopad-job.gbrjob": "10a39f3785647f254f7e786ee6bc8a412ed6aa71de5f22297b85c2b206646247"
   },
   "house": "jlcpcb",
   "kicad_cli_equivalent": [
@@ -226,7 +226,7 @@
     "https://github.com/bennymeg/Fabrication-Toolkit/blob/master/plugins/transformations.csv"
   ],
   "revision_blake3": {
-    "kicad_pcb": "0d14b6abdcb01461a24e2fc3fcabef8fc0767fe637073a3c1587e8c615cf9e8e",
+    "kicad_pcb": "837714bdbcb6d983bc8fa9d7145315b3992b7835b1389f537a7dc6e80a8d8b3e",
     "kicad_pro": "8ef3b42a06fe75f51e9e08dbb5563911ab4b299559bf7ae9f4b8196d454363ec"
   },
   "size_mm": [
@@ -235,7 +235,7 @@
   ],
   "thickness_mm": 1.61668,
   "zip": "videopad-jlcpcb-gerbers.zip",
-  "zip_blake3": "c90fa649c81f22a33e8e8ec73738597fe1af4276d3f4b50e7968599ad608f71b",
+  "zip_blake3": "2cad1f08610caafd10cb9f3d5fc8afb7d1dae0f5b0d98ada912e1039efc705b8",
   "zip_contents": [
     "videopad-B_Cu.gbl",
     "videopad-B_Mask.gbs",

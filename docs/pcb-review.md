@@ -45,7 +45,7 @@ Original verdict, kept for the record: do not order rev A as it stood. The autom
 ## Minor
 
 - LED decoupling: each 100 nF cap is 8.1 mm from its LED's VDD pad (it sits on the other side of the LED). Fine with a +5V plane; fix for free when the LEDs are turned (item 1).
-- Silkscreen: fixed. `tools/silk.js` (Kelvin's silkscreen tidy, run after routing) moved every reference label off pads and solder-mask openings; DRC now reports no silkscreen warnings. The LED labels read upside-down relative to the other labels because the LEDs are mounted turned 180°.
+- Silkscreen: fixed. `tools/silk.js` (Kelvin's silkscreen tidy, run after routing) moved every reference label off pads and solder-mask openings; DRC now reports no silkscreen warnings. `tools/upright_labels.py` then turns the LED labels upright (the LEDs are mounted turned 180°, which had left their labels upside-down).
 - U1 footprint differs from the library copy (1 warning). Harmless.
 - `bom.md` calls C41430893 a "Kailh-style" clone: correct, it is HanElectricity CPG151101S11-16. Genuine Kailh is C5184526 if preferred.
 - No fab drawing. The order form carries thickness (1.6 mm), copper (1 oz outer, 0.5 oz inner), stackup JLC04161H-7628, no impedance control. IPC class 2 (JLC default).
