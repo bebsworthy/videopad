@@ -9,7 +9,16 @@ After every `kelvin pcb fab` export, run `python3 hardware/v1-4layers/pcb/tools/
    - Min track/space 0.2/0.15 mm, smallest via 0.5/0.3 mm. On the form choose "Min via hole size/diameter: 0.3mm/(0.4/0.45mm)"; the 0.25 mm option adds about $42 (surcharge, forced Kelvin test and TG155 material).
    - Surface finish: **ENIG**, as the order notes now say (lead-free HASL also works and costs less). Any mask colour; black or white looks best with RGB.
 2. Turn on **PCB Assembly**, type **Standard** (the SK6812MINI-E LEDs are not available on Economic):
-   - Assembly side: Bottom, or Both if JLC should also fit U3/C45/C46 (see `bom.md` §1).
+   - Assembly side, two options. Prices are the JLCONE quote of 2026-12-19 for the 2-layer board (`hardware/v2-2layers`), 5 boards with 2 assembled, lead-free HASL, before shipping and VAT:
+
+     | Option | Total | JLC fits | Left to hand-solder |
+     |---|---|---|---|
+     | **Bottom Side** | $87.39 | everything on the bottom (9 parts) | Pico 2, U3 (AS5600, SOIC-8), C45 (100 nF 0603), C46 (1 µF 0603) |
+     | **Both Sides** | $128.68 | bottom plus U3, C45, C46 (11 parts) | Pico 2 only |
+
+     The $41 difference is a second setup fee ($25.75) and a second stencil ($8.27), plus the U3 part and its feeder fee. With Bottom Side the form warns that the files hold parts on both sides; answer "Assemble Bottom side only". U3, C45 and C46 sit on the top side beside the jog wheel; U3 pin 1 goes at the silkscreen triangle. Buy them separately (see `bom.md` §1).
+   - In the parts list, the LED, socket and U2 lines arrive unticked with a warning (footprint name differs from JLC's; many lines match one part). Both warnings are harmless: tick the lines. With Both Sides, check that U3 is in the list (last row).
+   - When saving, JLC asks for **baking** of the SK6812MINI-E LEDs (moisture-sensitive, about $8). Accept it.
    - Upload `videopad-jlcpcb-bom.csv` and `videopad-jlcpcb-cpl.csv` from the same folder (LCSC numbers included).
    - **The Pico 2 (U1) and the headers J2/J3 are not in these files.** Buy a Pico 2 separately and hand-solder it to the bottom side, USB socket at the board's left edge.
    - Check the placement preview before paying. These cannot be verified offline:
