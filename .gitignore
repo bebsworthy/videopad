@@ -7,3 +7,9 @@ firmware/build/
 *.hex
 *.map
 .vscode/
+
+# KiCad/Kelvin local state
+**/.history/
+*.lck
+*.kicad_prl
+*-backups/

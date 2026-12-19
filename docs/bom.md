@@ -1,0 +1,61 @@
+# VideoPad — Bill of Materials
+
+Board rev A: 220.5 × 155.3 mm, 4 layers (GND and +5 V inner planes), 1.6 mm, ENIG recommended. Fab files: `hardware/pcb/fab/jlcpcb/` and `hardware/pcb/fab/pcbway/`. Source: `hardware/pcb/`.
+Case: `hardware/case/` (STEP / 3MF / SolidCraft `.scd`, generated from `case.ts`).
+
+LCSC stock below was checked on 2026-12-18. Re-check it on the day you order.
+
+## 1. On-board parts (JLCPCB assembly, LCSC numbers)
+
+| Ref | Qty | Part | Package | LCSC | JLC class | Side |
+|---|---|---|---|---|---|---|
+| U1 | 1 | Raspberry Pi Pico 2 (RP2350) | module, castellated | C41407547 | extended | bottom |
+| U2 | 1 | 74AHCT1G125 (3.3→5 V LED data buffer) | SOT-23-5 | C12494 | extended | bottom |
+| U3 | 1 | AS5600-ASOT magnetic angle sensor (jog wheel) | SOIC-8 | C55240803 | extended | **top** |
+| LED1–44 | 44 | SK6812MINI-E RGB, reverse mount | 3.2×2.8 | C5149201 | extended | bottom |
+| D1–44 | 44 | 1N4148W | SOD-123 | C81598 | basic | bottom |
+| SW1–44 (sockets) | 44 | Kailh-style MX hot-swap socket (HanElectricity CPG151101S11-16 clone) | SMD | C41430893 | extended | bottom |
+| C1–44, C45, C49 | 46 | 100 nF X7R | 0603 | C14663 | basic | bottom (C45 top) |
+| C46 | 1 | 1 µF | 0603 | C15849 | basic | top |
+| C47, C48 | 2 | 10 µF | 0805 | C15850 | basic | bottom |
+| R1 | 1 | 33 Ω | 0603 | C23140 | basic | bottom |
+| R2, R3 | 2 | 4.7 kΩ (I²C pull-ups) | 0603 | C23162 | basic | bottom |
+| J2 | 1 | 1×3 2.54 mm header (UART debug) | THT | DNP (optional) | — | — |
+| J3 | 1 | 1×6 2.54 mm header (expansion) | THT | DNP (optional) | — | — |
+| H1–11 | 11 | M3 mounting holes (NPTH) | — | — | — | — |
+
+Assembly options:
+- **Cheapest: bottom-side assembly only.** Mark U3, C45 and C46 as DNP, then hand-solder them (SOIC-8 + two 0603 parts). Order them from LCSC with the board.
+- **Simplest: two-sided assembly.** JLC fits everything; it costs more (a second side setup).
+
+The genuine Kailh socket (C2803348) is out of stock; the clone has the same footprint. The AS5600-ASOM (C79815) is out of stock; ASOT is the same chip and pinout.
+
+## 2. Off-board parts
+
+| Item | Qty | Spec | Notes / where |
+|---|---|---|---|
+| MX switches | 44 (+2 spare) | 5-pin or 3-pin MX, **transparent / SMD-friendly housing** for the under-key RGB | e.g. Gateron Milky/Clear, Akko, Outemu. Amazon.fr, keyboard shops in FR/EU |
+| Keycaps 1u | 38 | MX stem, shine-through or translucent, DSA/XDA profile | blanks + legend stickers, or relegendable caps |
+| Keycap 1.25u | 1 | FN | |
+| Keycaps 1.5u | 4 | IN, OUT, SOURCE, TIMELINE | |
+| Keycap 2.75u | 1 | STOP/PLAY | |
+| Stabilizer 2.75u | 1 | plate-mount MX stab, 2.75u (≈ the 2u wire set on the 23.876 mm spacing) | Durock/Everglide plate-mount |
+| Bearings | 2 | MR126ZZ, 6 × 12 × 4 mm | Amazon.fr packs of 10 |
+| Shaft | 1 | Ø6 × 18 mm stainless dowel pin (ISO 2338 / DIN 7 m6) | Amazon.fr, Würth, Bossard |
+| Magnet | 1 | Ø6 × 2.5 mm **diametrically magnetised** NdFeB | Supermagnete.fr (S-06-02.5-DN or similar), or the AS5600 kit magnet |
+| Heat-set inserts | 11 | M3 × 4–5.7 mm, OD ≈ 4 mm | |
+| Screws | 11 | M3 × 10 mm, socket or button head | |
+| Knob weight | ~6 | steel washers, OD ≤ 52 mm, ID ≥ 15 mm (e.g. M16 fender washers) | glue them into the knob cavity |
+| Rubber feet | 4 | Ø10 mm self-adhesive | |
+| USB cable | 1 | micro-USB to USB-C/A, **slim overmold ≤ 11 × 8 mm** | the Pico 2 uses micro-USB |
+
+## 3. Printed parts (`hardware/case/videopad_case.3mf`)
+
+| Part | Size | Notes |
+|---|---|---|
+| TopShell | 227.5 × 162.3 × 21.6 mm | integrated 1.5 mm switch plate, bearing boss, jog dish |
+| Tray | 227.5 × 162.3 × 22.7 mm (10 mm front, 24 mm back, 5° tilt) | 11 standoffs, USB and BOOTSEL openings |
+| Knob | Ø58 × 21.2 mm | weight cavity, finger dimple |
+| MagnetCap | Ø9.6 × 7.1 mm | holds the magnet 0.75 mm above the AS5600 |
+
+Material: **MJF PA12, dyed black** (Sculpteo in Villejuif, or JLC3DP). For a softer look, add vapour smoothing (Sculpteo "Glossy" or JLC "Vapor Smoothing"). Bearing and shaft bores are sized for MJF press fits: Ø12.0 bore for the bearings, Ø5.95 for the shaft. Check the fit on the first print.

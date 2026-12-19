@@ -1,7 +1,7 @@
 # VideoPad — Specification
 
 A DIY video-editing control surface with the same layout as the DaVinci Resolve Speed Editor
-(43 keys + jog wheel), built around a Raspberry Pi Pico 2 (RP2350). It runs in one of two
+(43 keys + an extra FN key + jog wheel), built around a Raspberry Pi Pico 2 (RP2350). It runs in one of two
 USB modes, chosen when it is plugged in:
 
 | Mode | Shows up as | Use |
@@ -9,7 +9,7 @@ USB modes, chosen when it is plugged in:
 | **Resolve** | A Speed Editor–compatible HID device | Native control in DaVinci Resolve: jog/shuttle/scroll handled by Resolve, Cut-page smart keys, CAM 1–9 multicam / Sync Bin, LEDs driven by Resolve |
 | **Keyboard** | Standard USB keyboard + consumer control + mouse | Any app (Premiere, Final Cut, Resolve via shortcuts, OS): every key and the jog wheel are remappable, with profiles |
 
-Status: draft v0.1 — 2026-12-18.
+Status: draft v0.2 — 2026-12-18 (v0.2: PCB rev A. 44 keys incl. FN, per-key SK6812 RGB, AS5600 jog sensor; BOM in `bom.md`).
 
 ---
 
@@ -32,7 +32,7 @@ Status: draft v0.1 — 2026-12-18.
 
 ## 2. Physical layout
 
-43 keys in five clusters plus the jog wheel. Key codes and LED bits are the ones Resolve expects (from `smunaut/blackmagic-misc`, §12).
+43 Speed Editor keys in five clusters, plus an FN key (1.25u, beside STOP/PLAY) and the jog wheel. Key codes and LED bits are the ones Resolve expects (from `smunaut/blackmagic-misc`, §12).
 
 Key sizes are approximate (eyeballed from product photos, in keyboard units, 1u = 19.05 mm). Measure them or check a reference build such as `shaise/DiSE` before ordering keycaps.
 
@@ -83,19 +83,24 @@ Key sizes are approximate (eyeballed from product photos, in keyboard units, 1u 
 | 41 | Transport | SHTL | 0x1C | jog-LED bit 1 | 1u |
 | 42 | Transport | JOG | 0x1D | jog-LED bit 0 | 1u |
 | 43 | Transport | SCRL | 0x1E | jog-LED bit 2 | 1u |
+| 44 | Multicam | FN | — (not sent in Resolve mode) | — | 1.25u |
+
+PCB rev A uses DiSE-measured sizes: IN, OUT, SOURCE and TIMELINE are 1.5u, STOP/PLAY is 2.75u (stabilized) and FN is 1.25u. Exact positions are in `hardware/pcb/tools/layout.py`.
 
 **LEDs: 21 in total**, 18 key LEDs (output report 2) and 3 jog-mode LEDs (output report 4).
 
 ### 2.2 Jog wheel
 - Detent-free, weighted knob, about 55–60 mm across, set into a recess at the right-hand side.
-- Sensor: 100 PPR optical incremental encoder (600-series, 5 V, open-collector A/B), with its detent mechanism removed as in DiSE. That gives 400 counts per turn after ×4 quadrature decoding.
-- Alternative: AS5600 magnetic absolute sensor (I²C, 12-bit, 3.3 V). It's quieter and cheaper, and gives true absolute position, which suits Resolve's absolute jog modes. Decide on this after the M1 prototype (§10).
+- **Sensor (decided, PCB rev A): AS5600 magnetic absolute sensor** (U3, SOIC-8, I²C, 12-bit, 3.3 V), soldered on the top of the PCB at the wheel centre. A Ø6 × 2.5 mm diametric magnet in a printed cap sits 0.75 mm above the chip.
+- Mechanics: a Ø6 × 18 mm steel pin turns in two MR126ZZ bearings pressed into a boss of the top shell. The magnet cap sits on the lower end of the pin and the knob on the upper end. There are no detents and nothing to wear out. The optical encoder from v0.1 is dropped.
 
 ---
 
 ## 3. Hardware
 
-### 3.1 Bill of materials (indicative)
+### 3.1 Bill of materials
+
+**The current BOM, with LCSC part numbers, is `docs/bom.md`.** The table below is the original v0.1 hand-wired plan and is kept for reference only.
 
 | Item | Qty | Notes |
 |---|---|---|
@@ -113,7 +118,7 @@ Key sizes are approximate (eyeballed from product photos, in keyboard units, 1u 
 | Weighting for knob | 1 | Steel washer/insert |
 
 ### 3.2 Key matrix
-- 6 rows × 8 columns = 48 positions (43 used). Diodes oriented column→row (COL2ROW).
+- 6 rows × 8 columns = 48 positions (44 used). On the PCB each diode's anode goes to the switch and its cathode to the column (ROW → switch → diode → COL). With columns driven low and rows pulled up, that is ROW2COL in QMK terms; set `MATRIX_DIODE_DIR` to match.
 - Columns are driven low one at a time; rows are inputs with pull-ups. This works either way round. Pick one and keep the firmware `MATRIX_DIODE_DIR` in step.
 - Grouped by cluster so the wiring stays short:
 
@@ -124,7 +129,7 @@ Key sizes are approximate (eyeballed from product photos, in keyboard units, 1u 
 | **R2** | SMTH CUT | ESC | SYNC BIN | AUDIO LEVEL | FULL VIEW | TRANS | SPLIT | SNAP |
 | **R3** | RIPL DEL | CAM 7 | CAM 8 | CAM 9 | LIVE O/WR | CAM 4 | CAM 5 | CAM 6 |
 | **R4** | VIDEO ONLY | CAM 1 | CAM 2 | CAM 3 | AUDIO ONLY | STOP/PLAY | SOURCE | TIMELINE |
-| **R5** | SHTL | JOG | SCRL | — | — | — | — | — |
+| **R5** | SHTL | JOG | SCRL | FN | — | — | — | — |
 
 The firmware's key table maps (row, col) to the Resolve key code and to a keyboard-mode key index, so the physical wiring can change without touching anything else.
 
@@ -137,24 +142,20 @@ The Pico 2 exposes GP0–GP22 and GP26–GP28. GP23–25 and GP29 are used on th
 | GP0 / GP1 | UART0 TX / RX | **Debug log, kept free on purpose.** In Resolve mode on Windows, Blackmagic's driver takes over the USB device, so USB serial can't be used |
 | GP2–GP7 | Matrix rows R0–R5 | Inputs, internal pull-ups |
 | GP8–GP15 | Matrix columns C0–C7 | Outputs, driven low during scan |
-| GP16 / GP17 | Encoder A / B | Decoded in PIO. Open-collector outputs pulled up to 3.3 V (encoder powered from VBUS 5 V). **Check that the encoder really is open-collector. If it drives a 5 V push-pull output, add a level shifter.** For AS5600, use GP16/17 as I²C0 SDA/SCL instead |
-| GP18 | 74HC595 SER (data) | SPI0 TX or PIO |
-| GP19 | 74HC595 SRCLK | SPI0 SCK |
-| GP20 | 74HC595 RCLK (latch) | |
-| GP21 | 74HC595 /OE | PWM, for global LED brightness |
-| GP22 | Mode slide switch | Input, pull-up. Optional (§5) |
-| GP26–GP28 | Spare | e.g. external status LED, ADC, future expansion header |
+| GP16 / GP17 | AS5600 SDA / SCL (I²C0) | 4.7 kΩ pull-ups R2/R3 to 3.3 V. AS5600 address 0x36 |
+| GP18 | SK6812 data | PIO WS2812 program → 74AHCT1G125 (U2, 5 V) → 33 Ω (R1) → LED1 DIN |
+| GP19–GP21 | Free | Not routed on rev A |
+| GP22 | J3 pin 5 | Optional mode slide switch (§5) |
+| GP26 | free | AS5600 OUT is left unconnected in rev A; the angle is read over I²C |
+| GP27 / GP28 | J3 pins 3 / 4 | Spare |
+| RUN | J3 pin 6 | Reset button option |
 
-Power: USB VBUS (5 V) feeds the encoder. Everything else runs on the Pico's 3.3 V regulator. Total LED current with all 21 lit at 5 mA is about 105 mA, which is well within USB 2.0's 500 mA budget.
+Power: USB VBUS (5 V, Pico pin 40) feeds the SK6812 chain and U2. Everything else runs on the Pico's 3.3 V regulator. **The firmware must cap the LED brightness.** 44 SK6812MINI-E at full white draw up to ≈ 2.6 A. Keep the total below 400 mA: for example, a global brightness limit of about 15% of full white, or only a few LEDs lit at full.
 
 ### 3.4 LED chain
-The three 74HC595s are daisy-chained to give 24 outputs. Bit order:
+Every key has an SK6812MINI-E reverse-mount RGB LED shining through the switch (44 in total, one 100 nF cap each). They form one serpentine chain through the keys; the order is `led_order()` in `hardware/pcb/tools/layout.py`, and the firmware takes a `led_index[key]` table generated from it.
 
-- Outputs 0–17 = report-2 LED bits 0–17 (same order as the key table).
-- Outputs 18–20 = jog LEDs JOG, SHTL, SCRL.
-- Outputs 21–23 are spare. One of them can be a mode indicator.
-
-That way, writing the Resolve LED bitfield to the chain needs no translation.
+In Resolve mode the 21 Resolve LEDs (report 2 bits 0–17, report 4 bits 0–2) map to their keys' LEDs in a fixed colour (warm white by default). Keys without a Resolve LED stay off or show a dim per-profile colour.
 
 ---
 
@@ -170,9 +171,9 @@ firmware/
     main.c            mode select, main loop
     board.h           pinout (§3.3)
     matrix.c/.h       scan + debounce
-    encoder.c/.h      PIO quadrature (or AS5600 driver)
-    encoder.pio
-    leds.c/.h         74HC595 chain + PWM brightness
+    jog.c/.h          AS5600 I²C driver, angle unwrap, jog modes
+    leds.c/.h         SK6812 chain (PIO ws2812) + brightness cap
+    ws2812.pio
     keytable.c/.h     (row,col) -> Resolve code / key index
     mode.c/.h         persisted mode flag, reboot-to-mode
     store.c/.h        flash config storage (keymaps, profiles)
@@ -281,13 +282,13 @@ Resolve picks the jog mode through output report 3, and sets the SHTL/JOG/SCRL L
 | 1 — absolute continuous | Position relative to where the wheel was when the mode was set | ±4096 ≈ ±½ turn, so 8192 units per half turn |
 | 3 — absolute with dead zone | As mode 1, with a small band around zero that reads as 0 (shuttle) | Same range; dead zone about ±2% (to be tuned) |
 
-- **Absolute scaling:** a full turn is 16384 units. With the 400-count optical encoder that's 40.96 units per count, so accumulate as fixed-point and round when reporting. With the AS5600 (4096 steps per turn) it's 4 units per step.
+- **Absolute scaling:** a full turn is 16384 units. The AS5600 gives 4096 steps per turn, so that is 4 units per step. Unwrap the 12-bit angle across the 0/4095 boundary.
 - In absolute modes, clamp the reported value to ±4096 and reset the origin whenever the mode is set again.
-- **Relative scaling is not yet known.** Start with the absolute unit scale (about 41 per encoder count) and calibrate against Resolve (open question §9).
+- **Relative scaling is not yet known.** Start with the absolute unit scale (4 per AS5600 step) and calibrate against Resolve (open question §9).
 - **Reporting:** send report 3 only when the value changes, at most once per 1 ms poll.
 
 ### 6.5 LEDs
-Write output report 2 straight to the 595 chain (bits 0–17) and report 4 to outputs 18–20. Resolve has full control of the LEDs in this mode, and the firmware doesn't drive them itself apart from the boot flash.
+Map output report 2 (bits 0–17) and report 4 (bits 0–2) to the matching keys' RGB LEDs (§3.4). Resolve has full control of the LEDs in this mode, and the firmware doesn't drive them itself apart from the boot flash.
 
 ### 6.6 Identification policy
 The device must be recognisable as DIY, following `blackmacro-lib`'s approach:
@@ -354,7 +355,7 @@ Configurable for each profile:
 - The CAM LEDs show the active layer or profile.
 - The SHTL/JOG/SCRL LEDs show the jog mode.
 - Any other LED can be set to "on while the key is held" or "toggle".
-- Brightness is adjustable through PWM on /OE.
+- Each LED's colour is set per profile, and there is a global brightness with a current cap (§3.3).
 
 ---
 
@@ -374,8 +375,8 @@ Configurable for each profile:
 | Q2 | Relative jog (mode 2) value scale and expected report rate | Calibrate against Resolve; compare against the real-device capture in Poking Technology's video |
 | Q3 | Meaning of feature reports 1 and 5, and the trailing byte of report 3 | Replay captured values and log anything Resolve sends |
 | Q4 | Resolve updates may change the protocol | Note the tested Resolve version in the README. Keep `AUTH_STRICT` / lenient switches |
-| Q5 | Optical encoder vs AS5600 feel | Build both on the M1 breadboard and choose there |
-| Q6 | Is the encoder's output really open-collector? | Measure before connecting it to 3.3 V GPIO |
+| Q5 | ~~Optical encoder vs AS5600~~ | Decided: AS5600 on the PCB (v0.2) |
+| Q6 | Jog feel with the weighted knob on two bearings | Tune the washer weight; add a felt pad for drag if it spins too freely |
 | R1 | Using Blackmagic's VID | Personal use only. See §11 |
 
 ---
@@ -385,12 +386,12 @@ Configurable for each profile:
 | M | Deliverable | Done when |
 |---|---|---|
 | M0 | Toolchain and repo | `firmware/` builds a UF2 for `pico2`; UART log prints at boot |
-| M1 | Breadboard: Pico 2, about 6 keys, encoder, a few LEDs through one 595 | Keyboard mode sends keys and jog-to-arrows on macOS |
+| M1 | Bring-up on PCB rev A (replaces the breadboard): all keys, AS5600, LED chain | Keyboard mode sends keys and jog-to-arrows on macOS |
 | M2 | Resolve mode on the breadboard | Resolve on macOS authenticates the device, keys work, jog works in all 3 behaviours, and the LEDs follow Resolve. The 10-minute re-auth succeeds repeatedly over an hour-long session |
-| M3 | Full 43-key hand-wired build in a 3D-printed case | Every key and LED checked in both modes |
+| M3 | PCB rev A in the printed case | Every key and LED checked in both modes |
 | M4 | Keyboard-mode profiles and tap/hold | 4 default profiles, profile switching through SYNC BIN + CAM n |
 | M5 | WebHID configurator | Remap a key and see it work without reflashing |
-| M6 (optional) | PCB (KiCad) | Gerbers and parts list released |
+| M6 | PCB (Kelvin/KiCad) | Rev A Gerbers, BOM and CPL in `hardware/pcb/fab/` |
 
 ---
 
