@@ -1,11 +1,11 @@
-// Hand-laid LED row-return links: LED(n-1) DOUT (pad 1, B.Cu) -> via -> F.Cu corridor between key rows -> via -> LED(n) DIN (pad 3).
+// Hand-laid LED row-return links: LED(n-1) DOUT (pad 4, B.Cu) -> via -> F.Cu corridor between key rows -> via -> LED(n) DIN (pad 2).
 const mmv = v => Math.round(v * 1e6);
 const pad = (ref, num) => kelvin.find({kind: "pad", ref}).pads.find(p => String(p.number) === String(num));
 const W = mmv(0.2), out = [];
 for (const n of [10, 20, 26, 33, 40]) {
-  const s = pad("LED" + (n - 1), 1), d = pad("LED" + n, 3);
+  const s = pad("LED" + (n - 1), 4), d = pad("LED" + n, 2);
   const net = s.net;
-  const xl = s.x - 2.725, yl = s.y - 0.75 + 5.08;          // last key centre of the row
+  const xl = s.x - 2.725, yl = s.y + 0.75 + 5.08;          // last key centre of the row
   const yc = yl + (n === 40 ? 8.0 : 9.5);                   // corridor (row 4->5 dodges the 2.75u stabilizer holes)
   const v1 = [s.x + 1.875, s.y], v2 = [d.x - 1.875, d.y];
   const pts = [v1, [xl + 9.3, s.y], [xl + 9.3, yc], [v2[0], yc], v2];

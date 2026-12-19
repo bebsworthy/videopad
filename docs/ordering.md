@@ -1,15 +1,22 @@
 # VideoPad — Ordering guide (rev A)
 
+After every `kelvin pcb fab` export, run `python3 hardware/pcb/tools/fix_fab.py hardware/pcb/fab/jlcpcb hardware/pcb/fab/pcbway`. It moves the hot-swap sockets to the bottom side in the placement files. The files in the repo already have it applied.
+
 ## PCB and assembly: JLCPCB (ships to France with DHL/FedEx; import VAT is charged at checkout)
 
 1. Upload `hardware/pcb/fab/jlcpcb/videopad-jlcpcb-gerbers.zip`.
    - **4 layers** (stackup JLC04161H-7628: In1 = GND plane, In2 = +5 V plane), 1.6 mm, 220.5 × 155.3 mm.
    - Min track/space 0.2/0.15 mm, smallest via 0.5/0.25 mm: standard JLC capability, no extra fee.
-   - Choose ENIG (or HASL lead-free) and any mask colour; black or white looks best with RGB.
-2. Turn on **PCB Assembly**:
+   - **Surface finish must be chosen on the form** (the exported notes say "None"): ENIG, or lead-free HASL to save money. Any mask colour; black or white looks best with RGB.
+2. Turn on **PCB Assembly**, type **Standard** (the SK6812MINI-E LEDs are not available on Economic):
    - Assembly side: Bottom, or Both if JLC should also fit U3/C45/C46 (see `bom.md` §1).
-   - Upload `videopad-jlcpcb-bom.csv` and `videopad-jlcpcb-cpl.csv` from the same folder (LCSC numbers included; J2/J3 are DNP).
-   - Check the placement preview for every polarized part: LED pin 1, diodes (SOD-123 rotation is not in Kelvin's table, so check D1–D44), U1–U3.
+   - Upload `videopad-jlcpcb-bom.csv` and `videopad-jlcpcb-cpl.csv` from the same folder (LCSC numbers included).
+   - **The Pico 2 (U1) and the headers J2/J3 are not in these files.** Buy a Pico 2 separately and hand-solder it to the bottom side, USB socket at the board's left edge.
+   - Check the placement preview before paying. These cannot be verified offline:
+     - hot-swap sockets SW1–SW44: on the bottom, body over the two large holes of each key;
+     - diodes D1–D44: cathode bar on the **left-hand pad in the bottom-side preview** (the right-hand pad seen from the top of the board);
+     - LEDs: the chamfered corner at the GND pad (pad 1);
+     - U2 and U3 pin 1.
 3. Order 5 boards; assembly can be 2 boards, the minimum.
 4. **Not orderable from JLC:** switches, keycaps, stabilizer, bearings, pin, magnet, screws (see `bom.md` §2).
 

@@ -150,7 +150,7 @@ The Pico 2 exposes GP0–GP22 and GP26–GP28. GP23–25 and GP29 are used on th
 | GP27 / GP28 | J3 pins 3 / 4 | Spare |
 | RUN | J3 pin 6 | Reset button option |
 
-Power: USB VBUS (5 V, Pico pin 40) feeds the SK6812 chain and U2. Everything else runs on the Pico's 3.3 V regulator. **The firmware must cap the LED brightness.** 44 SK6812MINI-E at full white draw up to ≈ 2.6 A. Keep the total below 400 mA: for example, a global brightness limit of about 15% of full white, or only a few LEDs lit at full.
+Power: USB VBUS (5 V, Pico pin 40) feeds the SK6812 chain and U2. Everything else runs on the Pico's 3.3 V regulator. **The firmware must cap the LED brightness.** 44 SK6812MINI-E at full white draw up to ≈ 1.6 A (12 mA per colour). Keep the total below 400 mA: for example, a global brightness limit of about 15% of full white, or only a few LEDs lit at full.
 
 ### 3.4 LED chain
 Every key has an SK6812MINI-E reverse-mount RGB LED shining through the switch (44 in total, one 100 nF cap each). They form one serpentine chain through the keys; the order is `led_order()` in `hardware/pcb/tools/layout.py`, and the firmware takes a `led_index[key]` table generated from it.

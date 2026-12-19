@@ -2,7 +2,7 @@
   "board": "videopad.kicad_pcb",
   "board_preflight": "passed",
   "bom": "videopad-jlcpcb-bom.csv",
-  "bom_lines": 56,
+  "bom_lines": 53,
   "checks": [
     {
       "detail": "4",
@@ -65,7 +65,7 @@
       "title": "Zone minimum width"
     },
     {
-      "detail": "smallest 0.15 mm (Reference SW6 at (152.625, 162.775)), minimum 0.15 mm",
+      "detail": "smallest 0.15 mm (Reference H8 at (167.15, 236.625)), minimum 0.15 mm",
       "level": "pass",
       "title": "Silkscreen line width"
     },
@@ -90,7 +90,7 @@
       "title": "Fabrication ZIP"
     },
     {
-      "detail": "836 holes in the files, 836 on the board",
+      "detail": "825 holes in the files, 825 on the board",
       "level": "pass",
       "title": "Drill holes"
     },
@@ -125,24 +125,24 @@
       "title": "Unrouted connections"
     },
     {
-      "detail": "0 errors, 10 warnings under the project's own rules",
+      "detail": "0 errors, 48 warnings under the project's own rules",
       "level": "warn",
       "title": "Design rules"
     },
     {
-      "detail": "F.Cu 82 %, In1.Cu 94 %, In2.Cu 95 %, B.Cu 70 %",
+      "detail": "F.Cu 83 %, In1.Cu 95 %, In2.Cu 94 %, B.Cu 75 %",
       "level": "info",
       "title": "Copper balance"
     },
     {
-      "detail": "56 BOM lines, 189 placements",
+      "detail": "53 BOM lines, 186 placements",
       "level": "info",
       "title": "Assembly files"
     },
     {
-      "detail": "2 without a LCSC part number: J2, J3",
-      "level": "warn",
-      "title": "Part numbers"
+      "detail": "J2, J3, U1",
+      "level": "info",
+      "title": "Not populated"
     },
     {
       "detail": "2 parts turned by the JLCPCB table: U2 (SOT-23-5), U3 (SOIC-8_3.9x4.9mm_P1.27mm)",
@@ -158,26 +158,26 @@
   "copper_layers": 4,
   "counts": {
     "fail": 0,
-    "info": 3,
+    "info": 4,
     "pass": 24,
-    "warn": 3
+    "warn": 2
   },
   "drc_run": true,
   "files_blake3": {
-    "videopad-B_Cu.gbl": "db9bb53a4b1d1c7e8c90fb48228ce787880b126c0bdb2a0ccfb59bd6cdcb0ebf",
-    "videopad-B_Mask.gbs": "26a4469607d23464c356ea4e8ac6dd1520e06fdf49a3ff65c22ee046d140cb33",
-    "videopad-B_Paste.gbp": "16b8225704b57adeee318fe14c3acb43597c98c5ce6d4e4f3b85c800a99c59d8",
-    "videopad-B_Silkscreen.gbo": "2c266bdc8d2ba489616a72451787862669cded5c56dd0875afefab136ed94e2e",
-    "videopad-Edge_Cuts.gm1": "3852f7c9b52e7d1ac76396140d2d3c992db292100986a081935cc2208040eb3d",
-    "videopad-F_Cu.gtl": "0eecd1fa2e894913290dde0e3420f86db4e0ff5b36898db15d8e78e21509ef7c",
-    "videopad-F_Mask.gts": "d9d6b98ba8669a3f192ec9c8237195792bbbe1c73ddd5291897fd0bbcbc317d1",
-    "videopad-F_Paste.gtp": "c2ca8b30595183aff792de2697f966fff07d6dd868afc121d39da337f5b4291e",
-    "videopad-F_Silkscreen.gto": "b2f5f38058075fb1466bfc4c9949308378ae4df19026567130e284325fab67e8",
-    "videopad-In1_Cu.g1": "39f770df7ef009c96d413eb8718574ce84767da9d779dda3af1d3b01929a1231",
-    "videopad-In2_Cu.g2": "9d75c30116e94c6d0e8a41b7759051039e90395d91fcbcc3d09a6015317fdb9c",
-    "videopad-NPTH.drl": "1b4fff9b757cefddfd7a5a5b94f0658f4f6d3eb1969375ca7e4e2965ece57752",
-    "videopad-PTH.drl": "3c0857c3f7fbbe374c0bff860db576a27403942e639a7c9bffc0466fea5b9317",
-    "videopad-job.gbrjob": "65a1a20a2de842638458c4d8c11776952f86c74beaba4d72ac9677d929f97f54"
+    "videopad-B_Cu.gbl": "00dda74d9695e53534d8ba14001cc96997acf33e9684a2a46395d138ec09e1d9",
+    "videopad-B_Mask.gbs": "478f0130dc31a863606279a1172450e79c8d252b4034763851beadf972838b60",
+    "videopad-B_Paste.gbp": "7fea46433d483d82a8cfa534085ed17a438373f2ac164bba7f6c9dc2865d4b03",
+    "videopad-B_Silkscreen.gbo": "fd1bf5f9a342ef05a712265213ff1c70a59501be10186a8b358f63dcf25cda05",
+    "videopad-Edge_Cuts.gm1": "7479df350361287da66cb7d1cfc169028d9ffcad61aa028d1b4ce40e10b9bd25",
+    "videopad-F_Cu.gtl": "cbc1fde4c1ce0439719825477f9c64db92e3678b31f6233daa59a590b786788a",
+    "videopad-F_Mask.gts": "039865c8dc8742eb0472e605578179d7e81a8e8182ad6d7da5e74c76d52adc64",
+    "videopad-F_Paste.gtp": "edafaaa93a56c0accf7b433a9306faf9d4afad18d9c9deaa25ff38534766cb7f",
+    "videopad-F_Silkscreen.gto": "f048dc086ceaaa30e8d4d54682da3038030807817d0e5f43f3a9edeb25f513a3",
+    "videopad-In1_Cu.g1": "bac0afd3aafbb8c41fd5b519215d2e530e4da0a5fc3f2477bf4ca64ea2aa3434",
+    "videopad-In2_Cu.g2": "c87198fd3ff448c50013d45f0501899954bbee008d41dc1b08dfe660518153b5",
+    "videopad-NPTH.drl": "3116ccd7b4382fbe4ee274dcd061d347d418285c27a6dab044fa6903df36da1a",
+    "videopad-PTH.drl": "08c74b67336a5dbd3f363deb3a7a329be4e4eca284263d0cd641bd3214b8822d",
+    "videopad-job.gbrjob": "03063a1821280b2803a4d29d09a355f24721d4a70ba1b7b7e72cbb40dfa9c2bb"
   },
   "house": "jlcpcb",
   "kicad_cli_equivalent": [
@@ -215,7 +215,7 @@
     ]
   ],
   "order": "videopad-jlcpcb-order.txt",
-  "placement_count": 189,
+  "placement_count": 186,
   "placements": "videopad-jlcpcb-cpl.csv",
   "preflight": "videopad-jlcpcb-preflight.png",
   "requirements": [
@@ -226,7 +226,7 @@
     "https://github.com/bennymeg/Fabrication-Toolkit/blob/master/plugins/transformations.csv"
   ],
   "revision_blake3": {
-    "kicad_pcb": "e16b608c3a0b5acb18273a9d59b1759f1603dd1964beefff273a7e309d5adf22",
+    "kicad_pcb": "d8bdbbc23cbcc9ab111b066b245bb8b454139ffea68e8e548e55c49e8bfc7c6d",
     "kicad_pro": "c65bcdd30a10c46ee8f43aca7fa45332ff3f28b17cd5734a41396fde6b4c3a44"
   },
   "size_mm": [
@@ -235,7 +235,7 @@
   ],
   "thickness_mm": 1.61668,
   "zip": "videopad-jlcpcb-gerbers.zip",
-  "zip_blake3": "8376c2e74fcd30b12ca447765c1cf4a822acd345b9c8e92f4c511dfe026ae90e",
+  "zip_blake3": "80b3931678e7f35e043beba0aa4239be5a09e327fdd8445d8e3c7f77d7248196",
   "zip_contents": [
     "videopad-B_Cu.gbl",
     "videopad-B_Mask.gbs",

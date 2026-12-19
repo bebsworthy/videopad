@@ -26,19 +26,19 @@ for j, i in enumerate(order):
     n = j + 1
     name, x, y, w, r, c = KEYS[i]
     parts += [
-        {"ref": f"LED{n}", "symbol": "LED:SK6812MINI", "footprint": "LED_SMD:LED_SK6812MINI-E_3.2x2.8mm_P1.5mm_ReverseMount", "value": "SK6812MINI-E"},
+        {"ref": f"LED{n}", "symbol": "LED:SK6812MINI-E", "footprint": "LED_SMD:LED_SK6812MINI-E_3.2x2.8mm_P1.5mm_ReverseMount", "value": "SK6812MINI-E"},
         {"ref": f"C{n}", "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0603_1608Metric", "value": "100nF"},
     ]
     net("+5V", f"LED{n}.VDD", f"C{n}.1"); net("GND", f"LED{n}.VSS", f"C{n}.2")
     net(f"LED_D{n}", f"LED{n}.DIN")
     if n < 44: net(f"LED_D{n+1}", f"LED{n}.DOUT")
     X, Y = A(x, y)
-    anchors[f"LED{n}"] = [X, round(Y-5.08, 4), 0]
-    anchors[f"C{n}"] = [round(X+5.3, 4), round(Y-6.5, 4), 90]
+    anchors[f"LED{n}"] = [X, round(Y-5.08, 4), 180]   # DIN on the left, DOUT on the right
+    anchors[f"C{n}"] = [round(X+5.3, 4), round(Y-3.6, 4), 90]     # beside the VDD pad
     bottom += [f"LED{n}", f"C{n}"]
 
 # Pico 2 and support
-pico_X, pico_Y = A(BOARD[0] + 25.5, PICO_Y)
+pico_X, pico_Y = A(BOARD[0] + 25.5 + 0.6, PICO_Y)   # USB end at the left board edge (case opening)
 parts += [
     {"ref": "U1", "symbol": "MCU_Module:RaspberryPi_Pico", "footprint": "Module:RaspberryPi_Pico_Common_Unspecified", "value": "Raspberry Pi Pico 2"},
     {"ref": "U2", "symbol": "74xGxx:74AHCT1G125", "footprint": "Package_TO_SOT_SMD:SOT-23-5", "value": "74AHCT1G125"},
@@ -68,7 +68,7 @@ net("LED_D1", "R1.2")
 net("UART_TX", "U1.1", "J2.1"); net("UART_RX", "U1.2", "J2.2")
 net("GP27", "U1.32", "J3.3"); net("GP28", "U1.34", "J3.4"); net("GP22", "U1.29", "J3.5"); net("RUN", "U1.30", "J3.6")
 
-anchors["U1"] = [pico_X, pico_Y, 90]
+anchors["U1"] = [pico_X, pico_Y, 270]
 bx = pico_X + 25.5 + 23.5       # east of the Pico footprint's (Pico W) antenna keep-out
 hx = A(COLX_GAP[0], PICO_Y)[0]    # H1 x
 anchors.update({

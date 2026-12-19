@@ -9,12 +9,12 @@ LCSC stock below was checked on 2026-12-18. Re-check it on the day you order.
 
 | Ref | Qty | Part | Package | LCSC | JLC class | Side |
 |---|---|---|---|---|---|---|
-| U1 | 1 | Raspberry Pi Pico 2 (RP2350) | module, castellated | C41407547 | extended | bottom |
+| U1 | 1 | Raspberry Pi Pico 2 (RP2350) | module, castellated | **hand-soldered**, not in the JLC files (C41407547 if bought from LCSC) | — | bottom |
 | U2 | 1 | 74AHCT1G125 (3.3→5 V LED data buffer) | SOT-23-5 | C12494 | extended | bottom |
 | U3 | 1 | AS5600-ASOT magnetic angle sensor (jog wheel) | SOIC-8 | C55240803 | extended | **top** |
 | LED1–44 | 44 | SK6812MINI-E RGB, reverse mount | 3.2×2.8 | C5149201 | extended | bottom |
 | D1–44 | 44 | 1N4148W | SOD-123 | C81598 | basic | bottom |
-| SW1–44 (sockets) | 44 | Kailh-style MX hot-swap socket (HanElectricity CPG151101S11-16 clone) | SMD | C41430893 | extended | bottom |
+| SW1–44 (sockets) | 44 | MX hot-swap socket, HanElectricity CPG151101S11-16 (Kailh-compatible) | SMD | C41430893 | extended | bottom |
 | C1–44, C45, C49 | 46 | 100 nF X7R | 0603 | C14663 | basic | bottom (C45 top) |
 | C46 | 1 | 1 µF | 0603 | C15849 | basic | top |
 | C47, C48 | 2 | 10 µF | 0805 | C15850 | basic | bottom |
@@ -25,6 +25,7 @@ LCSC stock below was checked on 2026-12-18. Re-check it on the day you order.
 | H1–11 | 11 | M3 mounting holes (NPTH) | — | — | — | — |
 
 Assembly options:
+JLC assembly must be the **Standard** type: the LEDs are not offered on Economic.
 - **Cheapest: bottom-side assembly only.** Mark U3, C45 and C46 as DNP, then hand-solder them (SOIC-8 + two 0603 parts). Order them from LCSC with the board.
 - **Simplest: two-sided assembly.** JLC fits everything; it costs more (a second side setup).
 
