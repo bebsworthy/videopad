@@ -32,6 +32,27 @@ JLC assembly must be the **Standard** type: the LEDs are not offered on Economic
 
 The genuine Kailh socket (C2803348) is out of stock; the clone has the same footprint. The AS5600-ASOM (C79815) is out of stock; ASOT is the same chip and pinout.
 
+### LCSC order (bottom-only assembly of 2 boards, plus parts for the 3 bare boards)
+
+One LCSC order, chosen on 2026-12-19. It covers the parts JLC does not fit on the 2 assembled boards (Pico 2, U3, C45, C46) and a full hand-solder set for the 3 spare boards, with spares. Only 2 Pico 2 are ordered: add one per spare board actually built.
+
+| Part | LCSC | Needed | Order |
+|---|---|---|---|
+| Raspberry Pi Pico 2 (U1) | C41407547 | 2 | 2 |
+| AS5600-ASOT (U3) | C55240803 | 5 | 6 |
+| 74AHCT1G125 (U2) | C12494 | 3 | 5 |
+| SK6812MINI-E LED | C5149201 | 132 | 150 |
+| Hot-swap socket | C41430893 | 132 | 140 |
+| 1N4148W diode | C81598 | 132 | 150 |
+| 100 nF 0603 capacitor | C14663 | 140 | 200 |
+| 1 µF 0603 capacitor | C15849 | 5 | 20 |
+| 4.7 µF 0805 capacitor | C1779 | 3 | 10 |
+| 4.7 kΩ 0603 resistor | C23162 | 6 | 20 |
+| 33 Ω 0603 resistor | C23140 | 3 | 10 |
+| 0.75 A fuse, 1206 | C883127 | 3 | 5 |
+
+About $43 before shipping and VAT, estimated from the unit prices in the JLCPCB quote. LCSC's own prices and minimum order quantities were not checked. Keep the LEDs in their sealed bag until use (moisture-sensitive).
+
 ## 2. Off-board parts
 
 | Item | Qty | Spec | Notes / where |
