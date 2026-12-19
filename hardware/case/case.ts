@@ -32,7 +32,7 @@ cy("BearingBoss","boss_od","brg_top - dish_floor + 0.01",[W[0],W[1],"dish_floor 
 cy("BearingBore","brg_od","brg_top - brg_seat + 1",[W[0],W[1],"brg_seat"],"cut",T);
 cy("LedgeBore","ledge_d","brg_seat + 0.5",[W[0],W[1],-0.5],"cut",T);
 HO.forEach((h,i)=>cy("Insert"+(i+1),"insert_d","insert_depth",[h[0],h[1],-0.01],"cut",T));
-bx("UsbOpening",8,12.5,8.5,[-16.025,21.525,-3.9],"cut",T);
+bx("UsbOpening",8,13.5,9.5,[-16.025,21.525,-3.9],"cut",T);
 expect({bodies:1});
 // ---------- TRAY ----------
 const t5=Math.tan(5*Math.PI/180); const zb=(y)=>-10.1-(y+123.275)*t5;
@@ -46,7 +46,7 @@ HO.forEach((h,i)=>{const zf=zb(h[1]);
   cy("Standoff"+(i+1),8,-1.6-(zf+0.5),[h[0],h[1],zf+0.5],"join","Tray");
   cy("ScrewHole"+(i+1),3.4,40,[h[0],h[1],zf-5],"cut","Tray");
   cy("ScrewCb"+(i+1),6.5,(P.screw_cb_top-(zf-5)),[h[0],h[1],zf-5],"cut","Tray");});
-bx("UsbOpeningTray",8,12.5,8.5,[-16.025,21.525,-3.9],"cut","Tray");
+bx("UsbOpeningTray",8,13.5,9.5,[-16.025,21.525,-3.9],"cut","Tray");
 bx("BootselAccess",6,12,12,[-2.1,21.525,zb(21.525)+1],"cut","Tray");
 // ---------- MAGNET CAP (holds 6x2.5 mm diametric magnet 0.75 mm above the AS5600) ----------
 solid.cylinder({diameter:9.6,height:6.6,base:[W[0],W[1],2.5],operation:"new",body_name:"MagnetCap",name:"CapBody"});

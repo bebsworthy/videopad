@@ -17,6 +17,13 @@ for (const n of [10, 20, 26, 33, 40]) {
   kelvin.apply("board.add_track", {layer: "B.Cu", start: [mmv(v2[0]), mmv(v2[1])], end: [mmv(d.x), mmv(d.y)], width: W});
   out.push({n, net, from: [s.x, s.y], to: [d.x, d.y], corridor_y: yc});
 }
+// Three vias from the fuse output (F1 pad 2) into the +5V plane, so the feed does not depend on one via.
+{ const f = pad("F1", 2), vy = f.y + 1.7, fv = [];
+  for (const dx of [-0.9, 0, 0.9]) {
+    kelvin.apply("board.add_track", {layer: "B.Cu", start: [mmv(f.x), mmv(f.y)], end: [mmv(f.x + dx), mmv(vy)], width: mmv(0.5)});
+    kelvin.apply("board.add_via", {at: [mmv(f.x + dx), mmv(vy)], net: f.net, diameter: mmv(0.6), drill: mmv(0.3)});
+    fv.push([f.x + dx, vy]); }
+  out.push({fuse_vias: fv, net: f.net}); }
 let opens; try { opens = kelvin.board.opens(); } catch (e) { opens = String(e); }
-const ret = new Set(out.map(o => o.net));
+const ret = new Set(out.filter(o => o.n).map(o => o.net));
 return {links: out, still_open: (opens.edges || []).filter(e => ret.has(e.net)).map(e => e.net)};

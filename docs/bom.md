@@ -17,7 +17,8 @@ LCSC stock below was checked on 2026-12-18. Re-check it on the day you order.
 | SW1–44 (sockets) | 44 | MX hot-swap socket, HanElectricity CPG151101S11-16 (Kailh-compatible) | SMD | C41430893 | extended | bottom |
 | C1–44, C45, C49 | 46 | 100 nF X7R | 0603 | C14663 | basic | bottom (C45 top) |
 | C46 | 1 | 1 µF | 0603 | C15849 | basic | top |
-| C47, C48 | 2 | 10 µF | 0805 | C15850 | basic | bottom |
+| C47 | 1 | 4.7 µF 25 V X5R (Samsung CL21A475KAQNNNE) | 0805 | C1779 | basic | bottom |
+| F1 | 1 | Resettable fuse 0.75 A hold / 1.5 A trip, 6 V (BHFUSE BSMD1206-075-6V) | 1206 | C883127 | extended | bottom |
 | R1 | 1 | 33 Ω | 0603 | C23140 | basic | bottom |
 | R2, R3 | 2 | 4.7 kΩ (I²C pull-ups) | 0603 | C23162 | basic | bottom |
 | J2 | 1 | 1×3 2.54 mm header (UART debug) | THT | DNP (optional) | — | — |

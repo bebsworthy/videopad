@@ -48,8 +48,8 @@ parts += [
     {"ref": "U3", "symbol": "kelvin-parts:AS5600", "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", "value": "AS5600-ASOT"},
     {"ref": "C45", "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0603_1608Metric", "value": "100nF"},
     {"ref": "C46", "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0603_1608Metric", "value": "1uF"},
-    {"ref": "C47", "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0805_2012Metric", "value": "10uF"},
-    {"ref": "C48", "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0805_2012Metric", "value": "10uF"},
+    {"ref": "C47", "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0805_2012Metric", "value": "4.7uF"},   # total on USB power stays under 10 uF
+    {"ref": "F1", "symbol": "Device:Polyfuse", "footprint": "Fuse:Fuse_1206_3216Metric", "value": "PTC 0.75A 6V"},
     {"ref": "C49", "symbol": "Device:C", "footprint": "Capacitor_SMD:C_0603_1608Metric", "value": "100nF"},
     {"ref": "J2", "symbol": "Connector_Generic:Conn_01x03", "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical", "value": "UART_DEBUG"},
     {"ref": "J3", "symbol": "Connector_Generic:Conn_01x06", "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical", "value": "EXPANSION"},
@@ -57,9 +57,10 @@ parts += [
 rows_gp = [4, 5, 6, 7, 9, 10]; cols_gp = [11, 12, 14, 15, 16, 17, 19, 20]
 for r, p in enumerate(rows_gp): net(f"ROW{r}", f"U1.{p}")
 for c, p in enumerate(cols_gp): net(f"COL{c}", f"U1.{p}")
-net("+5V", "U1.40", "U2.5", "C47.1", "C48.1", "C49.1")
+net("VBUS", "U1.40", "F1.1")          # USB power, before the resettable fuse
+net("+5V", "F1.2", "U2.5", "C47.1", "C49.1")
 net("+3V3", "U1.36", "R2.1", "R3.1", "J3.1", "U3.1", "U3.2", "C45.1", "C46.1")
-net("GND", "U1.GND[*]", "U2.3", "U2.1", "C45.2", "C46.2", "C47.2", "C48.2", "C49.2", "J2.3", "J3.2", "U3.4", "U3.8")
+net("GND", "U1.GND[*]", "U2.3", "U2.1", "C45.2", "C46.2", "C47.2", "C49.2", "J2.3", "J3.2", "U3.4", "U3.8")
 net("I2C_SDA", "U1.21", "R2.2", "U3.6")
 net("I2C_SCL", "U1.22", "R3.2", "U3.7")
 net("LED_DATA_3V3", "U1.24", "U2.2")
@@ -77,10 +78,10 @@ anchors.update({
     "C47": [round(bx+8, 3), round(pico_Y-9.5, 3), 0],
     "J2": [round(bx+16, 3), round(pico_Y, 3), 90], "J3": [round(bx+28, 3), round(pico_Y, 3), 90],
 })
-cx, cy = A(MX[0] + U/2, ROWY_GAP); anchors["C48"] = [cx, cy, 0]
+anchors["F1"] = [round(pico_X-21.6, 3), round(pico_Y+13.2, 3), 180]   # just below Pico pin 40 (VBUS)
 wx_, wy_ = A(*WHEEL); anchors["U3"] = [wx_, wy_, 0]
 anchors["C45"] = [round(wx_-6.2, 3), round(wy_-1.9, 3), 0]; anchors["C46"] = [round(wx_-6.2, 3), round(wy_+0.6, 3), 0]
-bottom += ["U1", "U2", "R1", "R2", "R3", "C47", "C48", "C49"]
+bottom += ["U1", "U2", "R1", "R2", "R3", "C47", "C49", "F1"]
 for k, (hx, hy) in enumerate(HOLES):
     ref = f"H{k+1}"
     parts.append({"ref": ref, "symbol": "Mechanical:MountingHole", "footprint": "MountingHole:MountingHole_3.2mm_M3", "value": "M3"})

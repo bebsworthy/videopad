@@ -1,6 +1,6 @@
 # VideoPad PCB rev A — design review (2026-12-19)
 
-**Status: the four blocking faults below were fixed the same day and the board was re-routed.** After the fix: 0 open connections, 0 DRC errors, 0 ERC errors, schematic and board match, Gerbers re-read independently (825 holes, outline closed). Still open: items 6–9 and 11 of "Should fix or decide", and the placement-preview checks in `ordering.md`.
+**Status: the four blocking faults below were fixed the same day and the board was re-routed.** After the fix: 0 open connections, 0 DRC errors, 0 ERC errors, schematic and board match, Gerbers re-read independently (825 holes, outline closed). Items 8, 9 and 10 of "Should fix or decide" were fixed in a second re-route (see below). Still open: items 6 and 7, which are order-time checks listed in `ordering.md`.
 
 | # | Fix applied | Verified by |
 |---|---|---|
@@ -8,6 +8,16 @@
 | 2 | Pico turned 180° and moved 0.6 mm inboard, so its USB peg holes sit 1.0 mm from the board edge. | Pin 1 and pin 40 are now at x = 102.0 mm, at the left edge where the case opening is. |
 | 3 | `tools/fix_fab.py` moves the 44 socket rows to the bottom side at the socket body centre. | Both placement files: 44 `SW` rows on `Bottom`, e.g. SW1 at (115.16, 139.335). |
 | 4 | U1, J2 and J3 are marked "do not populate". | They no longer appear in either BOM or placement file. |
+
+Second re-route (items 8–10), verified the same way (0 open connections, 0 DRC errors, 0 ERC errors, both fab checks pass):
+
+| # | Fix applied | Verified by |
+|---|---|---|
+| 8 | C48 removed and C47 reduced to 4.7 µF (C1779). | Total on the USB supply: 4.7 µF + 45 × 100 nF = 9.2 µF, under the 10 µF limit. |
+| 9 | F1 added: 0.75 A hold / 1.5 A trip resettable fuse (C883127) between Pico pin 40 and the +5V net. | Board nets: U1.40 and F1.1 on `VBUS`; F1.2 on `+5V`. Nothing else is on `VBUS`. |
+| 10 | Three 0.6/0.3 mm vias from F1's output pad into the +5V plane. | Vias at (105.0, 128.9), (105.9, 128.9), (106.8, 128.9), all on `+5V`. |
+
+JLC's stock of the fuse C883127 could not be read from its page; check it at order time. Any 1206 PTC rated 6 V or more, 0.75 A hold, is a drop-in substitute.
 
 Original verdict, kept for the record: do not order rev A as it stood. The automated checks passed, but the review found four faults those checks cannot see.
 
@@ -26,7 +36,7 @@ Original verdict, kept for the record: do not order rev A as it stood. The autom
 |---|---|---|
 | 5 | Assembly cost is higher than `ordering.md` says | The SK6812MINI-E (and the Pico 2) are "Standard PCBA only" at JLCPCB. Economic assembly is not available, and the "bottom-side only, cheapest" option still pays the Standard setup fee. |
 | 6 | Surface finish is not set | `videopad-jlcpcb-order.txt` says "Surface finish: None". Choose lead-free HASL or ENIG on the order form. |
-| 7 | Diode and LED rotation at JLC is unverified | SOD-123 and the LED are not in the rotation table. Check D1 (cathode towards the column side, right-hand pad seen from the bottom layer) and one LED in JLC's placement preview. A wrong diode rotation kills the whole key matrix. |
+| 7 | Diode and LED rotation at JLC is unverified | SOD-123 and the LED are not in the rotation table. Check D1 (cathode towards the column side, the pad nearer the right board edge seen from the top, so the left-hand pad in a bottom-side preview) and one LED in JLC's placement preview. A wrong diode rotation kills the whole key matrix. |
 | 8 | 24.6 µF sits directly on VBUS | C47 + C48 (2 × 10 µF) plus 46 × 100 nF. USB allows 10 µF at plug-in. Most hosts tolerate it; to be safe, drop C48 or fit 2.2 µF parts. |
 | 9 | No fuse on the LED supply | A firmware bug could ask for 1.6 A (44 × 36 mA) from the USB port. The host port's own limit is the only protection. A 750 mA resettable fuse between pin 40 and the +5V plane would be cheap insurance while the board is being re-routed anyway. |
 | 10 | Single 0.5/0.25 mm via feeds the +5V plane | From U1 pin 40. The plated pin-40 hole also touches the plane, so it works at 0.5 A; add two more vias for margin. |

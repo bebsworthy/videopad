@@ -2,7 +2,7 @@
   "board": "videopad.kicad_pcb",
   "board_preflight": "passed",
   "bom": "videopad-pcbway-bom.csv",
-  "bom_lines": 53,
+  "bom_lines": 54,
   "checks": [
     {
       "detail": "4",
@@ -55,7 +55,7 @@
       "title": "Zone minimum width"
     },
     {
-      "detail": "smallest 0.15 mm (Reference H8 at (167.15, 236.625)), minimum 0.15 mm",
+      "detail": "smallest 0.15 mm (Reference SW44 at (305.975, 162.775)), minimum 0.15 mm",
       "level": "pass",
       "title": "Silkscreen line width"
     },
@@ -80,7 +80,7 @@
       "title": "Fabrication ZIP"
     },
     {
-      "detail": "825 holes in the files, 825 on the board",
+      "detail": "817 holes in the files, 817 on the board",
       "level": "pass",
       "title": "Drill holes"
     },
@@ -90,13 +90,13 @@
       "title": "Copper spacing"
     },
     {
-      "detail": "570 places under the advised 0.25 mm (least 0.2 mm), smallest 0.2 mm, at (154.2957, 148.0243) (135.2457, 128.9743) (134.8922, 128.8278)",
+      "detail": "564 places under the advised 0.25 mm (least 0.2 mm), smallest 0.2 mm, at (218.4578, 128.8278) (221.0922, 128.8278) (202.0422, 128.8278)",
       "level": "warn",
       "title": "Copper to board edge"
     },
     {
-      "detail": "holes beside a via or a thermal via pad at least 0.2794 mm",
-      "level": "pass",
+      "detail": "1 place under the advised 0.2794 mm, smallest 0.2507 mm, at (223.075, 149.6)",
+      "level": "warn",
       "title": "Via hole spacing"
     },
     {
@@ -115,12 +115,12 @@
       "title": "Design rules"
     },
     {
-      "detail": "F.Cu 83 %, In1.Cu 95 %, In2.Cu 94 %, B.Cu 75 %",
+      "detail": "F.Cu 83 %, In1.Cu 95 %, In2.Cu 94 %, B.Cu 76 %",
       "level": "info",
       "title": "Copper balance"
     },
     {
-      "detail": "53 BOM lines, 186 placements",
+      "detail": "54 BOM lines, 186 placements",
       "level": "info",
       "title": "Assembly files"
     },
@@ -139,24 +139,24 @@
   "counts": {
     "fail": 0,
     "info": 3,
-    "pass": 18,
-    "warn": 5
+    "pass": 17,
+    "warn": 6
   },
   "drc_run": true,
   "files_blake3": {
-    "videopad-B_Cu.gbr": "71d386ca14f3866c25141bdee18a84a33b2d7332f9273a575580b11fee27c979",
-    "videopad-B_Mask.gbr": "9fc073a37a09ff1eb8fb057a456cc7601057d1249cff0b79bac05ed8766e6cf4",
-    "videopad-B_Paste.gbr": "d4a51f7d9b7e103edaa5c47abcb9f8d99a898f2892a7e72bd490c02eb52e9664",
-    "videopad-B_Silkscreen.gbr": "68d59aaa5c2c750daf1644052373051e86eae00103a7f830502da294699dd93b",
-    "videopad-Edge_Cuts.gbr": "2fb3d3d9abd296ae7991974241d37ee44a4b003410567f512c4c93fdc73142dc",
-    "videopad-F_Cu.gbr": "e6e96aa2b07a1047f31b97067041611d27927757c2b8b2b961c9a55b091d4c45",
-    "videopad-F_Mask.gbr": "8c4bd86f337e4463eff7d77b670e29c5935da596ddfe1361af40c2084f5b0e66",
-    "videopad-F_Paste.gbr": "f9d3b518080744b03b1b99a90347caa2228749b78bcb15fe88df772e234c8156",
-    "videopad-F_Silkscreen.gbr": "a3bd0288606fce255ad0b5d5bf7f78f39b5f7e77ec5640c405e5cb57632408c4",
-    "videopad-In1_Cu.gbr": "07aea25e10aeaf51cc65b9bb430dc753bc6df7ea913e514235e6b5d97bea3dd1",
-    "videopad-In2_Cu.gbr": "15c53ba9ebea6b201f67536c90600ac045a098ab5ece75881bc753dae0b3937a",
-    "videopad-job.gbrjob": "f21bde7927d0c5cd3468af73d8f3b23289ed9d356be2784b78c11cdbffcdcbe5",
-    "videopad.drl": "25ef789eaad356f4df29768c813be9210a4a6363f83d2499de190c01ff63d6d9"
+    "videopad-B_Cu.gbr": "4f00d32f5b471d42c3833caa35609fe525fb2289f5669c92f6276c56897c2d5d",
+    "videopad-B_Mask.gbr": "48a6bfab175c9bb247f25b3b79fb9a591a29e24ff9f9497faaa9cacdae8c8e86",
+    "videopad-B_Paste.gbr": "8e5b7f473482a19f1584a908a502ea744f5c809e6384e970393d0ed36ac0f21d",
+    "videopad-B_Silkscreen.gbr": "e1a7532dc8a994fc111699934dc9e033e90659c627070c8ef2aae0e2e62826f1",
+    "videopad-Edge_Cuts.gbr": "93f3ef1231bca122edc963a01575d3d593d983ef21bd7e5c2ddf315b0b5f1d00",
+    "videopad-F_Cu.gbr": "3300118badcbc72770bca4f3cf1307eb678a9256c8bcb4f18f6dcaeb68696931",
+    "videopad-F_Mask.gbr": "23f3eb9f789e724c7fa119ed1f5b8bacca7131f7a35e3957e0aae1897eb51948",
+    "videopad-F_Paste.gbr": "a2dde693df0526d34be487841f568e71c2199b2672bb95a89979f63ddf1e0ef1",
+    "videopad-F_Silkscreen.gbr": "f11611580cf3c2904b74e2856d215bc84a0da919d076f4346066a6efdb823631",
+    "videopad-In1_Cu.gbr": "58a180dd5c4f4d5ba6c7bf13881951b94b687ba81ad0dfd8a6fdf7e4e0842d9c",
+    "videopad-In2_Cu.gbr": "5548ea6c780e4c47f01cec369b714924441fc21c2b6cf08680c41d1ddb98bbf8",
+    "videopad-job.gbrjob": "65b3c402fcacfd4c1f88cd6b17f935cb0ee3b38aa280efe21de9f482073dbcff",
+    "videopad.drl": "e6f2af74cb84fe61e7ad0a6ee1c713b2c74a22af8ca66e591e2dcf1b2bf2adb7"
   },
   "house": "pcbway",
   "kicad_cli_equivalent": [
@@ -206,8 +206,8 @@
     "https://www.pcbway.com/multi-layer-laminated-structure.html"
   ],
   "revision_blake3": {
-    "kicad_pcb": "d8bdbbc23cbcc9ab111b066b245bb8b454139ffea68e8e548e55c49e8bfc7c6d",
-    "kicad_pro": "c65bcdd30a10c46ee8f43aca7fa45332ff3f28b17cd5734a41396fde6b4c3a44"
+    "kicad_pcb": "f01d530cb10f270cbe6ae4aea7c45a6774b4dac29309c77b0bb6466d8cb3226e",
+    "kicad_pro": "c0f062452d4b3ed0059e40b232476b9fffbb89df5e693a4cc42adf779d0191ad"
   },
   "size_mm": [
     220.5,
@@ -215,7 +215,7 @@
   ],
   "thickness_mm": 1.61668,
   "zip": "videopad-pcbway-gerbers.zip",
-  "zip_blake3": "4abc9abe4d6d0185b475965d6bd5f7d89ea93a2a7313ee8b1abc3264c5a7876d",
+  "zip_blake3": "d89b0c75cbfe19f950ab54b7195b5384292135d37584f9435e2e22f63cacd74f",
   "zip_contents": [
     "videopad-B_Cu.gbr",
     "videopad-B_Mask.gbr",

@@ -673,7 +673,7 @@
         "uuid": "00000000-0000-0000-0000-000000000000"
       }
     ],
-    "used_designators": "#PWR1-201",
+    "used_designators": "#FLG1,#PWR1-201",
     "variants": []
   },
   "sheets": [],
