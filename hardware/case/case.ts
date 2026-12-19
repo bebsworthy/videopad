@@ -50,14 +50,14 @@ bx("UsbOpeningTray",8,13.5,9.5,[-16.025,21.525,-3.9],"cut","Tray");
 bx("BootselAccess",6,12,12,[-2.1,21.525,zb(21.525)+1],"cut","Tray");
 // ---------- MAGNET CAP (holds 6x2.5 mm diametric magnet 0.75 mm above the AS5600) ----------
 solid.cylinder({diameter:9.6,height:6.6,base:[W[0],W[1],2.5],operation:"new",body_name:"MagnetCap",name:"CapBody"});
-cy("CapCollar",7.6,0.5,[W[0],W[1],9.1],"join","MagnetCap");
+cy("CapCollar",7.0,0.5,[W[0],W[1],9.1],"join","MagnetCap");
 cy("MagnetPocket",6.1,2.75,[W[0],W[1],2.49],"cut","MagnetCap");
 cy("CapShaftBore",5.95,3.7,[W[0],W[1],6.0],"cut","MagnetCap");
 // ---------- KNOB (Ø58, weight cavity for steel washers) ----------
 solid.cylinder({diameter:58,height:21.2,base:[W[0],W[1],4.8],operation:"new",body_name:"Knob",name:"KnobBody"});
 cy("KnobCavity",53,17.2,[W[0],W[1],4.79],"cut","Knob");
 cy("KnobHub",14,4.0,[W[0],W[1],18.1],"join","Knob");
-cy("KnobCollar",7.6,0.5,[W[0],W[1],17.6],"join","Knob");
+cy("KnobCollar",7.0,0.5,[W[0],W[1],17.6],"join","Knob");
 cy("KnobShaftBore",5.95,6.4,[W[0],W[1],17.59],"cut","Knob");
 solid.fillet({edges:[[W[0]+29,W[1],26]],radius:3,name:"KnobTopEdge"});
 cy("FingerDimple",13,1.2,[W[0]+17,W[1],24.8],"cut","Knob");
