@@ -158,7 +158,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW44"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "c25f9997-f576-46b5-b31f-c83b6281cf36")
 			(effects
@@ -367,7 +367,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW6"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "61a1c7aa-2f51-4c4f-9b1d-8d938da01b68")
 			(effects
@@ -692,7 +692,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW18"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "76f884c6-12ea-4aac-93ec-e70db76c4dad")
 			(effects
@@ -901,7 +901,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW4"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "816561d4-aa6a-44d4-a0d6-23768fdc446f")
 			(effects
@@ -1110,7 +1110,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW31"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "455df4a3-b14a-4482-92e2-9f8861379300")
 			(effects
@@ -1319,7 +1319,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW15"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "6c78fc78-bb69-4ee6-bf87-35aafadb2a65")
 			(effects
@@ -1528,7 +1528,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW30"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "8ebc7782-9315-4eb1-8591-e922a1d3e181")
 			(effects
@@ -1737,7 +1737,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.5u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW8"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "73f5ca1c-53ca-4705-8987-e0866cd3857e")
 			(effects
@@ -1946,7 +1946,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW28"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "51814680-be52-4a0a-9245-5dfed444f991")
 			(effects
@@ -2155,7 +2155,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW21"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "074b318d-9877-4359-8a0a-b952593654d3")
 			(effects
@@ -2364,7 +2364,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW36"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "ced057e0-8148-4ab9-bfbb-a60b8ce07224")
 			(effects
@@ -2805,7 +2805,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.5u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW7"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "df2a9cc3-a145-411c-9f44-6e632c7a7fbe")
 			(effects
@@ -3014,7 +3014,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW34"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "75419178-f9f6-407b-9d9e-d9ba6d14636d")
 			(effects
@@ -3223,7 +3223,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW20"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "2a2a3ef3-1d51-4b15-a616-eb2ec7dab857")
 			(effects
@@ -3800,7 +3800,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW29"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "14e27747-d827-438a-a4e4-b5b0fdab3790")
 			(effects
@@ -4125,7 +4125,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW23"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "06699772-3096-46cb-b08f-8e4089bf4dbe")
 			(effects
@@ -4334,7 +4334,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW14"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "3ba972ba-1ada-45dd-bc96-fffd0480968e")
 			(effects
@@ -4543,7 +4543,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW13"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "d5e45425-02a2-4ddd-b998-c67ec2355493")
 			(effects
@@ -4868,7 +4868,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW9"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "f4ca1730-bbcf-4511-ac19-b491bb4d41fd")
 			(effects
@@ -5077,7 +5077,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW10"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "4b64971f-0084-4ee7-8011-3475997ac3e6")
 			(effects
@@ -5402,7 +5402,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW32"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "d66a0e27-a1ad-42b7-b4cc-803c5e55bc79")
 			(effects
@@ -5611,7 +5611,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW19"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "2ef91827-e0e4-4f48-a0c0-7e8fe94a9832")
 			(effects
@@ -5820,7 +5820,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW25"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "69ace942-94d4-4393-a996-4e6b0f79dd4e")
 			(effects
@@ -6200,7 +6200,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW12"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "16db3683-5305-4792-9dd5-17bc59b3cbb9")
 			(effects
@@ -6409,7 +6409,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW37"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "5215c68c-e68a-488c-b719-aa03f7b6068a")
 			(effects
@@ -6618,7 +6618,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW42"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "a861f167-7762-43c7-9eb6-a7368436d89d")
 			(effects
@@ -6827,7 +6827,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW1"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "f6b87a64-2cd1-432d-b95b-14b1690f1ddf")
 			(effects
@@ -7036,7 +7036,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.25u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW39"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "6c228db5-dbaf-41fa-85a9-2ae07e518c78")
 			(effects
@@ -7782,7 +7782,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW17"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "798321b3-c4c1-4a4e-a911-d6a3ffedbde1")
 			(effects
@@ -7991,7 +7991,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW16"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "65b76a76-956c-423d-a153-1d71f534a0e6")
 			(effects
@@ -8487,7 +8487,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW2"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "1726f4ea-1e0a-47cb-b472-57f92d99c211")
 			(effects
@@ -8812,7 +8812,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW11"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "256e66fb-2baa-436d-9b77-b0d6e646ca52")
 			(effects
@@ -9021,7 +9021,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW27"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "cf3a2385-2c7b-4e52-9088-f9444e67ed0b")
 			(effects
@@ -9230,7 +9230,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.5u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW41"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "acee910d-604e-4f84-adcb-9cdcc080c107")
 			(effects
@@ -9439,7 +9439,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW22"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "ced0edd0-a115-4427-9b7b-8b41a192d649")
 			(effects
@@ -9648,7 +9648,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW24"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "399e81f0-e34e-4466-b8a0-214303fad2ee")
 			(effects
@@ -9857,7 +9857,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW26"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "327fbbc8-8e52-419e-be9a-66a6bccaa802")
 			(effects
@@ -10066,7 +10066,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW33"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "5189be6e-cf44-48ed-92e9-f8bd5be31cd5")
 			(effects
@@ -10275,7 +10275,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW35"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "5eb243df-38e2-4f8a-b20d-b71624374d6c")
 			(effects
@@ -10484,7 +10484,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW3"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "20b150e3-0cd8-4694-bff9-0a6788017303")
 			(effects
@@ -10693,7 +10693,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 2.75u keycap, Cherry PCB stabilizer")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW38"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "23212265-4f2c-4ded-bdd0-c4f771e60ff2")
 			(effects
@@ -10941,7 +10941,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.5u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW40"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "e12c48f8-484b-4907-b1b4-a15fe31eb1f9")
 			(effects
@@ -11435,7 +11435,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW43"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "a2cbc8e4-6cbf-4fc5-b786-32be45f2acda")
 			(effects
@@ -11644,7 +11644,7 @@
 		(descr "Cherry MX compatible, Kailh hot-swap socket CPG151101S11, 1.0u keycap")
 		(tags "MX hotswap keyboard")
 		(property "Reference" "SW5"
-			(at 0 -8.2 180)
+			(at 0 -8.2)
 			(layer "F.SilkS")
 			(uuid "e4e1a17a-1d97-4ac4-8f10-f8dc2314a2c8")
 			(effects
