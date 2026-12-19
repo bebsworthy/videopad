@@ -125,7 +125,7 @@
       "title": "Unrouted connections"
     },
     {
-      "detail": "0 errors, 48 warnings under the project's own rules",
+      "detail": "0 errors, 1 warning under the project's own rules",
       "level": "warn",
       "title": "Design rules"
     },
@@ -164,20 +164,20 @@
   },
   "drc_run": true,
   "files_blake3": {
-    "videopad-B_Cu.gbl": "81477144c4ac7f5c168c5a459008a87f83270ab1d4cf968d0ca5aa1b8f2d2e63",
-    "videopad-B_Mask.gbs": "754c1125e373d9c6269b5cecd344e7c7d89342e3cf3b6be555c4f28af4469305",
-    "videopad-B_Paste.gbp": "2ed7d12c55da44c8343939060f4a2660b40b78782d9a5a9e6b616ea41ef8f5a8",
-    "videopad-B_Silkscreen.gbo": "5f09a748d6a7d2d4234eaae0f41a76d18ddac6092b2424b6e440cf310be2eb2a",
-    "videopad-Edge_Cuts.gm1": "cf8564420b510cae5604bc6618d0ac515be2e6b9965e00c085f2af80d9c74b4a",
-    "videopad-F_Cu.gtl": "80ec2af50ac43f6f2157d52bcaf47d3751ccb67c8fca3c70b965a7ad0f5932b7",
-    "videopad-F_Mask.gts": "62d83ac58cca87de28c44661e8db37c64685ba16ee83c15ce9e351a4dded5fb2",
-    "videopad-F_Paste.gtp": "d63c24ac2aef74b4ddc6390b1e0c9db8582827a730a8396bac90eb943d925fa9",
-    "videopad-F_Silkscreen.gto": "1a14d2513be89868fa144d28f0fbdf014c0de417fb7a199da4f7dae25c0036ae",
-    "videopad-In1_Cu.g1": "90bfacd58cc75e9f3b55ec5a77efea070e65256deebdec256b3271ec795d0027",
-    "videopad-In2_Cu.g2": "f3af927d8c5f31b713fb79d3285a52c7e3960a703daa4b94f7781a62f6d36126",
-    "videopad-NPTH.drl": "db3060293fe90e9ddaa83d20f45d0fd3df7956c095f2887908911d2a5feddeed",
-    "videopad-PTH.drl": "b4e2b28fd51c4a5c064b94cee90095457cfd97657787b4e43a9df554a0a0df49",
-    "videopad-job.gbrjob": "0df9f919d7fcb727a31331fd9882491d34c35481ffc5be48aaf5592cce8e6498"
+    "videopad-B_Cu.gbl": "aa87535f5a72ce2fc113575ab0be643e09f93395834a0cfc1e38c025d57fb485",
+    "videopad-B_Mask.gbs": "3b8f4cdd4a9543d272b463e3e0b04477a069ac4c302375cd4b7133c39b48cfea",
+    "videopad-B_Paste.gbp": "da717d8d07f755d8ece4eca9b385453fd0979ed7d9110e22f3da77175ee84d7c",
+    "videopad-B_Silkscreen.gbo": "ca5050e9d42c8ad81606dfc17292e68c5f0e02214d6ed9f98dd101064c0eacd8",
+    "videopad-Edge_Cuts.gm1": "a72c05b7efca9b7cfda19e724f59082961e740b29ba50afd8a68ffce5327e680",
+    "videopad-F_Cu.gtl": "71d8fbb99bd56bbe01944cd9cd307382d33f6de9fad996193714d8cad4c04fae",
+    "videopad-F_Mask.gts": "21d478406d4b5b2e5d05c1ef74dc0cb26e77ce3ae9ee72f52de02d50ced72abf",
+    "videopad-F_Paste.gtp": "7962b999a1bd8ec3e4195b1247d03933e27b3be08ab3cd6f42a3a315fd2322c9",
+    "videopad-F_Silkscreen.gto": "7dc0944f3c8b3c23cca21db198159fbc1eb8d8266f259fe916d4096b2108272f",
+    "videopad-In1_Cu.g1": "ef3644faabf01a21be108e349365b5f5c44be50a10910d4c12ff111538d3bccd",
+    "videopad-In2_Cu.g2": "1bf6881547c0f122eb401386f16f4d03a679e3fffaa0d329e43a56cc8d018c79",
+    "videopad-NPTH.drl": "13a6c2f830ac3de67fad516b6b1f73fd80a36dcadcf98b221dd6d5b84d6e8e28",
+    "videopad-PTH.drl": "83e30689de66dd0445cdb948658024d9c078e9df2da85a08fe4996038ecd3f3c",
+    "videopad-job.gbrjob": "1d105b033bd6e5d65053a0958e03a024e40fa28f22d4add3954709d0d4e5fefe"
   },
   "house": "jlcpcb",
   "kicad_cli_equivalent": [
@@ -226,8 +226,8 @@
     "https://github.com/bennymeg/Fabrication-Toolkit/blob/master/plugins/transformations.csv"
   ],
   "revision_blake3": {
-    "kicad_pcb": "f01d530cb10f270cbe6ae4aea7c45a6774b4dac29309c77b0bb6466d8cb3226e",
-    "kicad_pro": "c0f062452d4b3ed0059e40b232476b9fffbb89df5e693a4cc42adf779d0191ad"
+    "kicad_pcb": "0d14b6abdcb01461a24e2fc3fcabef8fc0767fe637073a3c1587e8c615cf9e8e",
+    "kicad_pro": "8ef3b42a06fe75f51e9e08dbb5563911ab4b299559bf7ae9f4b8196d454363ec"
   },
   "size_mm": [
     220.5,
@@ -235,7 +235,7 @@
   ],
   "thickness_mm": 1.61668,
   "zip": "videopad-jlcpcb-gerbers.zip",
-  "zip_blake3": "8fe8094f740e9718d5f91911a876a738518579fdb92c6cd05b1628ae4e702dc9",
+  "zip_blake3": "c90fa649c81f22a33e8e8ec73738597fe1af4276d3f4b50e7968599ad608f71b",
   "zip_contents": [
     "videopad-B_Cu.gbl",
     "videopad-B_Mask.gbs",

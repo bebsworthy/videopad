@@ -6029,7 +6029,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C45"
-			(at 0 -1.43 0)
+			(at 0 -1.85325 0)
 			(layer "F.SilkS")
 			(uuid "2980b87a-3fd7-4b06-a1fe-fd4edce4febd")
 			(effects
@@ -8316,7 +8316,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C46"
-			(at 0 -1.43 0)
+			(at 0 1.85325 0)
 			(layer "F.SilkS")
 			(uuid "69f24813-41dd-4ebf-abee-15f51045552c")
 			(effects
@@ -11969,7 +11969,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C41"
-			(at 0 1.43 90)
+			(at 3.332381 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "4579f2a9-ffb2-437d-b523-3bc6565567c3")
 			(effects
@@ -12147,7 +12147,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED31"
-			(at 0 2.6 180)
+			(at 0 -3.53325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "3294c83a-1839-4658-9e01-82ab083075b3")
@@ -12605,7 +12605,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C36"
-			(at 0 1.43 90)
+			(at 0 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "d8241cde-f134-4334-97e7-040e03df6027")
 			(effects
@@ -12783,7 +12783,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED29"
-			(at 0 2.6 180)
+			(at 0 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "8aaa0716-c8e8-4da5-98aa-6838b67c4577")
@@ -13241,7 +13241,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED26"
-			(at 0 2.6 180)
+			(at 0 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "a08bb496-a8f2-4d42-a667-48df6f13a22e")
@@ -13699,7 +13699,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED6"
-			(at 0 2.6 180)
+			(at 0.000001 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "42364173-dd00-4afe-abdc-e145ee117767")
@@ -14157,7 +14157,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C11"
-			(at 0 1.43 90)
+			(at 3.332381 1 90)
 			(layer "B.SilkS")
 			(uuid "667d79b6-4ad1-488b-931b-1a722f0c0122")
 			(effects
@@ -14335,7 +14335,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C37"
-			(at 0 1.43 90)
+			(at 0 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "900a8265-e13a-4948-a407-1363c5a8aed6")
 			(effects
@@ -14850,7 +14850,7 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1"
-			(at 0 1.43 0)
+			(at -2.85619 1.85325 0)
 			(layer "B.SilkS")
 			(uuid "55c9d75e-ae98-43c6-b736-76d05b95020f")
 			(effects
@@ -15365,7 +15365,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED14"
-			(at 0 2.6 180)
+			(at 0 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "0a3baa8a-cf76-4a13-87cf-95523bec1152")
@@ -15823,7 +15823,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C14"
-			(at 0 1.43 90)
+			(at 0 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "f8bb5699-cc73-4d03-8f4f-7109f14a2be0")
 			(effects
@@ -16001,7 +16001,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C22"
-			(at 0 1.43 90)
+			(at 0 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "8780f235-e36a-4046-8911-10a2f5b97a7b")
 			(effects
@@ -16179,7 +16179,7 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R2"
-			(at 0 1.43 0)
+			(at 0 1.85325 0)
 			(layer "B.SilkS")
 			(uuid "c29a5efb-98e5-4a30-9403-2f0b55d6b8f5")
 			(effects
@@ -16357,7 +16357,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED39"
-			(at 0 2.6 180)
+			(at 0 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "37e00f39-c26f-4254-9830-c0b70b661fdf")
@@ -17152,7 +17152,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C26"
-			(at 0 1.43 90)
+			(at 3.332381 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "08a8b0d2-f841-448b-943d-cd80ea4d67d4")
 			(effects
@@ -17330,7 +17330,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C28"
-			(at 0 1.43 90)
+			(at 0 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "9decab85-a86c-444e-8cac-84401fbf182a")
 			(effects
@@ -17845,7 +17845,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED5"
-			(at 0 2.6 180)
+			(at 0.000001 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "e8e36f4a-2131-4eee-b0db-74ddc14330b8")
@@ -18303,7 +18303,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED41"
-			(at 0 2.6 180)
+			(at 0 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "b888a50c-f108-4bdb-8700-7fb51f8340e4")
@@ -18761,7 +18761,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED33"
-			(at 0 2.6 180)
+			(at 0 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "1be2b854-a75c-4657-be8c-7c693c1beb8a")
@@ -19556,7 +19556,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C49"
-			(at 0 1.43 0)
+			(at 3.332381 1.85325 0)
 			(layer "B.SilkS")
 			(uuid "230b91b6-4f4e-42ff-9540-9327644bf303")
 			(effects
@@ -21082,7 +21082,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED18"
-			(at 0 2.6 180)
+			(at 0 -3.53325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "b7a06ff8-9457-46a0-8949-24e5773d9a4a")
@@ -21540,7 +21540,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C20"
-			(at 0 1.43 90)
+			(at 0 2.35325 90)
 			(layer "B.SilkS")
 			(uuid "ba50ea31-ef14-493f-b600-72eddf2096f8")
 			(effects
@@ -21718,7 +21718,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C24"
-			(at 0 1.43 90)
+			(at 0 2.35325 90)
 			(layer "B.SilkS")
 			(uuid "1c1442e9-9aac-4311-a1b3-d207da6b125a")
 			(effects
@@ -21896,7 +21896,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED35"
-			(at 0 2.6 180)
+			(at 0 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "259fc7a1-bb3f-402a-aff3-a0f86fea84dc")
@@ -23028,7 +23028,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C29"
-			(at 0 1.43 90)
+			(at 0 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "ed143f4e-b94a-433c-897a-0247f844631f")
 			(effects
@@ -23206,7 +23206,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED32"
-			(at 0 2.6 180)
+			(at 0 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "d06085f2-717a-4b1e-9724-f420fc3d8a2d")
@@ -23664,7 +23664,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C32"
-			(at 0 1.43 90)
+			(at 0 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "5fc294f1-e686-4b95-9423-f0d5029f4a10")
 			(effects
@@ -23842,7 +23842,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED1"
-			(at 0 2.6 180)
+			(at 0.000001 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "a25c441a-5a70-4064-b648-c0c044b9b82d")
@@ -24300,7 +24300,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED16"
-			(at 0 2.6 180)
+			(at 0 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "62b1aa0c-53c7-4f5a-bef9-b1b46a8d1e8d")
@@ -24758,7 +24758,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED13"
-			(at 0 2.6 180)
+			(at 0 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "5d1b0f26-e96c-4a74-808e-b2936ec9e9ba")
@@ -25553,7 +25553,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED7"
-			(at 0 2.6 180)
+			(at 0.000001 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "bb9c45e7-7979-4dee-9712-608e7a181122")
@@ -26348,7 +26348,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED37"
-			(at 0 2.6 180)
+			(at 0 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "83dbb4e3-13da-44fe-a183-2bd7c66ef51a")
@@ -26806,7 +26806,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C42"
-			(at 0 1.43 90)
+			(at 0 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "7a726372-aa7b-4b4c-910a-75277fc286b5")
 			(effects
@@ -26984,7 +26984,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C39"
-			(at 0 1.43 90)
+			(at 0 2.35325 90)
 			(layer "B.SilkS")
 			(uuid "47934816-7fc8-42e4-98da-ddc8ee8a9cc8")
 			(effects
@@ -27836,7 +27836,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED40"
-			(at 0 2.6 180)
+			(at -6.394524 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "8e46ab01-3610-4390-9b0d-5ad50b3f0451")
@@ -28631,7 +28631,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED27"
-			(at 0 2.6 180)
+			(at 0 -3.53325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "542cc1b5-0a9a-4d74-a015-20a35491b3f1")
@@ -29089,7 +29089,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED36"
-			(at 0 2.6 180)
+			(at 0 -3.53325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "ccd12183-6ae8-41d5-b83f-740ded96b3af")
@@ -29547,7 +29547,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C8"
-			(at 0 1.43 90)
+			(at 2.85619 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "11d92f9d-76e0-41cb-ae3e-cd474ad59870")
 			(effects
@@ -29725,7 +29725,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED22"
-			(at 0 2.6 180)
+			(at 0 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "5edcbcf8-f703-4fd4-aa41-1418cbc18cbe")
@@ -30857,7 +30857,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED38"
-			(at 0 2.6 180)
+			(at -6.394524 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "7af530b6-035b-48bf-b7c9-72ab3b8e46c8")
@@ -32663,7 +32663,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED42"
-			(at 0 2.6 180)
+			(at 0 -3.53325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "84f5ea14-887e-4fa2-bc9c-b262d44dad7f")
@@ -33458,7 +33458,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED4"
-			(at 0 2.6 180)
+			(at 0.000001 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "a980def1-3b35-432c-af33-cc78be878160")
@@ -33916,7 +33916,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C31"
-			(at 0 1.43 90)
+			(at 3.832381 0 90)
 			(layer "B.SilkS")
 			(uuid "118c9054-2721-4c8e-8268-a89812b4ce22")
 			(effects
@@ -34094,7 +34094,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED12"
-			(at 0 2.6 180)
+			(at 0 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "acb757e5-cbd0-4db3-a55d-84805a8f9b7a")
@@ -34552,7 +34552,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED23"
-			(at 0 2.6 180)
+			(at 0 -3.53325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "257d4f39-6d53-48df-b506-1d19d76c2ee5")
@@ -35347,7 +35347,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C18"
-			(at 0 1.43 90)
+			(at 3.332381 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "486592d7-b011-4fa8-83d6-bf5a9d6fd6f1")
 			(effects
@@ -35525,7 +35525,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED2"
-			(at 0 2.6 180)
+			(at 0.000001 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "e1f7f2a7-962d-4c26-8823-2164daab4bb7")
@@ -35983,7 +35983,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C25"
-			(at 0 1.43 90)
+			(at 0 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "29f04394-8fc4-4317-b24b-3ea7c6b36304")
 			(effects
@@ -37172,7 +37172,7 @@
 		(descr "Fuse SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "fuse")
 		(property "Reference" "F1"
-			(at 0 1.83 0)
+			(at 3.584762 0 0)
 			(layer "B.SilkS")
 			(uuid "0fc579a2-c5e6-43d9-80ec-fe6c06dab2d7")
 			(effects
@@ -37350,7 +37350,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C2"
-			(at 0 1.43 90)
+			(at -0.000001 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "ea7632e0-90cd-439d-8875-b8d8c30d84f1")
 			(effects
@@ -37865,7 +37865,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C23"
-			(at 0 1.43 90)
+			(at 3.832381 0 90)
 			(layer "B.SilkS")
 			(uuid "24e39b59-d7b0-4d25-a772-0362e7d4e3f6")
 			(effects
@@ -38043,7 +38043,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C19"
-			(at 0 1.43 90)
+			(at 0 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "a64657c4-b357-4f43-9ce8-ae4c578aba90")
 			(effects
@@ -38221,7 +38221,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1"
-			(at 0 1.43 90)
+			(at -0.000001 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "816dea9a-f374-4f49-9e04-daf279d1c724")
 			(effects
@@ -38399,7 +38399,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED43"
-			(at 0 2.6 180)
+			(at 0 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "92b7f945-bda6-4a53-89c0-515f0a7063d0")
@@ -38857,7 +38857,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C4"
-			(at 0 1.43 90)
+			(at -0.000001 2.35325 90)
 			(layer "B.SilkS")
 			(uuid "3201d95b-4267-47dd-9d33-ecbfc0e971d6")
 			(effects
@@ -39035,7 +39035,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C27"
-			(at 0 1.43 90)
+			(at 3.332381 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "2ea412a4-284b-4ba5-ab11-7fcbae1cdd4e")
 			(effects
@@ -39213,7 +39213,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED8"
-			(at 0 2.6 180)
+			(at 0.000001 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "82a5a47d-c102-4866-9d3d-35465087cc05")
@@ -39671,7 +39671,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED15"
-			(at 0 2.6 180)
+			(at 0 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "a5ce5616-7fc5-48b6-a35c-72ec1fd9737a")
@@ -40466,7 +40466,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C3"
-			(at 0 1.43 90)
+			(at -0.000001 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "579c843e-ab98-4263-87d9-d172e988a7bd")
 			(effects
@@ -40644,7 +40644,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED20"
-			(at 0 2.6 180)
+			(at 0 -3.53325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "e66a929b-46e7-4680-82d7-f9a698fcaaee")
@@ -41439,7 +41439,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C13"
-			(at 0 1.43 90)
+			(at 0 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "26657afd-04fd-47dc-8b39-6bc1cca53450")
 			(effects
@@ -41617,7 +41617,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C5"
-			(at 0 1.43 90)
+			(at -0.000001 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "9aad83e5-9b7f-4d98-91f1-6b76d4ef62bd")
 			(effects
@@ -42132,7 +42132,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED17"
-			(at 0 2.6 180)
+			(at 0 -3.53325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "d18f229d-2564-4ef9-997a-b5b1dcfe9267")
@@ -42590,7 +42590,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED34"
-			(at 0 2.6 180)
+			(at -6.394524 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "4b9b4226-87fa-4201-bfe7-2157deaafb93")
@@ -43048,7 +43048,7 @@
 		(descr "SOT, 5 Pin (JEDEC MO-178 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U2"
-			(at 0 2.4 0)
+			(at 3.45 2.99825 0)
 			(layer "B.SilkS")
 			(uuid "c8b1b5df-e075-46f6-a822-b58d3fbc68d2")
 			(effects
@@ -43467,7 +43467,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED30"
-			(at 0 2.6 180)
+			(at 0 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "3132c848-722f-4319-993d-26878bf1da96")
@@ -44262,7 +44262,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED44"
-			(at 0 2.6 180)
+			(at 0 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "b92b7675-e55c-44f7-b1ed-ef3b340c3d7d")
@@ -44720,7 +44720,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED24"
-			(at 0 2.6 180)
+			(at 0 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "80ff4379-dfb3-41dc-869b-65e1fa683ed0")
@@ -45178,7 +45178,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C43"
-			(at 0 1.43 90)
+			(at 0 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "511b7b0d-7253-48c5-ae79-ccdca8a85072")
 			(effects
@@ -45356,7 +45356,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED19"
-			(at 0 2.6 180)
+			(at 0 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "f2bdbbf2-7e06-49e9-99f9-5a96b8fdcb20")
@@ -45814,7 +45814,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C10"
-			(at 0 1.43 90)
+			(at 3.332381 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "07131d72-b575-4283-901f-3101f62486db")
 			(effects
@@ -45992,7 +45992,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C40"
-			(at 0 1.43 90)
+			(at 3.332381 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "81299896-a807-4428-bc4d-a24e66185ed9")
 			(effects
@@ -46170,7 +46170,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C38"
-			(at 0 1.43 90)
+			(at 3.832381 0 90)
 			(layer "B.SilkS")
 			(uuid "5d81db01-cdce-49f6-b141-100412df82b1")
 			(effects
@@ -50393,7 +50393,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C47"
-			(at 0 1.68 0)
+			(at 0 2.10325 0)
 			(layer "B.SilkS")
 			(uuid "78cf89b5-da07-4841-b8ef-8f4400312f13")
 			(effects
@@ -50571,7 +50571,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED3"
-			(at 0 2.6 180)
+			(at 5.918334 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "36b6444f-325f-4bc8-804d-e064ede5aed5")
@@ -51029,7 +51029,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C35"
-			(at 0 1.43 90)
+			(at 0 2.35325 90)
 			(layer "B.SilkS")
 			(uuid "508c442d-998f-44a1-9883-dd5385cc49ae")
 			(effects
@@ -51207,7 +51207,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED21"
-			(at 0 2.6 180)
+			(at 0 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "b8a4784b-76f6-4770-8d8d-458630fb2018")
@@ -52002,7 +52002,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C30"
-			(at 0 1.43 90)
+			(at 0 2.35325 90)
 			(layer "B.SilkS")
 			(uuid "947cccee-ffc0-45b6-8ded-de7dfc839be1")
 			(effects
@@ -52180,7 +52180,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C33"
-			(at 0 1.43 90)
+			(at 0 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "8ac09ae3-fc59-47c5-86a9-dc13b43dfe8e")
 			(effects
@@ -52695,7 +52695,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C12"
-			(at 0 1.43 90)
+			(at 0 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "5cf45d60-9259-4d02-aeb5-147a788a0138")
 			(effects
@@ -53210,7 +53210,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C7"
-			(at 0 1.43 90)
+			(at -0.000001 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "0c3bbf98-8bb3-47e4-9a88-3618e18be344")
 			(effects
@@ -54062,7 +54062,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED9"
-			(at 0 2.6 180)
+			(at 0.000001 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "5bb26330-2e40-4d86-a6e7-048d413d7b12")
@@ -54520,7 +54520,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C15"
-			(at 0 1.43 90)
+			(at 0 2.35325 90)
 			(layer "B.SilkS")
 			(uuid "2b2b2ee7-af67-425d-8f84-18beabd986eb")
 			(effects
@@ -54698,7 +54698,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C34"
-			(at 0 1.43 90)
+			(at 0 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "50b80c43-79ff-4a91-9967-f284a23dd89b")
 			(effects
@@ -54876,7 +54876,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED28"
-			(at 0 2.6 180)
+			(at 0 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "a6e11418-4880-497c-a813-3a0738a1bf65")
@@ -55334,7 +55334,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C44"
-			(at 0 1.43 90)
+			(at 0 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "5df2734a-7baa-47e9-ad11-5ec3b83b39e8")
 			(effects
@@ -55512,7 +55512,7 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R3"
-			(at 0 1.43 0)
+			(at -2.85619 1.85325 0)
 			(layer "B.SilkS")
 			(uuid "ef630bef-8f92-456f-adb2-7dc5dd3c0bd6")
 			(effects
@@ -56027,7 +56027,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C21"
-			(at 0 1.43 90)
+			(at 0 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "7d5f3f2e-dc39-4bf3-b5e4-5c119fb0b17a")
 			(effects
@@ -56205,7 +56205,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C17"
-			(at 0 1.43 90)
+			(at 0 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "907381be-d87d-4c91-9698-a987751e2e90")
 			(effects
@@ -56720,7 +56720,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C9"
-			(at 0 1.43 90)
+			(at -0.000001 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "ebeac1a1-2800-442a-91f9-ce1994a98053")
 			(effects
@@ -57235,7 +57235,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED25"
-			(at 0 2.6 180)
+			(at 0 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "ac344307-a91f-4c30-bae4-1c0f8a552df9")
@@ -57693,7 +57693,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C16"
-			(at 0 1.43 90)
+			(at 0 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "14938659-7f34-4203-81da-251b0a5912ee")
 			(effects
@@ -57871,7 +57871,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED11"
-			(at 0 2.6 180)
+			(at 0 -3.53325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "2a22fbe8-3492-4450-bf47-70675ce51f68")
@@ -58329,7 +58329,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C6"
-			(at 0 1.43 90)
+			(at 2.85619 1.85325 90)
 			(layer "B.SilkS")
 			(uuid "c7d8db83-1e84-4dd4-b91c-d758adaef40b")
 			(effects
@@ -58844,7 +58844,7 @@
 		(descr "RGB LED with integrated controller (https://www.lcsc.com/datasheet/C5149201.pdf)")
 		(tags "RGB LED NeoPixel Mini addressable")
 		(property "Reference" "LED10"
-			(at 0 2.6 180)
+			(at 0 -3.03325 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "a5362d0b-dbb5-4318-a32b-a75d4e5b93c2")
