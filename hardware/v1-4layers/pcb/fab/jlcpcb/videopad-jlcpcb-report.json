@@ -130,7 +130,7 @@
       "title": "Design rules"
     },
     {
-      "detail": "F.Cu 83 %, In1.Cu 95 %, In2.Cu 94 %, B.Cu 76 %",
+      "detail": "F.Cu 83 %, In1.Cu 95 %, In2.Cu 94 %, B.Cu 73 %",
       "level": "info",
       "title": "Copper balance"
     },
@@ -164,20 +164,20 @@
   },
   "drc_run": true,
   "files_blake3": {
-    "videopad-B_Cu.gbl": "d874d55fb4d9785e265c7bd96f29e39090d1945eae52800ffc56448b135c0127",
-    "videopad-B_Mask.gbs": "78ebb49399fcda9a0a001588cf64bac8bf0fc588eb041243632c6ae24dbe733d",
-    "videopad-B_Paste.gbp": "8e62c4fc49197b114d67eee637f896aad1e77e8e7a06493f2371963653684a70",
-    "videopad-B_Silkscreen.gbo": "236127afb524cb93cc3ecdeb2486099a19d495c8ddb01624e58dd0d758a0921f",
-    "videopad-Edge_Cuts.gm1": "ed380a74545f2b516373cd5419b7af42169ded5cbaa33266f98f62bc837d19f8",
-    "videopad-F_Cu.gtl": "4deadee7416cb52540bcfc8e2748b2f15ab4078568011d938d59293704e1eb97",
-    "videopad-F_Mask.gts": "6539b4afe9861c81e9d35eb90be09a0145a5a530d4526d609614f5ca8eba9463",
-    "videopad-F_Paste.gtp": "91a84114412be85a8cb8c3e3613f1e82b1e406270577dc30c689231a50f66ed0",
-    "videopad-F_Silkscreen.gto": "bb32e6670751d36725cf73d9db6fa3d693823ebe97e986cfb5985f41be7e5bf4",
-    "videopad-In1_Cu.g1": "4590485891b4a4a859be90aa12926ad0cdea765c73c6f81c22e5a966e74d70d7",
-    "videopad-In2_Cu.g2": "0ee219ccd706ea47c9e8ce69459d6220b5ad2c434428e2d9bbec5b22c4f12e5f",
-    "videopad-NPTH.drl": "db57580311a63a8d8b08bb2a104fa0d443cb0d6e933bf04da14c1f93f8c79b0f",
-    "videopad-PTH.drl": "ebc11c08d9b62d266710bfa1e9ea41b12b39c2478d68275d44945ffc625a99fd",
-    "videopad-job.gbrjob": "dc0d0f82ac7b7af8a04bf0b748fd05144345f431b9e59bdf1c50dc1afab1da3b"
+    "videopad-B_Cu.gbl": "54c38a76c309d70446c1e8087fe8bd8b2dafc0a472779c63776ea699dbfd78b4",
+    "videopad-B_Mask.gbs": "e45272857c4f83b316fe24255ed0d8d753b37f75a437bcb49f8581b5b8cd15bf",
+    "videopad-B_Paste.gbp": "c633afbb9f9eab03012ab24515ab873ca90ff9272a263374b05db3c964956f32",
+    "videopad-B_Silkscreen.gbo": "267c3d1a275a64555a520090bad220fb4dbd974dc17c8f62bf0c14cc81b3ee3d",
+    "videopad-Edge_Cuts.gm1": "55aa007461d2337e387ce30f56a473f05856df5f271f17615fd2379c9949ee4d",
+    "videopad-F_Cu.gtl": "800514b213785b3200db02538997b0f8469d4bd70b131d107e4796e6730c6cc4",
+    "videopad-F_Mask.gts": "cbe7fc922e711b5782985f67faa015eafb0d33e6737a0d17912c64ec4db6a8dd",
+    "videopad-F_Paste.gtp": "0249641480991372d32a3645ef8e0b0f38323861f9a6f8566788f5ad5f696f7b",
+    "videopad-F_Silkscreen.gto": "c8cedf7c0d6c9fa7d864a60a2c003d282af8f2496c4a38742083527d40a3ff2f",
+    "videopad-In1_Cu.g1": "04108745d4b24f962daabee35f0820ef4225efe043cac7a3d3a0107da6fe4ab9",
+    "videopad-In2_Cu.g2": "1cbd4155c9de006040f21c11007a5a7c0f221536dfb154a5509d102e105c92d4",
+    "videopad-NPTH.drl": "fdb257b99a9842a866c25c888a0491e051f3b8134846abf5e23f752e627b5bf3",
+    "videopad-PTH.drl": "b7c27a2f72864c76d74a5e3b5fb1d1b46c403ed8872d5cfc37a1480b0800a100",
+    "videopad-job.gbrjob": "ce016e9c06b86065ee2e0d7de1b86c7d8dcddff44cbf2df6cd5de965d6aae4f7"
   },
   "house": "jlcpcb",
   "kicad_cli_equivalent": [
@@ -189,10 +189,9 @@
       "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts",
       "--precision",
       "6",
-      "--check-zones",
       "--output",
-      "/Users/boyd/wip/videopad/hardware/pcb/fab/jlcpcb/gerbers/",
-      "/Users/boyd/wip/videopad/hardware/pcb/videopad.kicad_pcb"
+      "/Users/boyd/wip/videopad/hardware/v1-4layers/pcb/fab/jlcpcb/gerbers/",
+      "/Users/boyd/wip/videopad/hardware/v1-4layers/pcb/videopad.kicad_pcb"
     ],
     [
       "pcb",
@@ -210,8 +209,8 @@
       "alternate",
       "--excellon-separate-th",
       "--output",
-      "/Users/boyd/wip/videopad/hardware/pcb/fab/jlcpcb/gerbers/",
-      "/Users/boyd/wip/videopad/hardware/pcb/videopad.kicad_pcb"
+      "/Users/boyd/wip/videopad/hardware/v1-4layers/pcb/fab/jlcpcb/gerbers/",
+      "/Users/boyd/wip/videopad/hardware/v1-4layers/pcb/videopad.kicad_pcb"
     ]
   ],
   "order": "videopad-jlcpcb-order.txt",
@@ -226,7 +225,7 @@
     "https://github.com/bennymeg/Fabrication-Toolkit/blob/master/plugins/transformations.csv"
   ],
   "revision_blake3": {
-    "kicad_pcb": "2521614958c5e7ab464f1ef3fc7586e380ffb460f17b856cefffc2b846c5ca55",
+    "kicad_pcb": "ba497cb9068fd0421bda01cd102f161f897e07b6f66ae0cc1b02d20016a10d5e",
     "kicad_pro": "709512741693e8f27b0a3fd78ff46b23d81fd8e7990a7592dee25c766a57e5ca"
   },
   "size_mm": [
@@ -235,7 +234,7 @@
   ],
   "thickness_mm": 1.61668,
   "zip": "videopad-jlcpcb-gerbers.zip",
-  "zip_blake3": "0dc607fe29ce48537fbdabb03a775ebb78634d99d79b89ee3236771294de4e69",
+  "zip_blake3": "2b647e79fead5c7145ca264fb5ac826039c345fd22d61ad108f68cee77c75d4d",
   "zip_contents": [
     "videopad-B_Cu.gbl",
     "videopad-B_Mask.gbs",

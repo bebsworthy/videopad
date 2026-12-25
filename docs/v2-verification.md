@@ -21,6 +21,44 @@ and fixed during this run (ground vias inside solder pads). Three notes are spec
 | 9 | JLCPCB's own checks | **not checked** (needs your login) |
 | 10 | Guard script | `tools/verify.sh` exits 0, 35 checks passed |
 
+## Update 2026-12-25: thermal relief on the ground pads
+
+A later review found that all 112 ground pads joined the pours with solid copper. This run and v1's had both missed it:
+KiCad does not report it. `tools/thermal_relief.py` now sets 0.25 mm gaps and 0.35 mm spokes, adds 8 short spoke tracks and
+removes one ground via left without a pour. Rerun on the new files:
+
+- `tools/verify.sh`: exit 0, 35 checks passed, including the gerbonara pad check and the line-for-line Gerber comparison.
+- KiCad DRC: 0 errors, 0 open, every ground pad has at least two spokes. Pad rim in copper: 12–49 %, median 25 % (before: about 60–100 % on the pads sampled).
+- 696 vias, 320 on ground; 984 holes (696 × 0.30 mm); 219 filled areas; copper F.Cu 28,280 mm², B.Cu 26,140 mm².
+- 5 V drop unchanged (worst 69 mV). Ground rise unchanged on the 1 mm grid (worst 0.5 mV before and after);
+  the finer 0.5 mm run was not completed for this update.
+- Solder mask, paste, silkscreen, outline, BOM and placement files are unchanged, so steps 5, 7 and 8 stand.
+
+**JLCPCB's own DFM check (JLCDFM, 2026-12-25, on the new Gerbers):** 2 layers, 220.5 × 155.3 mm read correctly. No unconnected
+trace, no missing hole, nothing that blocks the order. Its red items, checked against the board file:
+
+| JLCDFM item (red) | What it is |
+|---|---|
+| Annular ring 0.1 mm | The vias. JLC's note says via hits can be ignored; the size is the one on the order form |
+| Trace to board edge 0.15 mm (6) | Copper beside the LED light openings, not the outer edge. JLC measures from the edge of the 0.12 mm outline stroke; to the cut line itself the smallest distance is 0.201 mm (LED25), just above the 0.2 mm limit |
+| Pad spacing 0 to 0.1 mm (13), mask opening near trace (13), via to pad (3) | Vias and tracks beside a pad of the **same net**; no copper of another net is within 0.149 mm of a mask opening. Closest hole at a machine-soldered pad: LED1 pad 3, 0.035 mm, tented |
+| Silkscreen to hole (67) | Silkscreen lines over small vias, cosmetic |
+| Via to plated hole (3) | Only matters for filled vias; these are not |
+
+**JLCPCB part matching and placement preview (2026-12-25, bottom side, 2 assembled):** all 52 bottom-side BOM lines matched the
+intended LCSC parts, none short of stock. Price €81.60 for 5 boards with 2 assembled, before shipping, VAT, LED baking and rail removal.
+
+- **Fault found and fixed: all 44 hot-swap sockets were turned 180°.** The straight side of the body covered part of the 4 mm switch
+  centre hole, so no switch could have been pushed in. The placement file copied the switch's rotation, and finding N3 in
+  `pcb-verification.md` wrongly called 0° and 180° identical (true for pads and holes, not for the body). `fix_fab.py` now writes 0,
+  `verify_checks.py` accepts only 0 for JLCPCB, and the corrected file shows every centre hole free in the preview.
+  **Do not use a `videopad-jlcpcb-cpl.csv` from before this date.**
+- Diodes: cathode bar on pad 1 (left in the bottom view). LEDs: GND mark at pad 1. U2: pin 1 mark at pad 1. F1, resistors and
+  capacitors have no polarity.
+- Not checked: U3, C45 and C46 on the top side, which are hand-soldered with bottom-only assembly.
+
+The numbers in the steps below are from the 2026-12-19 run.
+
 ## Fault found and fixed: ground vias in solder pads
 
 My stitching script (`stitch_gnd.py`) had placed 13 ground vias with their hole inside or touching a solder pad: 11 LED

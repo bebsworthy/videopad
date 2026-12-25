@@ -1,28 +1,28 @@
 == 1. Does real KiCad read the project the same way?
 PASS  KiCad and Kelvin read the same parts : 200 parts
 PASS  KiCad and Kelvin read the same nets, pin by pin : 127 nets, 518 pins
-PASS  saved copper fill equals KiCad's refill : 105 filled areas; largest point shift 0.0000 mm; mm2 per layer: B.Cu 21729, F.Cu 25338, In1.Cu 30224, In2.Cu 30171
+PASS  saved copper fill equals KiCad's refill : 123 filled areas; largest point shift 0.0000 mm; mm2 per layer: B.Cu 20865, F.Cu 25300, In1.Cu 30194, In2.Cu 30171
 PASS  KiCad loads schematic and board without warnings
 == 2. ERC and DRC in KiCad (strict settings, JLCPCB rule file)
 Found 1 violations
-Found 496 violations
+Found 501 violations
 Found 0 unconnected items
 Found 1 schematic parity issues
-PASS  ERC and DRC: no errors, nothing unconnected : 498 items read
+PASS  ERC and DRC: no errors, nothing unconnected : 503 items read
 PASS  every warning is on the explained list
 PASS  margin warnings all stay at or above JLCPCB's hard limits
       warning x199 copper_edge_clearance      under the 0.3 mm comfort margin; JLCPCB limit 0.2 mm (copper to routed edge / LED window); smallest 0.2000 mm
       warning x1   footprint_filter           library polyfuse symbol expects a '*PTC*' footprint name; 1206 is what the part is
       warning x1   footprint_filters_mismatch same as above, seen from the board side
       warning x199 hole_clearance             under the 0.3 mm comfort margin; JLCPCB limit 0.2 mm (hole to track); smallest 0.2500 mm
-      warning x97  hole_to_hole               under the 0.5 mm comfort margin; JLCPCB limit 0.2 mm (via to via). MX socket/peg holes are 0.465 mm apart by design; smallest 0.2507 mm
+      warning x102 hole_to_hole               under the 0.5 mm comfort margin; JLCPCB limit 0.2 mm (via to via). MX socket/peg holes are 0.465 mm apart by design; smallest 0.3006 mm
       warning x1   lib_footprint_mismatch     U1 differs from the library copy only in non-copper items; pads are identical
 == 3 and 7. Manufacturing and assembly files
 PASS  JLCPCB Gerber and drill files equal KiCad's own export of this board : 13 files compared line by line
 PASS  PCBWay files carry the same geometry and drill hits as the JLCPCB files : 11 layers, 817 holes
 PASS  jlcpcb zip holds exactly the files in its gerbers folder : 14 files
 PASS  pcbway zip holds exactly the files in its gerbers folder : 13 files
-PASS  every drill hit is a hole on the board and every board hole is drilled : 817 holes: 516x0.25, 13x0.30, 49x1.00, 88x1.75, 2x1.85, 2x2.20, 88x3.00, 2x3.05, 11x3.20, 46x4.00
+PASS  every drill hit is a hole on the board and every board hole is drilled : 817 holes: 529x0.30, 49x1.00, 88x1.75, 2x1.85, 2x2.20, 88x3.00, 2x3.05, 11x3.20, 46x4.00
 PASS  jlcpcb placement file: every fitted part once, right side, position and rotation : 186 rows, largest position offset 0.0000 mm
 PASS  pcbway placement file: every fitted part once, right side, position and rotation : 186 rows, largest position offset 0.0000 mm
 PASS  jlcpcb BOM: every fitted part exactly once, U1/J2/J3 absent, LCSC number matches value and footprint : 186 parts

@@ -1,7 +1,8 @@
 # VideoPad — Bill of Materials
 
-Board rev A: 220.5 × 155.3 mm, 4 layers (GND and +5 V inner planes), 1.6 mm, ENIG recommended. Fab files: `hardware/v1-4layers/pcb/fab/jlcpcb/` and `hardware/v1-4layers/pcb/fab/pcbway/`. Source: `hardware/v1-4layers/pcb/`.
-Case: `hardware/v1-4layers/case/` (STEP / 3MF / SolidCraft `.scd`, generated from `case.ts`).
+Board to order: **v2, 2 layers**, 220.5 × 155.3 mm, 1.6 mm. Fab files: `hardware/v2-2layers/pcb/fab/jlcpcb/`. Source: `hardware/v2-2layers/pcb/`.
+The 4-layer v1 (`hardware/v1-4layers/pcb/`) takes the same parts; its ground pads have had thermal relief since 2026-12-25 (see `pcb-verification.md`).
+Case, for both boards: `hardware/v1-4layers/case/` (STEP / 3MF / SolidCraft `.scd`, generated from `case.ts`).
 
 LCSC stock below was checked on 2026-12-18. Re-check it on the day you order.
 
@@ -62,13 +63,13 @@ About $43 before shipping and VAT, estimated from the unit prices in the JLCPCB 
 | Keycap 1.25u | 1 | FN | |
 | Keycaps 1.5u | 4 | IN, OUT, SOURCE, TIMELINE | |
 | Keycap 2.75u | 1 | STOP/PLAY | |
-| Stabilizer 2.75u | 1 | plate-mount MX stab, 2.75u (≈ the 2u wire set on the 23.876 mm spacing) | Durock/Everglide plate-mount |
+| Stabilizer 2.75u | 1 | **PCB-mount** MX stab (screw-in or clip-in), 2u wire (23.876 mm spacing; 2.75u keys use the 2u size) | Durock/Everglide/Cherry PCB-mount. **Not plate-mount:** the plate cut-outs are 7.2 × 16.5 mm, too large for it to clip into. If screw-in, use the insulating washers: a track runs 2.3 mm from one hole centre |
 | Bearings | 2 | MR126ZZ, 6 × 12 × 4 mm | Amazon.fr packs of 10 |
-| Shaft | 1 | Ø6 × 18 mm stainless dowel pin (ISO 2338 / DIN 7 m6) | Amazon.fr, Würth, Bossard |
-| Magnet | 1 | Ø6 × 2.5 mm **diametrically magnetised** NdFeB | Supermagnete.fr (S-06-02.5-DN or similar), or the AS5600 kit magnet |
-| Heat-set inserts | 11 | M3 × 4–5.7 mm, OD ≈ 4 mm | |
-| Screws | 11 | M3 × 10 mm, socket or button head | |
-| Knob weight | ~6 | steel washers, OD ≤ 52 mm, ID ≥ 15 mm (e.g. M16 fender washers) | glue them into the knob cavity |
+| Shaft | 1 | Ø6 × 18 mm dowel pin, **austenitic stainless A2 or A4** (ISO 2338). Not hardened steel: it is magnetic and disturbs the AS5600. Tolerance h8 slides into the bearings; m6 must be pressed in | Amazon.fr, Würth, Bossard |
+| Magnet | 1 | Ø6 × 2 mm **diametrically magnetised** NdFeB (design size Ø6 × 2.5; Ø6 × 3 leaves no clearance to U3) | **Ordered 2026-12-19:** AliExpress pack of 10, "6X2MM", sold as radial magnets for AS5600 encoders. Glue it flush with the pocket opening (the pocket is 2.75 mm deep), centred |
+| Heat-set inserts | 11 | M3, **OD 4.4–4.6 mm, 4–5 mm long** | for the Ø4.0 × 6 mm holes. OD 4.0 has no grip; 5.7 mm long leaves almost no room for displaced plastic |
+| Screws | 11 | M3 × 10 mm socket head cap (DIN 912) or button head; head under 6.5 mm wide, **not countersunk** | the tray has flat Ø6.5 mm counterbores |
+| Knob weight | 5 | M16 large washers, DIN 9021 / ISO 7093 (17 × 50 × 3 mm), A2 stainless preferred | Stack is 15 mm in a 17.2 mm cavity; a 6th does not fit. ID under 17 mm hits the bearing boss. The knob hub centres the first washer; line the others up with it, glue, and check that the knob turns without rubbing |
 | Rubber feet | 4 | Ø10 mm self-adhesive | |
 | USB cable | 1 | micro-USB to USB-C/A, **slim overmold ≤ 11 × 8 mm** | the Pico 2 uses micro-USB |
 
@@ -77,8 +78,8 @@ About $43 before shipping and VAT, estimated from the unit prices in the JLCPCB 
 | Part | Size | Notes |
 |---|---|---|
 | TopShell | 227.5 × 162.3 × 21.6 mm | integrated 1.5 mm switch plate, bearing boss, jog dish |
-| Tray | 227.5 × 162.3 × 22.7 mm (10 mm front, 24 mm back, 5° tilt) | 11 standoffs, USB and BOOTSEL openings |
-| Knob | Ø58 × 21.2 mm | weight cavity, finger dimple |
+| Tray | 227.5 × 162.3 × 22.7 mm (10 mm front, 24 mm back, 5° tilt) | 11 standoffs (Ø10), USB and BOOTSEL openings |
+| Knob | Ø58 × 21.2 mm | weight cavity Ø50.6 × 17.2 mm for 5 washers, finger dimple |
 | MagnetCap | Ø9.6 × 7.1 mm | holds the magnet 0.75 mm above the AS5600 |
 
 Material: **MJF PA12, dyed black** (Sculpteo in Villejuif, or JLC3DP). For a softer look, add vapour smoothing (Sculpteo "Glossy" or JLC "Vapor Smoothing"). Bearing and shaft bores are sized for MJF press fits: Ø12.0 bore for the bearings, Ø5.95 for the shaft. Check the fit on the first print.

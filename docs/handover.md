@@ -1,9 +1,9 @@
 # Handover — VideoPad
 
-Written 2026-12-18. Read this first, then `docs/spec.md`, which is the source of truth.
+Written 2026-12-18, updated 2026-12-25. Read this first, then `docs/spec.md`, which is the source of truth.
 
 ## What this is
-A DIY control surface with the same layout as the DaVinci Resolve Speed Editor: 43 keys, a jog wheel and 21 LEDs. It has two USB modes, chosen at plug-in:
+A DIY control surface with the same layout as the DaVinci Resolve Speed Editor: 44 keys (43 plus FN), a jog wheel and an RGB LED under every key. It has two USB modes, chosen at plug-in:
 - **Resolve mode:** pretends to be a Speed Editor (VID 0x1EDB, PID 0xDA0E) and completes the authentication handshake, so Resolve controls it natively.
 - **Keyboard mode:** a standard keyboard, media keys and mouse, with remappable profiles for any app.
 
@@ -13,19 +13,22 @@ A DIY control surface with the same layout as the DaVinci Resolve Speed Editor: 
 - **Licence:** AGPL-3.0, because the device-side authentication (`kbd_solve`) is ported from KipJM/blackmacro-lib.
 - **Identification:** the device must stay recognisable as DIY. The serial starts with `DIY-`, there's no firmware-update support, and the product string doesn't claim to be a real Speed Editor.
 
+- **Hardware:** custom PCB with hot-swap MX sockets, 44 SK6812MINI-E LEDs in one chain and an AS5600 magnetic jog sensor. No encoder, no 74HC595, no breadboard stage.
+
 ## Current state
-- Git repo on `main`. One commit, `54cf0c5`: `docs/spec.md` and `.gitignore`. No remote.
-- **Untracked:** `.mcp.json`. The user added a `kelvin` MCP server at project scope, using an absolute path under their home folder. Don't commit it without asking.
-- No firmware code yet. The local toolchain (`arm-none-eabi-gcc`, pico-sdk, picotool) has **not been checked**.
-- No hardware built yet.
+- **PCB:** designed and checked offline, in two variants. The one to order is v2, 2 layers (`hardware/v2-2layers/pcb`). JLCPCB's own DFM and placement preview are not checked. Whether an order was placed is not recorded here.
+- **Case:** 4 printed parts in `hardware/v1-4layers/case`, shared by both boards. Not printed yet as far as the docs record.
+- **Parts:** list in `bom.md`, order steps in `ordering.md`. The magnet was ordered on 2026-12-19.
+- **Firmware:** none yet. The local toolchain (`arm-none-eabi-gcc`, pico-sdk, picotool) has **not been checked**. This is the largest open risk: that Resolve accepts the device is untested.
+- **Repo:** `main`, no remote. `.mcp.json` is tracked and holds an absolute path under the user's home folder.
 
 ## Next step: M0 (spec §10)
-The user said "not now" to starting M0 in the last session. Ask before starting it.
+Ask before starting it.
 1. Check for or install the toolchain: arm-none-eabi-gcc, CMake, pico-sdk 2.x (`PICO_BOARD=pico2`), picotool.
-2. Create the `firmware/` skeleton following spec §4: `main.c`, `board.h`, the module stubs, `encoder.pio`.
+2. Create the `firmware/` skeleton following spec §4: `main.c`, `board.h`, the module stubs, `ws2812.pio`.
 3. Done when it builds a UF2 and prints a boot log on UART0 (GP0/GP1, 115200 baud).
 
-Then M1: a breadboard with about 6 keys, the encoder and one 74HC595, working in keyboard mode on macOS.
+The Resolve handshake (spec §6.3) needs only a bare Pico 2 on USB, so it can be tried before the PCB arrives. M1 is the bring-up on the PCB.
 
 ## Protocol facts already checked (details in spec §6)
 - **Keys:** input report 4 lists up to 6 held keys as 16-bit codes. Report 3 carries jog values: mode byte, signed 32-bit value, one unknown byte.
@@ -52,8 +55,6 @@ Then M1: a breadboard with about 6 keys, the encoder and one 74HC595, working in
 - Does Resolve check the device's name or serial strings?
 - What scale does Resolve expect for relative jog (mode 2) values?
 - What do feature reports 1 and 5 mean, and what is the trailing byte of report 3?
-- Optical encoder or AS5600 magnetic sensor? Decide on the M1 breadboard.
-- Is the encoder's output open-collector? Measure before wiring it to 3.3 V pins.
 
 ## User preferences seen
 - Wants concise answers.

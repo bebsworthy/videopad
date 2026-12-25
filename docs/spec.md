@@ -92,7 +92,7 @@ PCB rev A uses DiSE-measured sizes: IN, OUT, SOURCE and TIMELINE are 1.5u, STOP/
 ### 2.2 Jog wheel
 - Detent-free, weighted knob, about 55–60 mm across, set into a recess at the right-hand side.
 - **Sensor (decided, PCB rev A): AS5600 magnetic absolute sensor** (U3, SOIC-8, I²C, 12-bit, 3.3 V), soldered on the top of the PCB at the wheel centre. A Ø6 × 2.5 mm diametric magnet in a printed cap sits 0.75 mm above the chip.
-- Mechanics: a Ø6 × 18 mm steel pin turns in two MR126ZZ bearings pressed into a boss of the top shell. The magnet cap sits on the lower end of the pin and the knob on the upper end. There are no detents and nothing to wear out. The optical encoder from v0.1 is dropped.
+- Mechanics: a Ø6 × 18 mm non-magnetic (A2/A4 stainless) pin turns in two MR126ZZ bearings pressed into a boss of the top shell. The magnet cap sits on the lower end of the pin and the knob on the upper end. There are no detents and nothing to wear out. The optical encoder from v0.1 is dropped.
 
 ---
 
@@ -195,7 +195,7 @@ firmware/
 |---|---|
 | `tud_task()` | Every loop iteration |
 | Matrix scan | 1 kHz |
-| Encoder | Counted continuously in PIO; read every 1 ms |
+| AS5600 angle | Read over I²C every 1 ms (400 kHz) |
 | Input report flush | On change, at most one per USB poll interval (1 ms full-speed interrupt endpoint) |
 | LED refresh | On change |
 
@@ -279,7 +279,7 @@ Resolve picks the jog mode through output report 3, and sets the SHTL/JOG/SCRL L
 | Mode | Behaviour | Value |
 |---|---|---|
 | 0, 2 — relative | Movement since the last report | Signed delta, scaled (see below). Resolve seems to use mode 2 |
-| 1 — absolute continuous | Position relative to where the wheel was when the mode was set | ±4096 ≈ ±½ turn, so 8192 units per half turn |
+| 1 — absolute continuous | Position relative to where the wheel was when the mode was set | ±4096 ≈ ±¼ turn, so 8192 units per half turn |
 | 3 — absolute with dead zone | As mode 1, with a small band around zero that reads as 0 (shuttle) | Same range; dead zone about ±2% (to be tuned) |
 
 - **Absolute scaling:** a full turn is 16384 units. The AS5600 gives 4096 steps per turn, so that is 4 units per step. Unwrap the 12-bit angle across the 0/4095 boundary.
@@ -311,7 +311,7 @@ It's an open question whether Resolve checks any of these strings (§9). If it t
   4. Vendor HID (64-byte raw): configuration protocol (§7.5).
 
 ### 7.2 Actions
-Each of the 43 keys holds one action for each layer:
+Each of the 44 keys holds one action for each layer:
 
 | Action | Example |
 |---|---|
@@ -336,7 +336,7 @@ The SHTL / JOG / SCRL keys choose the wheel's behaviour (default action for thos
 
 | Mode | Behaviour (per-profile settings) |
 |---|---|
-| **JOG** | Every N counts (default 8, about 18° at 400 counts per turn) sends the CW or CCW action. Defaults: Right / Left arrow (frame step) |
+| **JOG** | Every N counts (default 205, about 18° at the AS5600's 4096 counts per turn) sends the CW or CCW action. Defaults: Right / Left arrow (frame step) |
 | **SHTL** | The angle from where shuttle mode was entered sets a speed. Up to 5 speed steps each way, with a dead zone around the centre. The configured action repeats at a rate that rises with the speed. Defaults: `L`/`J` stepping, `K` in the centre, which suits NLEs' JKL shuttle |
 | **SCRL** | High-resolution mouse wheel (vertical by default, horizontal if set). Counts per wheel step are adjustable |
 
@@ -387,11 +387,11 @@ Configurable for each profile:
 |---|---|---|
 | M0 | Toolchain and repo | `firmware/` builds a UF2 for `pico2`; UART log prints at boot |
 | M1 | Bring-up on PCB rev A (replaces the breadboard): all keys, AS5600, LED chain | Keyboard mode sends keys and jog-to-arrows on macOS |
-| M2 | Resolve mode on the breadboard | Resolve on macOS authenticates the device, keys work, jog works in all 3 behaviours, and the LEDs follow Resolve. The 10-minute re-auth succeeds repeatedly over an hour-long session |
+| M2 | Resolve mode on PCB rev A | Resolve on macOS authenticates the device, keys work, jog works in all 3 behaviours, and the LEDs follow Resolve. The 10-minute re-auth succeeds repeatedly over an hour-long session |
 | M3 | PCB rev A in the printed case | Every key and LED checked in both modes |
 | M4 | Keyboard-mode profiles and tap/hold | 4 default profiles, profile switching through SYNC BIN + CAM n |
 | M5 | WebHID configurator | Remap a key and see it work without reflashing |
-| M6 | PCB (Kelvin/KiCad) | Rev A Gerbers, BOM and CPL in `hardware/v1-4layers/pcb/fab/` |
+| M6 | PCB (Kelvin/KiCad) | Rev A Gerbers, BOM and CPL in `hardware/v2-2layers/pcb/fab/` (2 layers, the one to order) and `hardware/v1-4layers/pcb/fab/` |
 
 ---
 

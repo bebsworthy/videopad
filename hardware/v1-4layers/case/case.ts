@@ -43,7 +43,7 @@ solid.extrude({sketch:"TraySide",distance:227.5,direction:"symmetric",start_offs
 [[-18.025,-123.275],[209.475,-123.275],[-18.025,39.025],[209.475,39.025]].forEach((c,i)=>solid.fillet({edges:[[c[0],c[1],-5.0]],radius:"corner_r",name:"TrayCorner"+i}));
 solid.shell({faces:[[95.725,-42.125,-4.0]],thickness:"wall",name:"TrayShell"});
 HO.forEach((h,i)=>{const zf=zb(h[1]);
-  cy("Standoff"+(i+1),8,-1.6-(zf+0.5),[h[0],h[1],zf+0.5],"join","Tray");
+  cy("Standoff"+(i+1),10,-1.6-(zf+0.5),[h[0],h[1],zf+0.5],"join","Tray");
   cy("ScrewHole"+(i+1),3.4,40,[h[0],h[1],zf-5],"cut","Tray");
   cy("ScrewCb"+(i+1),6.5,(P.screw_cb_top-(zf-5)),[h[0],h[1],zf-5],"cut","Tray");});
 bx("UsbOpeningTray",8,13.5,9.5,[-16.025,21.525,-3.9],"cut","Tray");
@@ -53,10 +53,10 @@ solid.cylinder({diameter:9.6,height:6.6,base:[W[0],W[1],2.5],operation:"new",bod
 cy("CapCollar",7.0,0.5,[W[0],W[1],9.1],"join","MagnetCap");
 cy("MagnetPocket",6.1,2.75,[W[0],W[1],2.49],"cut","MagnetCap");
 cy("CapShaftBore",5.95,3.7,[W[0],W[1],6.0],"cut","MagnetCap");
-// ---------- KNOB (Ø58, weight cavity for steel washers) ----------
+// ---------- KNOB (Ø58, weight cavity for 5 DIN 9021 M16 washers, 17 x 50 x 3; the hub centres the first one) ----------
 solid.cylinder({diameter:58,height:21.2,base:[W[0],W[1],4.8],operation:"new",body_name:"Knob",name:"KnobBody"});
-cy("KnobCavity",53,17.2,[W[0],W[1],4.79],"cut","Knob");
-cy("KnobHub",14,4.0,[W[0],W[1],18.1],"join","Knob");
+cy("KnobCavity",50.6,17.2,[W[0],W[1],4.79],"cut","Knob");
+cy("KnobHub",16.6,4.0,[W[0],W[1],18.1],"join","Knob");
 cy("KnobCollar",7.0,0.5,[W[0],W[1],17.6],"join","Knob");
 cy("KnobShaftBore",5.95,6.4,[W[0],W[1],17.59],"cut","Knob");
 solid.fillet({edges:[[W[0]+29,W[1],26]],radius:3,name:"KnobTopEdge"});

@@ -5,6 +5,9 @@ usage: fix_fab.py fab/jlcpcb [fab/pcbway ...]
    exporter lists every SW row as Top at the switch centre. The socket is soldered on the BOTTOM and its body centre
    is the midpoint of the two contact holes. Footprint holes are at (2.54,-5.08) and (-3.81,-2.54); the keys are
    placed at 180 deg, so on the board the socket centre is switch centre + (0.635, +3.81) mm (y down).
+   JLCPCB file only: the rotation becomes 180 - switch rotation (0 here). Pads and holes look the same after half a
+   turn, the plastic body does not: its notched side must face the switch centre hole. At 180 the straight side
+   covers part of that hole and the switch cannot be pushed in (seen in JLCPCB's placement preview, 2026-12-25).
 2. Hand-soldered parts (Pico 2, optional headers) are removed from the BOM and the placement file.
 3. Order notes: the inner copper is 15.2 um finished, which is JLCPCB's standard "0.5 oz" inner layer (stackup
    JLC04161H-7628). The exporter converts the thickness and prints "0.4 oz", an option no order form offers.
@@ -19,6 +22,8 @@ def fix_cpl(path):
     rows = list(csv.reader(io.open(path, encoding="utf-8-sig")))
     head = [h.strip().lower() for h in rows[0]]
     col = lambda *names: next(i for i, h in enumerate(head) if h in names)
+    rot = col("rotation", "rot")
+    jlc = "jlcpcb" in os.path.basename(path)
     ref, x, y, layer = col("designator", "ref"), col("mid x", "posx", "x"), col("mid y", "posy", "y"), col("layer", "side")
     out, moved = [rows[0]], 0
     for r in rows[1:]:
@@ -30,6 +35,8 @@ def fix_cpl(path):
             r[x] = f"{float(r[x]) + DX:.4f}".rstrip("0").rstrip(".")
             r[y] = f"{yv + sign * DY:.4f}".rstrip("0").rstrip(".")
             r[layer] = "Bottom" if r[layer][:1].isupper() else "bottom"
+            if jlc:
+                r[rot] = f"{(180 - float(r[rot])) % 360:g}"
             moved += 1
         out.append(r)
     csv.writer(io.open(path, "w", encoding="utf-8", newline="")).writerows(out)

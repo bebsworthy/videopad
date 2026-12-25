@@ -82,3 +82,14 @@ expect to ream them or print a test piece first.
 
 Remaining import warnings: the downloaded DSA 1u, 1.5u and 2.75u keycap models have small surface gaps ("needs repair").
 The fit checks still run on them.
+
+## Case changes after this check (2026-12-25)
+
+`videopad_assembly.sc` still holds the earlier case. `../case.ts` and the exported files changed since:
+
+| Change | Why | Rechecked on the new files |
+|---|---|---|
+| Tray standoffs Ø8 to Ø10 | wall round the Ø6.5 screw counterbore was 0.75 mm, now 1.75 mm | no overlap with the 188 part boxes; nearest part is 2.7 mm away |
+| Knob cavity Ø53 to Ø50.6, hub Ø14 to Ø16.6 | keeps the 17 × 50 mm washers centred, clear of the Ø16 bearing boss | 5 washers fit (even at 3.3 mm thick) without touching knob or shell |
+
+All four parts are still watertight and do not overlap each other.

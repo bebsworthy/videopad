@@ -80,7 +80,7 @@
       "title": "Fabrication ZIP"
     },
     {
-      "detail": "985 holes in the files, 985 on the board",
+      "detail": "984 holes in the files, 984 on the board",
       "level": "pass",
       "title": "Drill holes"
     },
@@ -149,17 +149,17 @@
   },
   "drc_run": true,
   "files_blake3": {
-    "videopad-B_Cu.gbr": "05872eca83c281fa614e1da066c4f102ff24be9fdee408d8afba204f57ccf14c",
-    "videopad-B_Mask.gbr": "6b8081e19fcd3447da962cbca3379160b956dc55eacd54e7bde3baf9a8b43a6c",
-    "videopad-B_Paste.gbr": "8e4e8cd421adcc590131e96a79ca053d3eaf57fd67f0cbded7ea983b83f5c622",
-    "videopad-B_Silkscreen.gbr": "89de5b0111361ec43227d81494c4bc83af939889e730fb459dff874a79b9d844",
-    "videopad-Edge_Cuts.gbr": "5e4f15861d2869204075df2adac27069fd554ae1757d68f9cf54cb6901d965cf",
-    "videopad-F_Cu.gbr": "bd9f5b080f358954dde128f4a306b41e41cc07d77b0871aa0feaff7622cc427d",
-    "videopad-F_Mask.gbr": "b38d4333f64ddde0dcf8b3fe28332556b1fd30d5479a1038533e79c5adbf83a4",
-    "videopad-F_Paste.gbr": "fed728e699a59386cc7373d62f2cd8d114f883080b1d12e3cd1106dc94a4c8ed",
-    "videopad-F_Silkscreen.gbr": "d683868a62d3e8b3bd91f440e364717881c816f831d540292bbd1f1df642eddd",
-    "videopad-job.gbrjob": "75589759a5de584b595b22a3e9e25b12909f368d5e8c3af207c9383247592dfc",
-    "videopad.drl": "c161fdba1229a2fd8abd43b90abf06b1af72b085263e7c68ef13c5c505a6644d"
+    "videopad-B_Cu.gbr": "c25fb29925649cf2dfa014ae7bf30bb712073a43855ce0f2af42df029e173173",
+    "videopad-B_Mask.gbr": "7428358522fd407917a2e58ee8949d455dd1f4e6aea698195a9ef9f688b4fc4d",
+    "videopad-B_Paste.gbr": "875cccc35724ff900c6530b2fab2afd661d2b2a30b77e2bf54fd7a4216334b83",
+    "videopad-B_Silkscreen.gbr": "fab90a075a5e29610a433cd38e9ea8ad0e0a8684193ed3b98ff458f1a0a9cb4d",
+    "videopad-Edge_Cuts.gbr": "47c0ae9455fb3caa76aba1ddb1a77a4c0efa4ebe4b49d0ed810202f7989c83b6",
+    "videopad-F_Cu.gbr": "017d532a2772ba081c8ab1cc54b97fccdb85499cff987afcc2de92f747c38e0c",
+    "videopad-F_Mask.gbr": "b074c76bb241568e570d235a23020dec6cc958c0668bff229dd18eba44ad4092",
+    "videopad-F_Paste.gbr": "5de8fa154a8924928db945432ee7cac5cce71e05160e1cd846573d97bbef68c5",
+    "videopad-F_Silkscreen.gbr": "550d5dcefe4747346c88da6297874bae84684c4ebe883638077dcf2da66ff8da",
+    "videopad-job.gbrjob": "48a7204a1aab5f302485d0bb789f74a96d56b6e065982bc0edf4986386ed751d",
+    "videopad.drl": "d1297a1a2ad8050c15dd98571ac0c92eb773b249b1034e0b2288a4bf366e1e23"
   },
   "house": "pcbway",
   "kicad_cli_equivalent": [
@@ -171,7 +171,6 @@
       "F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts",
       "--precision",
       "6",
-      "--check-zones",
       "--no-x2",
       "--no-protel-ext",
       "--output",
@@ -209,7 +208,7 @@
     "https://www.pcbway.com/multi-layer-laminated-structure.html"
   ],
   "revision_blake3": {
-    "kicad_pcb": "e7990b5b1a4370587fb67362280d7b68b5e1ea4800808d7a842ff8874ca5e7ff",
+    "kicad_pcb": "afc58f86fd762ad44a63ed9320ecb0927eefefc48b299626ac45144eee96cc82",
     "kicad_pro": "709512741693e8f27b0a3fd78ff46b23d81fd8e7990a7592dee25c766a57e5ca"
   },
   "size_mm": [
@@ -218,7 +217,7 @@
   ],
   "thickness_mm": 1.60048,
   "zip": "videopad-pcbway-gerbers.zip",
-  "zip_blake3": "80837cde09c5d585ab73e93ac68121586b4e4bc6f846a00042cb19f151e242c9",
+  "zip_blake3": "a0269444fe7667240af3007baace217647227b0b4a9234a93966e96bbc002683",
   "zip_contents": [
     "videopad-B_Cu.gbr",
     "videopad-B_Mask.gbr",

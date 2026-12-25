@@ -21,6 +21,69 @@ Plan: `pcb-verification-plan.md`. Earlier review: `pcb-review.md`. Everything be
 
 One thing to know about the evidence: **Kelvin is a fork of KiCad** (its Gerbers are signed `KiCad Pcbnew 10.0.8-kelvin`). So "KiCad agrees with Kelvin" in steps 1 to 3 proves the files are not corrupt and that Kelvin did not drift from KiCad, but it is not a fully independent opinion. The independent evidence in this report is: my own parser and scripts (step 4, drill and placement checks), gerbonara reading the Gerbers, the manufacturers' datasheets, and JLCPCB's own library footprints.
 
+## Update 2026-12-25: thermal relief, socket rotation and a second review
+
+**Fault.** All ground pads (105 solder joints, 112 pads as v2 counts them because each Pico pin has two; 123 joints when plated
+pins are counted on each layer) joined the copper solidly on F.Cu, B.Cu
+and the In1 ground plane. KiCad does not report this, and the 2026-12-19 run missed it. It makes the Pico 2, J2, J3, U3, C45 and
+C46 hard to hand-solder and can lift 0603 capacitors at reflow.
+
+**Fix.** `tools/thermal_relief.py` sets 0.25 mm gaps and 0.35 mm spokes on all four planes and pours and adds 15 short 0.35 mm
+ground tracks where a pad had fewer than two spokes. No part, via, hole or other track moved.
+
+| | Before | After |
+|---|---|---|
+| Pad rim in copper, all ground joints | 11–100 %, median 70 % | 5–51 %, median 25 % |
+| Ground pins of U1, J2, J3 on the In1 plane | 100 % | 11–23 %, two to four spokes each |
+| Filled areas | 105 | 123 |
+| Copper B.Cu / F.Cu / In1 / In2, mm² | 21,729 / 25,338 / 30,224 / 30,171 | 20,865 / 25,300 / 30,194 / 30,171 |
+| Ground rise in In1, LED vias to the Pico, 0.4 A (0.25 mm grid) | 0.62 mV worst | 0.68 mV worst |
+
+Pads that do not have two spokes, and why that is fine:
+
+- **+5V pads (92, all surface-mount on the bottom):** none touches the +5V plane. They reach it through 0.5 mm tracks and vias. No
+  plated pin is on +5V (Pico pin 40 is `VBUS`, before the fuse), so In2 has no pad to relieve.
+- **LED21, C21, U2 pin 3 (bottom) and U1 pin 23 (bottom):** they no longer touch the pour. One 0.4 mm track links each to ground.
+- **U1 pin 38 (top):** one spoke into a narrow strip of pour. Its ground path is four spokes on In1 and the bottom pour.
+- **U1 pins 18 (bottom), 23 and 28 (top), J3 pin 2 (top):** no copper joins them on that side. They are grounded on In1 by two to
+  four spokes.
+
+**Rerun on the corrected files**
+
+- KiCad DRC: 0 errors, 0 unconnected, parity clean, 1 known warning (U1 library copy).
+- `tools/verify.sh`: exit 0, 35 checks passed, including the gerbonara pad check. Strict run: 0 errors, 501 DRC warnings, all on the
+  explained list (199 edge, 199 hole, 102 hole to hole, 1 U1). Smallest hole to hole 0.30 mm.
+- 817 holes, 529 vias, unchanged. Only the B.Cu, F.Cu and In1 Gerbers changed; mask, paste, silkscreen, outline, drill, In2 and
+  BOM files are the same apart from dates. The placement file changed only in the socket rotation (next section).
+- `fab/jlcpcb` passes its preflight. `fab/pcbway` still fails on the 0.1 mm via ring (minimum 0.1016 mm): do not order there with it.
+
+**Second fault: hot-swap socket rotation in the JLCPCB placement file.** Found the same day in JLCPCB's placement preview of the
+2-layer board; this review had missed it too. All 44 sockets were listed at 180 and are now at 0 (see N3).
+
+- Checked against JLCPCB's own footprint for C41430893: at 0 the notch goes round the switch centre hole, at 180 the straight side
+  covers part of it.
+- `tools/fix_fab.py` now sets the rotation and `tools/verify_checks.py` accepts only 0 for JLCPCB. `verify.sh` fails on the old file
+  and passes on the new one (35 checks). A fresh Kelvin export followed by `fix_fab.py` gives the same file as the repo.
+- The corrected file has not been seen in JLCPCB's preview for this board. The PCBWay file still says 180: PCBWay has no published
+  zero position for this part, and those files are not for ordering.
+
+**Second review of the rest of the board: no other fault that needs a change.** Notes:
+
+- No via hole is inside a solder pad. The nearest hole edge is 0.097 mm from a pad and the vias are tented, so tell JLCPCB to keep
+  them tented.
+- The ground via beside C15 (223.875, 149.35) touches the In1 plane over only about 0.18 mm, because the holes cut for its
+  neighbours nearly surround it. C15 also reaches ground by tracks on both outer layers.
+- Signals and +5V links cut slots in both planes: K1, K4, ROW5 and +5V in In1; ROW3 and a ground link in In2. Each plane is still
+  one piece.
+- Screw-in stabilizer: tracks and ground pour run under where its screws and washers sit, so use the insulating washers.
+- The silkscreen has only part references: no board name or version, and no pin names at J2 and J3. Adding them is optional.
+- The strict DRC in `verify.sh` refills the copper with a 0.09 mm clearance instead of the board's 0.5 mm, so it judges a slightly
+  different pour. That is why U1 pin 38 needed a spoke on top.
+- Not regenerated: `videopad-ibom.html`, `videopad-1to1.pdf` and the 3D pictures in `review/verification/` (older copper and via
+  holes, same parts and positions). `review/place_*.png` show the layout before the Pico and LEDs were turned; ignore them.
+
+The numbers in the steps below are from the 2026-12-19 run.
+
 ## Change after this verification (2026-12-19): via holes 0.25 → 0.3 mm
 
 JLCPCB's order form charges about $42 extra for 0.25 mm via holes (surcharge, forced 4-wire Kelvin test, forced TG155 material).
@@ -41,7 +104,7 @@ All 516 small vias now have a 0.3 mm hole; the pad stays 0.5 mm, so the copper r
 |---|---|---|---|
 | N1 | low | Vias are 0.5 mm with a 0.25 mm hole, so the copper ring is 0.125 mm. JLCPCB's page gives 0.25 mm / 0.15 mm as the smallest via and no surcharge for a 0.25 mm hole when the via is 0.45 mm or larger, but the same page also quotes "annular ring 0.15 mm minimum", which I read as being for component holes. | None now. If JLCPCB's DFM flags the vias, tell me and I will enlarge them (needs a re-route). |
 | N2 | low | 12 places have a via 0.38 to 0.45 mm from a switch hole (hole edge to hole edge). JLCPCB publishes 0.2 mm for via-to-via and 0.45 mm for component-hole pairs; it does not say which applies to via-to-unplated-hole. The tightest via pair is 0.2507 mm (limit 0.2 mm). | Watch for it in JLCPCB's DFM result. |
-| N3 | low | The hot-swap sockets are listed at rotation 180 on the bottom. From JLCPCB's own footprint for C41430893 the correct value is 0, but the socket is the same when turned half a turn (hole and pad pattern are point-symmetric), so 0 and 180 place it identically. | Confirm in the placement preview (step 9). No file change. |
+| N3 | **fault, fixed 2026-12-25** | The hot-swap sockets were listed at rotation 180 on the bottom in the JLCPCB placement file; the correct value is 0. This note first said that 0 and 180 place the socket identically. That is wrong: holes and pads look the same after half a turn, the plastic body does not. At 180 its straight side covers about 1.1 mm of the 4 mm switch centre hole, so a switch cannot be pushed in. | Fixed in `fix_fab.py` and `fab/jlcpcb`; `verify.sh` now rejects 180. Confirm in the placement preview (step 9). |
 | N4 | low | The fuse holds 0.75 A, more than the 0.5 A a USB port must supply. It protects against a short or a runaway (1.6 A possible), not against drawing 0.5 to 0.75 A. | No board change. The firmware brightness cap (400 mA) is the real limit; keep it mandatory. |
 | N5 | low | JLCPCB lists C55240803 as "Infineon AS5600-ASOT-SOIC8". The AS5600 is an ams OSRAM part, so this is a relabelled or third-party listing. Pinout and package are the standard ones. | Open the datasheet on the JLCPCB part page before paying. Risk is limited to the jog sensor. |
 | N6 | fixed | The order notes file said "Surface finish: None" and "0.4 oz inner". | Fixed 2026-12-19: the board now carries ENIG as its finish, and `fix_fab.py` corrects the inner copper label to 0.5 oz (15.2 µm finished, JLCPCB's standard inner layer). Fab files regenerated; Gerbers differ only in their date. |
@@ -138,7 +201,7 @@ Not needed, as planned: USB impedance (no USB tracks on this board), field solve
 | 1N4148W (C81598) | Same: cathode pad on the left | 0 (bottom) | Correct |
 | SK6812MINI-E (C5149201) | Same pad order and functions | 180 (bottom) | Correct |
 | 74AHCT1G125 (C12494) | Turned 180° | 180 (bottom) | Correct |
-| Socket (C41430893) | Centre between holes | 180 (bottom) | Equivalent to 0 (N3) |
+| Socket (C41430893) | Centre between holes; notched side faces the switch centre hole at 0 | 0 (bottom); was 180 until 2026-12-25 | Corrected (N3) |
 | R, C, fuse | Not polarised | — | Correct |
 | AS5600 (C55240803) | JLCPCB footprint could not be read | 270 (top) | Per the table only; **check in preview** |
 
@@ -179,7 +242,8 @@ Compared with `hardware/v1-4layers/case/case.ts`, using SW1 as the common origin
 3. **DFM analysis**: note anything about annular ring (N1), hole-to-hole spacing (N2), or copper to board edge at the LED windows (0.2 mm). Send me whatever it flags.
 4. **Assembly**: type Standard, both sides (or bottom only if you hand-solder U3, C45, C46). Every BOM line matched to a part, none "unmatched" or out of stock.
 5. **Placement preview, bottom side**:
-   - Sockets SW1–SW44: body over the two large holes of each key, metal tabs on the square pads.
+   - Sockets SW1–SW44: body over the two large holes of each key, metal tabs on the square pads, and the notched side towards the 4 mm
+     centre hole, which must be completely free.
    - Diodes: the cathode bar on the pad furthest from the board's Pico corner side, i.e. on the left-hand pad in the bottom view. Check D1 and one in another cluster; all 44 share one rotation.
    - LEDs: the cut corner at the GND pad, which is the pad nearest the small capacitor's GND end; in the bottom view it is the top-right pad of each LED. Check LED1 and one other.
    - U2: pin 1 dot matches the silkscreen mark.

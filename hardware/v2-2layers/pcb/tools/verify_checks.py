@@ -253,10 +253,14 @@ def fab(board, kdir, fabdir):
             x, y, side, rot = float(r[cols[1]]), -float(r[cols[2]]), r[cols[3]].lower(), float(r[cols[4]]) % 360
             if ref.startswith("SW"):
                 # the footprint is the switch (top); the assembled part is the socket on the bottom,
-                # centred between its two 3.0 mm holes and equal to itself when turned 180 deg
+                # centred between its two 3.0 mm holes. Pads and holes are the same after half a turn, the body is not:
+                # only one way round leaves the switch centre hole free (JLCPCB footprint C41430893, Kailh outline).
+                # PCBWay has no library zero for this part, so there both values pass.
                 holes = [p for p in f["pads"] if p["type"] == "np_thru_hole" and p["drill"] == 3.0]
                 ex, ey, eside = sum(p["x"] for p in holes) / 2, sum(p["y"] for p in holes) / 2, "bottom"
-                ok_rot = {(-f["rot"]) % 360, (180 - f["rot"]) % 360}
+                ok_rot = {(180 - f["rot"]) % 360}
+                if house != "jlcpcb":
+                    ok_rot.add((-f["rot"]) % 360)
             else:
                 ex, ey, eside = f["x"], f["y"], ("bottom" if f["layer"] == "B.Cu" else "top")
                 k = kpos[ref]
