@@ -17,3 +17,9 @@ USB keyboard.
 
 Not affiliated with Blackmagic Design. "DaVinci Resolve" and "Speed Editor" are its trademarks, used here only to describe
 compatibility.
+
+## Licence
+
+Hardware and documentation: [CERN-OHL-S-2.0](LICENSE) (CERN Open Hardware Licence, strongly reciprocal). The switch and keycap
+models in `hardware/v1-4layers/case/assembly/models/` are third-party, under the MIT licences stored beside them. The planned
+firmware will be AGPL-3.0 (see `docs/spec.md` §11).
