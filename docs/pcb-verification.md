@@ -2,7 +2,7 @@
 
 Plan: `pcb-verification-plan.md`. Earlier review: `pcb-review.md`. Everything below was run on a scratch copy; the board, schematic and `fab/` files in the repo were not changed.
 
-**Verdict: go for a minimum order (5 boards, 2 assembled), after the step 9 checks in JLCPCB's own tools.** No fault was found that needs a board change. Eight low-severity notes are listed below; none blocks the order.
+**Verdict: go for a minimum order (5 boards, 2 assembled), after the step 9 checks in JLCPCB's own tools** (done 2026-12-25; only U3's rotation is open). No fault was found that needs a board change. Eight low-severity notes are listed below; none blocks the order.
 
 ## Summary
 
@@ -14,9 +14,9 @@ Plan: `pcb-verification-plan.md`. Earlier review: `pcb-review.md`. Everything be
 | 4 | Circuit logic by script | pass: 18 of 18 checks |
 | 5 | Footprints against datasheets | pass, with 2 notes (pad lengths) |
 | 6 | Electrical numbers | pass, with 3 notes |
-| 7 | Assembly data | pass offline; rotations still need JLCPCB's preview |
+| 7 | Assembly data | pass; rotations confirmed in JLCPCB's preview 2026-12-25, except U3 |
 | 8 | Mechanical against the case | pass: every position matches; 1:1 print made |
-| 9 | JLCPCB's own checks | **not checked** (needs your login): list below |
+| 9 | JLCPCB's own checks | done 2026-12-25, see the update below; U3's rotation is still open |
 | 10 | Report and guard script | done: `hardware/v1-4layers/pcb/tools/verify.sh` exits 0 |
 
 One thing to know about the evidence: **Kelvin is a fork of KiCad** (its Gerbers are signed `KiCad Pcbnew 10.0.8-kelvin`). So "KiCad agrees with Kelvin" in steps 1 to 3 proves the files are not corrupt and that Kelvin did not drift from KiCad, but it is not a fully independent opinion. The independent evidence in this report is: my own parser and scripts (step 4, drill and placement checks), gerbonara reading the Gerbers, the manufacturers' datasheets, and JLCPCB's own library footprints.
@@ -64,13 +64,58 @@ Pads that do not have two spokes, and why that is fine:
   covers part of it.
 - `tools/fix_fab.py` now sets the rotation and `tools/verify_checks.py` accepts only 0 for JLCPCB. `verify.sh` fails on the old file
   and passes on the new one (35 checks). A fresh Kelvin export followed by `fix_fab.py` gives the same file as the repo.
-- The corrected file has not been seen in JLCPCB's preview for this board. The PCBWay file still says 180: PCBWay has no published
+- JLCPCB's preview of this board confirms it (below). The PCBWay file still says 180: PCBWay has no published
   zero position for this part, and those files are not for ordering.
+
+**JLCPCB quote form and DFM check (2026-12-25, on the current Gerbers).** Read correctly: 4 layers, 220.5 × 155.3 mm, LED windows cut,
+inner layers in the right order. Settings: 1.6 mm, 1 oz outer / 0.5 oz inner, JLC04161H-7628, via option "0.3mm/(0.4/0.45mm)", no
+small-via surcharge.
+
+- **Vias: "Tented" is greyed out for this board; the form sets "Plugged" at no charge.** Plugged fills the hole with solder mask, so it
+  protects the vias beside pads at least as well.
+- Bare board, 5 pieces, before parts, shipping and VAT: ENIG €62.36, lead-free HASL €48.64, leaded HASL €43.13. With assembly
+  switched on JLCPCB adds two 5 mm rails (220.5 × 165.3 mm) and the ENIG board part becomes €63.76.
+- The DFM check shows no unconnected trace or via and no missing hole. Its red items, checked against the board file:
+
+| JLCDFM item (red) | What it is |
+|---|---|
+| Annular ring 0.1 mm (200 shown, 50 per layer) | The 516 small vias: 0.5 mm pad, 0.3 mm hole, the size chosen on the order form |
+| Trace to board edge 0.15 mm (7) | Copper beside the LED windows, not the outer edge. JLCPCB measures from the edge of the 0.12 mm outline stroke; to the cut line itself the smallest distance is 0.200 mm |
+| Pad spacing 0 to 0.1 mm (15) | A via beside a pad of the **same net** (13 bottom, 1 top at U3 pin 6) and one pair of +5V vias. Copper of different nets is at least 0.15 mm apart on every layer |
+| Mask opening near trace 0.01 to 0.05 mm (14) | The same vias. No copper of another net is within 0.15 mm of a bottom pad |
+| Silkscreen to hole (51) | Silkscreen lines over small vias, cosmetic |
+| Via to plated hole 0.38 mm (3) | Switch holes, which are not plated. The rule only matters for resin-filled vias |
+
+Orange items are also harmless: "via in pad" (9) is the Pico's own pin holes, "negative mask" (45) is a 0.008 mm rounding on
+the pin pads, and the 0.12 mm silkscreen lines are thinner than JLCPCB's preferred 0.15 mm.
+
+**JLCPCB part matching, placement preview and price (2026-12-25, Standard, both sides, 5 boards with 2 assembled, ENIG).** Quote
+only: nothing was put in the cart or ordered.
+
+- **Parts:** all 54 BOM lines matched the intended LCSC parts, none short of stock. JLCPCB marks the LED (C5149201) "processing is
+  difficult": it reviews this after the order and may add a fee. The sockets carry a harmless "many lines match one part" note. LED
+  and socket lines arrive unticked: tick them.
+- **Sockets:** correct. All 44 centre holes are free and the notch follows the hole (SW8, SW36 and SW38 seen close up).
+- **Diodes, LEDs, U2:** correct. Cathode bar on pad 1 (D8), GND mark at pad 1 (LED21), pin 1 dot at the board's mark (U2). All
+  diodes share one rotation and so do all LEDs.
+- **C45, C46 (top):** on their pads; no polarity.
+- **U3 (top): not confirmed.** JLCPCB has no model for C55240803, so the preview shows only a square at the right position, without
+  pin 1. The file says 270, which fits the usual SOIC convention. If JLCPCB fits U3, set "Confirm Parts Placement" to Yes and add
+  the remark "U3 pin 1 is at the white triangle", then check JLCPCB's placement picture before production.
+
+| Price, EUR | |
+|---|---|
+| Boards (engineering 23.34, ENIG 19.42, board 21.00) | 63.76 |
+| Assembly (setup 48.08, stencils 15.44, parts 16.35, feeders 15.92, soldering 1.93, packaging 0.49) | 98.20 |
+| **Total, both sides** | **161.96** |
+| Bottom side only, U3, C45 and C46 by hand (estimate, not quoted) | about 124 |
+
+Before shipping (about €28 was shown before the parts were added; it will be more), VAT, LED baking and rail removal.
 
 **Second review of the rest of the board: no other fault that needs a change.** Notes:
 
-- No via hole is inside a solder pad. The nearest hole edge is 0.097 mm from a pad and the vias are tented, so tell JLCPCB to keep
-  them tented.
+- No via hole is inside a solder pad. The nearest hole edge is 0.097 mm from a pad, so the vias must be closed with solder mask:
+  tented, or plugged, which is the only one JLCPCB offers for this board (see the quote form result above).
 - The ground via beside C15 (223.875, 149.35) touches the In1 plane over only about 0.18 mm, because the holes cut for its
   neighbours nearly surround it. C15 also reaches ground by tracks on both outer layers.
 - Signals and +5V links cut slots in both planes: K1, K4, ROW5 and +5V in In1; ROW3 and a ground link in In2. Each plane is still
@@ -104,7 +149,7 @@ All 516 small vias now have a 0.3 mm hole; the pad stays 0.5 mm, so the copper r
 |---|---|---|---|
 | N1 | low | Vias are 0.5 mm with a 0.25 mm hole, so the copper ring is 0.125 mm. JLCPCB's page gives 0.25 mm / 0.15 mm as the smallest via and no surcharge for a 0.25 mm hole when the via is 0.45 mm or larger, but the same page also quotes "annular ring 0.15 mm minimum", which I read as being for component holes. | None now. If JLCPCB's DFM flags the vias, tell me and I will enlarge them (needs a re-route). |
 | N2 | low | 12 places have a via 0.38 to 0.45 mm from a switch hole (hole edge to hole edge). JLCPCB publishes 0.2 mm for via-to-via and 0.45 mm for component-hole pairs; it does not say which applies to via-to-unplated-hole. The tightest via pair is 0.2507 mm (limit 0.2 mm). | Watch for it in JLCPCB's DFM result. |
-| N3 | **fault, fixed 2026-12-25** | The hot-swap sockets were listed at rotation 180 on the bottom in the JLCPCB placement file; the correct value is 0. This note first said that 0 and 180 place the socket identically. That is wrong: holes and pads look the same after half a turn, the plastic body does not. At 180 its straight side covers about 1.1 mm of the 4 mm switch centre hole, so a switch cannot be pushed in. | Fixed in `fix_fab.py` and `fab/jlcpcb`; `verify.sh` now rejects 180. Confirm in the placement preview (step 9). |
+| N3 | **fault, fixed 2026-12-25** | The hot-swap sockets were listed at rotation 180 on the bottom in the JLCPCB placement file; the correct value is 0. This note first said that 0 and 180 place the socket identically. That is wrong: holes and pads look the same after half a turn, the plastic body does not. At 180 its straight side covers about 1.1 mm of the 4 mm switch centre hole, so a switch cannot be pushed in. | Fixed in `fix_fab.py` and `fab/jlcpcb`; `verify.sh` now rejects 180. Confirmed in JLCPCB's placement preview, 2026-12-25. |
 | N4 | low | The fuse holds 0.75 A, more than the 0.5 A a USB port must supply. It protects against a short or a runaway (1.6 A possible), not against drawing 0.5 to 0.75 A. | No board change. The firmware brightness cap (400 mA) is the real limit; keep it mandatory. |
 | N5 | low | JLCPCB lists C55240803 as "Infineon AS5600-ASOT-SOIC8". The AS5600 is an ams OSRAM part, so this is a relabelled or third-party listing. Pinout and package are the standard ones. | Open the datasheet on the JLCPCB part page before paying. Risk is limited to the jog sensor. |
 | N6 | fixed | The order notes file said "Surface finish: None" and "0.4 oz inner". | Fixed 2026-12-19: the board now carries ENIG as its finish, and `fix_fab.py` corrects the inner copper label to 0.5 oz (15.2 µm finished, JLCPCB's standard inner layer). Fab files regenerated; Gerbers differ only in their date. |
@@ -190,7 +235,7 @@ Not verified: the SK6812MINI-E datasheet draws the board cutout but gives no dim
 
 Not needed, as planned: USB impedance (no USB tracks on this board), field solver (nothing above 800 kHz), Saturn (IPC formulas scripted).
 
-## Step 7 — Assembly data **Pass offline; rotations need JLCPCB's preview**
+## Step 7 — Assembly data **Pass; U3's rotation not confirmed**
 
 - BOM: 186 fitted parts, each exactly once; U1, J2, J3 and the mounting holes absent; every LCSC number matches value and footprint.
 - Placement files: 186 rows; side and position match the board to 0.0000 mm for every part. Sockets are on the bottom at the midpoint of their two holes.
@@ -203,7 +248,7 @@ Not needed, as planned: USB impedance (no USB tracks on this board), field solve
 | 74AHCT1G125 (C12494) | Turned 180° | 180 (bottom) | Correct |
 | Socket (C41430893) | Centre between holes; notched side faces the switch centre hole at 0 | 0 (bottom); was 180 until 2026-12-25 | Corrected (N3) |
 | R, C, fuse | Not polarised | — | Correct |
-| AS5600 (C55240803) | JLCPCB footprint could not be read | 270 (top) | Per the table only; **check in preview** |
+| AS5600 (C55240803) | JLCPCB footprint could not be read | 270 (top) | Per the table only; **JLCPCB's preview has no model for it, still open** |
 
 - Visual aids, in `hardware/v1-4layers/pcb/review/verification/`: `videopad-ibom.html` (InteractiveHtmlBom, open in a browser), `kicad-3d-top.png`, `kicad-3d-bottom.png`.
 - Stock and price at JLCPCB, read 2026-12-19:
@@ -235,7 +280,9 @@ Compared with `hardware/v1-4layers/case/case.ts`, using SW1 as the common origin
 - Every LED window is 5.08 mm from its switch centre, on the side away from the pins, where MX switches have their LED slot.
 - 1:1 print: `hardware/v1-4layers/pcb/review/verification/videopad-1to1.pdf` (page 1 top, page 2 bottom as seen from the bottom). Print on A4 landscape at 100 % and check the 100 mm bar with a ruler before laying parts on it.
 
-## Step 9 — JLCPCB's own checks **Not checked: needs your login**
+## Step 9 — JLCPCB's own checks **Done 2026-12-25, except U3's rotation and the C55240803 datasheet**
+
+Results are in the 2026-12-25 update above. The list is kept for the next order.
 
 1. **Gerber viewer** after uploading `videopad-jlcpcb-gerbers.zip`: 4 layers detected; size 220.5 × 155.3 mm; 44 rectangular LED windows cut through the board (not just drawn); the inner layers shown as solid planes.
 2. **Order form**: 1.6 mm; surface finish chosen (ENIG or lead-free HASL); inner copper 0.5 oz; stackup JLC04161H-7628; no impedance control. Check that the price shows no surcharge for small vias (N1).
@@ -266,8 +313,7 @@ The pad-by-pad Gerber reading needs the `gerbonara` Python package; without it t
 
 ## What could not be verified
 
-- JLCPCB's DFM result and placement preview (step 9).
-- The AS5600 rotation against JLCPCB's own footprint, and whether C55240803 is a genuine ams part (N5).
+- The AS5600 rotation: JLCPCB has no footprint or preview model for it. Whether C55240803 is a genuine ams part (N5) is open too.
 - LED output edge speed, MX hole diameters and the LED cutout size are not printed in the datasheets found; the values used are the common ones.
 - The AS5600 and 74AHCT1G125 datasheets were read from mirror copies (the makers' sites refused the download).
 - Nothing was powered. Firmware does not exist yet. The bring-up plan still applies.
